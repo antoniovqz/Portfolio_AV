@@ -16,7 +16,7 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title" data-reveal>
           <span class="eyebrow">Mechanical design · Robotics</span>
           <h1>LARM robotic gripper</h1>
-          <p>A compact end-effector designed to synchronize claw motion, amplify torque, and integrate with a laboratory robotic manipulator.</p>
+          <p>A servo-actuated PETG end effector with synchronized claws and cast silicone contact pads, built to grip 500 mL laboratory beakers.</p>
         </div>
         <div class="case-cover case-cover--image" data-reveal>
           <img
@@ -28,7 +28,7 @@ import Footer from "../../components/Footer.astro";
             decoding="async"
             fetchpriority="high"
           />
-          <p>Transparent housing view reveals the transmission, output linkage, and gripper integration.</p>
+          <p>Early CAD reference showing the mechanism layout; final geometry is not represented by this model.</p>
         </div>
         <dl class="case-facts" data-reveal>
           <div><dt>Role</dt><dd>Gripper mechanism & integration</dd></div>
@@ -40,7 +40,7 @@ import Footer from "../../components/Footer.astro";
       <section class="case-section section-pad case-section--intro">
         <div><span class="eyebrow">01 · Context</span><h2>A defined contribution inside a larger robotics system.</h2></div>
         <div class="prose">
-          <p>The broader team developed the laboratory robotic manipulator. Antonio was responsible for the gripper mechanism and its integration requirements.</p>
+          <p>The broader team developed the laboratory robotic manipulator. I designed the complete end effector, printed its PETG components, cast the silicone pads, and integrated it into the team's 3D-printed robotic manipulator.</p>
           <p>The end-effector needed coordinated claw motion in a compact package, enough gripping force for the intended tasks, and interfaces that respected the rest of the robot’s geometry.</p>
         </div>
       </section>
@@ -61,15 +61,16 @@ import Footer from "../../components/Footer.astro";
           <figure class="mechanism-graphic">
             <img
               src="/images/larm/larm-three-gear-transmission.png"
-              alt="Technical diagram of LARM's triangular transmission showing the lower center drive gear meshing with the upper-right transfer gear, which meshes with the upper-left output gear and its synchronized horizontal links"
+              alt="Conceptual reconstruction: the servo pinion drives only the right jaw gear, which meshes with the left jaw gear"
               width="1672"
               height="941"
               loading="lazy"
               decoding="async"
             />
+          <figcaption>Conceptual reconstruction, not an original CAD drawing. Illustrated dimensions and tooth geometry are unverified.</figcaption>
           </figure>
           <div class="prose">
-            <p>The selected transmission used three gears to connect the input to both claws. The arrangement supported synchronized motion while providing room to tune the output torque.</p>
+            <p>The servo pinion meshes only with the right jaw gear. The right jaw gear drives the equal-size left jaw gear in the opposite direction, synchronizing the two claws. Each claw extends directly from its jaw gear.</p>
             <p>CAD development focused on center distances, clearances, fastener access, and tolerance stack-up. Physical prototypes then exposed the areas that needed adjustment.</p>
           </div>
         </div>
@@ -88,8 +89,8 @@ import Footer from "../../components/Footer.astro";
       <section class="case-section section-pad case-results">
         <div><span class="eyebrow">05 · Results & next iteration</span><h2>A working gripper and a clearer path to refinement.</h2></div>
         <div class="prose">
-          <p>The mechanism demonstrated synchronized claw motion and the intended transmission concept. The project also created a practical record of the integration details that mattered most.</p>
-          <p>Future work will be documented here once approved results, dimensions, images, and test notes are available. Likely areas include weight reduction, refined contact geometry, and more repeatable quantitative testing.</p>
+          <p>Across three to four prototype iterations, I refined claw geometry, gear spacing, and fit. The final assembly successfully gripped a 500 mL laboratory beaker and was mounted to the team's robotic manipulator.</p>
+          <p>Future work would quantify gripping force, backlash, repeatability, and load capacity. The successful grip test does not establish a rated payload.</p>
         </div>
       </section>
 
