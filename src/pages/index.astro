@@ -9,7 +9,7 @@ const projects = [
     title: "ANGEL Soft Robotic Gripper",
     type: "Research · Soft robotics",
     description: "Designed actuator packaging, cable routing and the robot interface; sized motors and refined cable materials. Our team tested 56 tomatoes with zero immediate visible damage.",
-    skills: ["Soft robotics", "TPU", "Testing"],
+    skills: ["Actuator sizing", "Soft robotics", "Testing"],
     href: "/projects/angel",
     visual: "soft"
   },
@@ -18,7 +18,7 @@ const projects = [
     title: "LARM Robotic Gripper",
     type: "Mechanical design · Robotics",
     description: "Designed and fabricated a three-gear PETG end effector with cast silicone pads; successfully gripped a 500 mL beaker after 3–4 prototype iterations.",
-    skills: ["Mechanisms", "CAD", "Prototyping"],
+    skills: ["Gear transmission", "CAD", "Prototyping"],
     href: "/projects/larm",
     visual: "gripper"
   },
@@ -80,6 +80,7 @@ const projects = [
           <p>
             I’m a Texas A&amp;M mechanical engineering student passionate about robotics, mechanical design and manufacturing. I design, build, test and refine mechanical systems, turning engineering principles into functional hardware.
           </p>
+          <p class="hero-degree">Texas A&amp;M University · B.S. Mechanical Engineering · May 2028</p>
           <div class="hero-actions">
             <a class="button button--primary" href="#work">View selected work <span aria-hidden="true">↘</span></a>
             <a class="text-link" href="/resume/Antonio_Vazquez_Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
@@ -195,22 +196,22 @@ const projects = [
         </div>
         <div class="career-timeline">
           <article class="career-entry career-entry--incoming">
-            <div class="career-monogram career-monogram--pg" style="background:#fff;padding:6px;overflow:hidden"><img src="/images/Procter_%26_Gamble_logo.svg.webp" alt="Procter &amp; Gamble logo" style="display:block;width:100%;height:100%;object-fit:contain" /></div>
+            <div class="career-monogram career-monogram--pg career-logo"><img src="/images/Procter_%26_Gamble_logo.svg.webp" alt="Procter &amp; Gamble logo" loading="lazy" decoding="async" /></div>
             <div class="career-identity"><span class="career-status">Incoming · Summer 2027</span><h3>Procter &amp; Gamble</h3><p class="career-role">Manufacturing Engineering Intern</p><span class="career-date">Browns Summit, NC</span></div>
             <div class="career-details"><p>Accepted a Summer 2027 internship in manufacturing engineering. Looking forward to developing hands-on experience in production systems, process improvement and engineering operations.</p><div class="tag-row"><span>Manufacturing</span><span>Operations</span></div></div>
           </article>
           <article class="career-entry">
-            <div class="career-monogram career-monogram--biotex" style="background:#fff;padding:6px;overflow:hidden"><img src="/images/Screenshot%202026-12-11%20164248.png" alt="Biotex logo" style="display:block;width:100%;height:100%;object-fit:contain" /></div>
+            <div class="career-monogram career-monogram--biotex career-logo"><img src="/images/Screenshot%202026-12-11%20164248.png" alt="Biotex logo" loading="lazy" decoding="async" /></div>
             <div class="career-identity"><span class="career-date">May – August 2026 · Houston, TX</span><h3>Biotex, Inc.</h3><p class="career-role">R&amp;D Mechanical Engineering Intern</p></div>
             <div class="career-details"><p>Designed medical device mechanisms and fabrication fixtures, supported prototype testing and manufacturability reviews, and took 20+ components through engineering documentation and approval.</p><div class="tag-row"><span>SolidWorks</span><span>GD&amp;T</span><span>DFM</span></div><a class="text-link career-link" href="/projects/biotex">Explore case study ↗</a></div>
           </article>
           <article class="career-entry">
-            <div class="career-monogram career-monogram--tamu" style="background:#fff;padding:6px;overflow:hidden"><img src="/images/Screenshot%202026-12-11%20164708.png" alt="Texas A&amp;M University logo" style="display:block;width:100%;height:100%;object-fit:contain" /></div>
+            <div class="career-monogram career-monogram--tamu career-logo"><img src="/images/Screenshot%202026-12-11%20164708.png" alt="Texas A&amp;M University logo" loading="lazy" decoding="async" /></div>
             <div class="career-identity"><span class="career-date">2025 – Present · College Station, TX</span><h3>Texas A&amp;M University</h3><p class="career-role">Undergraduate Research</p></div>
             <div class="career-details"><p>Mechanical development of compliant robotic grippers and biomedical research hardware, alongside corrosion-mechanical testing of bioabsorbable magnesium staples. Second author on the ANGEL soft robotic gripper preprint.</p><div class="tag-row"><span>Robotics</span><span>Experimental testing</span><span>Prototyping</span></div><a class="text-link career-link" href="/projects/angel">ANGEL case study ↗</a></div>
           </article>
           <article class="career-entry">
-            <div class="career-monogram career-monogram--delsol" aria-hidden="true">DS</div>
+            <div class="career-monogram career-monogram--delsol career-logo"><img src="/images/Del_Sol_Food_Co_Transparent_RGB_Logo.webp" alt="Del Sol Foods logo" loading="lazy" decoding="async" /></div>
             <div class="career-identity"><span class="career-date">October 2023 – July 2026 · Brenham, TX</span><h3>Del Sol Foods</h3><p class="career-role">Manufacturing &amp; Industrial Engineering Intern</p></div>
             <div class="career-details"><p>Worked with maintenance to diagnose incorrect package indexing on a flow wrapper and recalibrate a PLC-controlled pneumatic suction gripper. Equipment evaluation also contributed to a 30% labor reduction and $2,000 in avoided capital expense.</p><div class="tag-row"><span>Process improvement</span><span>PLC troubleshooting</span><span>Pneumatics</span></div></div>
           </article>
@@ -218,9 +219,9 @@ const projects = [
         <div class="career-education"><span class="eyebrow">Education</span><h3>Texas A&amp;M University</h3><p>Bachelor of Science in Mechanical Engineering · Expected May 2028</p><a class="text-link" href="/resume/Antonio_Vazquez_Resume.pdf" target="_blank" rel="noopener">View full résumé ↗</a></div>
       </section>
 
-      <section id="publication" class="experience-section section-pad" style="padding-top:48px;padding-bottom:48px">
-        <div class="section-heading section-heading--compact"><div><span class="eyebrow">Research publication</span><h2>Published research &amp; technical skills</h2></div></div>
-        <div class="career-education"><span class="eyebrow">arXiv preprint · Second author</span><h3>ANGEL: A Novel Gripper for Versatile and Light-touch Fruit Harvesting</h3><p>Mechanical design, actuator integration and experimental validation of a compliant robotic gripper.</p><a class="text-link" href="https://arxiv.org/abs/2510.18127" target="_blank" rel="noopener">Read research paper ↗</a></div>
+      <section id="publication" class="experience-section section-pad research-section">
+        <div class="section-heading section-heading--compact"><div><span class="eyebrow">Research publication</span><h2>Research &amp; technical skills</h2></div></div>
+        <div class="career-education"><span class="eyebrow">arXiv preprint · Second author</span><h3>ANGEL: A Novel Gripper for Versatile and Light-touch Fruit Harvesting</h3><p>Mechanical design, actuator integration and experimental validation of a compliant robotic gripper.</p><div class="publication-actions"><a class="text-link" href="https://arxiv.org/abs/2510.18127" target="_blank" rel="noopener">Read research paper ↗</a><a class="text-link" href="/projects/angel">Explore the design ↗</a></div></div>
         <div class="capability-grid" style="margin-top:32px"><article><span>01</span><h3>Design &amp; analysis</h3><p>SolidWorks, GD&amp;T, actuator sizing, tolerance stack-up, FEA.</p></article><article><span>02</span><h3>Manufacturing</h3><p>DFM/DFA, additive manufacturing, silicone casting, machining and injection molding DFM.</p></article><article><span>03</span><h3>Testing &amp; automation</h3><p>Tensile testing, failure analysis, pneumatic systems and PLC troubleshooting.</p></article><article><span>04</span><h3>Computational tools</h3><p>Python, Excel and SolidWorks Simulation.</p></article></div>
       </section>
       <section id="contact" class="contact-section section-pad">
