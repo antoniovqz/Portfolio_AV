@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+<BaseLayout title="Beyond Engineering | Antonio Vazquez" description="Soccer, FC Barcelona and the inspiration behind my portfolio.">
+  <div class="page-shell">
+    <Header compact />
+    <main id="main">
+      <section class="section-pad personal-page">
+        <div class="personal-copy">
+          <a class="back-link" href="/#about">← Back to about</a>
+          <span class="eyebrow">Beyond engineering</span>
+          <h1>The beautiful game.</h1>
+          <p>Outside of engineering, soccer is one of my greatest passions. I enjoy playing the game, competing, and being part of a team.</p>
+          <p>I'm also a supporter of FC Barcelona. The blaugrana colors throughout this portfolio are a small nod to the club and the sport I love.</p>
+          <div class="personal-signoff">Visca Barça.</div>
+          <a class="text-link" href="/#work">Explore my engineering work ↗</a>
+        </div>
+        <figure class="personal-photo">
+          <img src="/images/footy.webp" alt="Antonio playing soccer on a floodlit pitch, wearing number 21" width="1024" height="1536" decoding="async" fetchpriority="high" />
+          <figcaption>On the pitch.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+<style>
+.personal-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:clamp(32px,7vw,100px);padding-block:clamp(48px,8vw,100px);background:var(--navy-900)}
+.personal-copy{max-width:610px}.personal-copy .eyebrow{display:block;margin-top:34px}.personal-copy h1{font:700 clamp(42px,6vw,88px)/1.05 var(--font-display);letter-spacing:-.05em;margin:16px 0 28px}.personal-copy p{font-size:clamp(16px,1.5vw,20px);color:var(--muted);line-height:1.7}.personal-signoff{font:700 25px var(--font-display);color:var(--gold);margin:28px 0}.personal-photo{margin:0;max-width:500px;width:100%;justify-self:center;border:1px solid var(--line);background:var(--navy-950)}.personal-photo img{display:block;width:100%;height:auto}.personal-photo figcaption{padding:10px 16px;color:var(--muted);font-size:13px;border-top:3px solid var(--red)}
+@media(max-width:760px){.personal-page{grid-template-columns:1fr}.personal-photo{justify-self:start;max-width:420px}}
+</style>
