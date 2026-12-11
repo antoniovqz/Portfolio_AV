@@ -317,3 +317,12 @@ button { font: inherit; }
 .career-education p { color:var(--muted); margin:0 0 14px; }
 @media(max-width:900px) { .career-entry { grid-template-columns:56px minmax(0,1fr); gap:16px; } .career-monogram { width:56px;height:56px; } .career-details { grid-column:2; } }
 @media(max-width:480px) { .career-entry { padding:16px; grid-template-columns:46px minmax(0,1fr); gap:14px; } .career-monogram { width:46px;height:46px;font-size:14px; } .career-details { grid-column:1/-1; } }
+
+/* Give the engineering capabilities their own full-width visual hierarchy. */
+.about-grid { grid-template-columns: minmax(0,1fr); gap:32px; margin-top:44px; }
+.about-copy { max-width:950px; font-size:20px; }
+.capability-grid article { min-height:245px; padding:clamp(26px,3.2vw,44px); }
+.capability-grid h3 { font-size:clamp(27px,3vw,38px); margin:24px 0 12px; }
+.capability-grid p { font-size:clamp(18px,1.8vw,23px); line-height:1.55; }
+.capability-grid article > span { font-size:15px; }
+@media(max-width:600px){.about-grid{margin-top:30px;gap:24px}.about-copy{font-size:18px}.capability-grid article{min-height:0;padding:25px}.capability-grid h3{margin-top:18px;font-size:27px}.capability-grid p{font-size:18px}}
