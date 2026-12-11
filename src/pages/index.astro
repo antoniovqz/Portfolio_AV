@@ -125,28 +125,63 @@ const projects = [
             <a id={project.visual === "fixture" ? "biotex" : project.visual === "soft" ? "angel" : undefined} class="project-card" href={project.href} data-reveal>
               <div class:list={["project-visual", `project-visual--${project.visual}`]} aria-hidden="true">
                 <span class="project-number">{project.index}</span>
-                {project.visual === "soft" ? (
-                  <img class="project-image project-image--wide" src="/images/Final_ANGEL_Design.jpg" alt="Final ANGEL soft robotic gripper" loading="lazy" decoding="async" />
-                ) : project.visual === "gripper" ? (
-                  <img
-                    class="project-image project-image--wide"
-                    src="/images/larm/larm-gripper-cad.png"
-                    alt=""
-                    width="1072"
-                    height="853"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : project.visual === "fea" ? (
-                  <img class="project-image project-image--wide" src="/images/displacement.png" alt="SolidWorks vertical displacement analysis of combined I-beam splice" loading="lazy" decoding="async" />
-                ) : project.visual === "rover" ? (
-                  <div class="metric-preview"><span>SIMULATED MISSION COST</span><strong>$5.31M</strong><div class="mini-bars"><i style="width:100%"></i><i style="width:73.77%"></i></div><small>Budget $7.20M · final $5.31M</small></div>
-                ) : project.visual === "staples" ? (
-                  <div class="staple-visual">
-                    <span></span><span></span><span></span><i></i>
-                  </div>
+                {project.visual === "staples" ? (
+                  <div class="staple-visual"><span></span><span></span><span></span><i></i></div>
                 ) : (
-                  <div style="width:76%;max-width:420px;padding:24px;background:#fff;border-radius:10px;display:grid;place-items:center;position:relative"><img src="/images/Screenshot%202026-12-11%20164248.png" alt="Biotex logo" style="display:block;width:100%;max-height:180px;object-fit:contain" loading="lazy" decoding="async" /></div>
+                  <svg class="technical-thumbnail" viewBox="0 0 360 220" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="tech-guide" d="M40 190H320M180 22V190" />
+                    {project.visual === "soft" ? (
+                      <g>
+                        <rect class="tech-muted" x="132" y="27" width="96" height="60" rx="12"/>
+                        <circle class="tech-gold" cx="155" cy="57" r="13"/><circle class="tech-blue" cx="205" cy="57" r="13"/>
+                        <path class="tech-muted" d="M120 88H240M145 88V105M215 88V105"/>
+                        <path class="tech-blue" d="M145 105Q105 114 116 152Q124 177 153 160L180 131"/>
+                        <path class="tech-red" d="M215 105Q255 114 244 152Q236 177 207 160L180 131"/>
+                        <circle class="tech-gold" cx="180" cy="151" r="30"/>
+                        <path class="tech-gold tech-dashed" d="M155 70L145 105L126 150M205 70L215 105L234 150"/>
+                      </g>
+                    ) : project.visual === "gripper" ? (
+                      <g>
+                        <rect class="tech-muted" x="126" y="28" width="108" height="105" rx="12"/>
+                        <circle class="tech-gold" cx="157" cy="78" r="24"/><circle class="tech-red" cx="205" cy="78" r="24"/>
+                        <circle class="tech-blue" cx="205" cy="117" r="15"/>
+                        <circle class="tech-muted" cx="157" cy="78" r="5"/><circle class="tech-muted" cx="205" cy="78" r="5"/>
+                        <path class="tech-gold" d="M145 91L109 132Q90 157 126 181L151 165"/>
+                        <path class="tech-red" d="M217 91L251 132Q270 157 234 181L209 165"/>
+                        <path class="tech-muted tech-dashed" d="M151 165Q180 180 209 165"/>
+                      </g>
+                    ) : project.visual === "fixture" ? (
+                      <g>
+                        <rect class="tech-muted" x="95" y="65" width="170" height="105" rx="7"/>
+                        <path class="tech-blue" d="M112 150V85H248V150M112 118H248"/>
+                        <circle class="tech-gold" cx="180" cy="118" r="32"/>
+                        <circle class="tech-muted" cx="180" cy="118" r="11"/>
+                        <path class="tech-red" d="M180 76V38M172 48L180 38L188 48"/>
+                        <circle class="tech-muted" cx="112" cy="150" r="5"/><circle class="tech-muted" cx="248" cy="150" r="5"/>
+                        <path class="tech-gold" d="M140 182H220"/>
+                      </g>
+                    ) : project.visual === "fea" ? (
+                      <g>
+                        <path class="tech-blue" d="M52 83H308V96H52ZM52 139H308V152H52ZM52 96H308V139H52"/>
+                        <rect class="tech-gold" x="143" y="98" width="74" height="39" rx="2"/>
+                        <path class="tech-gold" d="M135 78H225M135 157H225"/>
+                        {[153,169,191,207].map(x=><g><circle class="tech-muted" cx={x} cy="108" r="3"/><circle class="tech-muted" cx={x} cy="127" r="3"/></g>)}
+                        <path class="tech-red" d="M180 26V70M172 60L180 70L188 60"/>
+                        <path class="tech-muted" d="M72 152L60 176H84ZM288 152L276 176H300Z"/>
+                        <path class="tech-gold tech-dashed" d="M72 152Q180 184 288 152"/>
+                      </g>
+                    ) : (
+                      <g>
+                        <path class="tech-muted" d="M55 174L87 152L120 166L152 140L189 166L227 150L265 169L305 151"/>
+                        <path class="tech-blue" d="M90 122H270M102 122L135 88H225L258 122"/>
+                        <rect class="tech-gold" x="135" y="64" width="90" height="47" rx="5"/>
+                        <path class="tech-gold" d="M180 64V38H212"/>
+                        <circle class="tech-red" cx="111" cy="143" r="22"/><circle class="tech-red" cx="180" cy="143" r="22"/><circle class="tech-red" cx="249" cy="143" r="22"/>
+                        <path class="tech-blue tech-dashed" d="M80 48H125M235 48H280"/>
+                        <path class="tech-muted" d="M80 42V54M280 42V54"/>
+                      </g>
+                    )}
+                  </svg>
                 )}
                 {project.visual === "fixture" && <span class="confidential">Approved details only</span>}
               </div>
