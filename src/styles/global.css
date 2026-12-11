@@ -295,3 +295,24 @@ button { font: inherit; }
 .personal-note { border-top:1px solid var(--line); padding-top:20px; }
 .personal-note span { display:block; color:var(--gold); font-size:11px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px; }
 @media(max-width:650px) { .hero { min-height:auto; } .project-content { min-height:0; } }
+
+/* Professional career timeline */
+.career-timeline { display:grid; gap:14px; }
+.career-entry { display:grid; grid-template-columns:64px minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(18px,3vw,36px); align-items:start; padding:clamp(20px,3vw,32px); background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+.career-entry--incoming { border-left:3px solid var(--blue); }
+.career-monogram { width:64px; height:64px; display:grid; place-items:center; border-radius:8px; font:700 19px var(--font-display); color:#fff; background:var(--navy-800); letter-spacing:-.03em; }
+.career-monogram--pg { background:#004d98; }
+.career-monogram--tamu { background:#500000; }
+.career-monogram--delsol { background:#781337; }
+.career-identity h3 { margin:8px 0 5px; font:600 clamp(19px,2vw,25px)/1.2 var(--font-display); }
+.career-date { font-size:12px; color:var(--muted); }
+.career-role { color:var(--ink); font-size:14px; margin:0 0 6px; line-height:1.45; }
+.career-status { display:inline-block; color:#b8d9ff; font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
+.career-details p { color:var(--muted); margin:0 0 14px; font-size:15px; line-height:1.65; }
+.career-details .tag-row { margin:0; }
+.career-link { display:inline-block; margin-top:16px; font-size:13px; }
+.career-education { margin-top:28px; padding:28px 0 0; border-top:1px solid var(--line); }
+.career-education h3 { margin:8px 0; font:600 22px var(--font-display); }
+.career-education p { color:var(--muted); margin:0 0 14px; }
+@media(max-width:900px) { .career-entry { grid-template-columns:56px minmax(0,1fr); gap:16px; } .career-monogram { width:56px;height:56px; } .career-details { grid-column:2; } }
+@media(max-width:480px) { .career-entry { padding:16px; grid-template-columns:46px minmax(0,1fr); gap:14px; } .career-monogram { width:46px;height:46px;font-size:14px; } .career-details { grid-column:1/-1; } }
