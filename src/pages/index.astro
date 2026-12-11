@@ -33,6 +33,24 @@ const projects = [
   },
   {
     index: "04",
+    title: "Bolted I-Beam FEA",
+    type: "Structural mechanics · Simulation & testing",
+    description: "Compared three PLA beam configurations using SolidWorks Simulation and physical tests; flange reinforcement improved predicted stiffness by 115% versus web-only repair.",
+    skills: ["FEA", "SolidWorks", "Validation"],
+    href: "/projects/ibeam-fea",
+    visual: "fea"
+  },
+  {
+    index: "05",
+    title: "Mars Rover System Optimization",
+    type: "Computational engineering · Python",
+    description: "Optimized simulated landing and rover traversal under engineering constraints, with a final mission cost 26.2% below budget.",
+    skills: ["Python", "Optimization", "Simulation"],
+    href: "/projects/mars-rover",
+    visual: "rover"
+  },
+  {
+    index: "06",
     title: "Bioabsorbable Magnesium Staples",
     type: "Biomedical research · Implant mechanics",
     description: "Corrosion-mechanical testing and tensile characterization of magnesium surgical staples across varied bend geometries and progressive degradation conditions.",
@@ -126,6 +144,10 @@ const projects = [
                     loading="lazy"
                     decoding="async"
                   />
+                ) : project.visual === "fea" ? (
+                  <div class="metric-preview"><span>SIMULATED STIFFNESS</span><strong>+115%</strong><div class="mini-bars"><i style="width:46.5%"></i><i style="width:100%"></i></div><small>Web-only vs. web + flange</small></div>
+                ) : project.visual === "rover" ? (
+                  <div class="metric-preview"><span>SIMULATED MISSION COST</span><strong>$5.31M</strong><div class="mini-bars"><i style="width:100%"></i><i style="width:73.77%"></i></div><small>Budget $7.20M · final $5.31M</small></div>
                 ) : project.visual === "staples" ? (
                   <div class="staple-visual">
                     <span></span><span></span><span></span><i></i>
@@ -165,6 +187,7 @@ const projects = [
             <p>
               The goal is not a perfect first concept. It is a design that becomes clearer, safer, and more reliable with every iteration.
             </p>
+          <p class="personal-note"><span>Beyond engineering</span> I enjoy playing soccer and following FC Barcelona. The blaugrana palette is a small nod to that passion.</p>
           </div>
           <div class="capability-grid" data-reveal>
             <article><span>01</span><h3>Mechanical design</h3><p>Mechanisms, fixtures, tolerance planning, and part integration.</p></article>
