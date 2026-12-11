@@ -347,3 +347,15 @@ button { font: inherit; }
 @media(max-width:1100px) and (min-width:901px){.site-nav{font-size:12px;gap:12px}.brand{gap:8px}.brand-name{font-size:13px}}
 @media(max-width:900px){.career-entry{grid-template-columns:72px minmax(0,1fr)}.career-monogram.career-logo{width:72px;height:72px}}
 @media(max-width:480px){.career-entry{grid-template-columns:60px minmax(0,1fr)}.career-monogram.career-logo{width:60px;height:60px;padding:6px}.project-content p{font-size:16px}}
+
+/* Consistent conceptual thumbnail system; original project evidence remains in case studies. */
+.project-list .project-visual { background: radial-gradient(ellipse at center,rgba(0,77,152,.13),transparent 72%),var(--navy-800); padding:24px; }
+.technical-thumbnail { display:block;width:min(84%,360px);height:auto;max-height:90%;overflow:visible; }
+.technical-thumbnail .tech-guide { stroke:rgba(224,232,255,.19);stroke-width:1; }
+.technical-thumbnail .tech-muted { stroke:#aabbd8;stroke-width:2; }
+.technical-thumbnail .tech-gold { stroke:var(--gold);stroke-width:3; }
+.technical-thumbnail .tech-blue { stroke:#548dce;stroke-width:3; }
+.technical-thumbnail .tech-red { stroke:#cc487d;stroke-width:3; }
+.technical-thumbnail .tech-dashed { stroke-dasharray:5 6;stroke-width:1.5; }
+.project-list .staple-visual { width:min(72%,310px); }
+@media(max-width:650px){.technical-thumbnail{width:min(90%,320px)}}
