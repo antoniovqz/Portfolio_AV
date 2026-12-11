@@ -326,3 +326,24 @@ button { font: inherit; }
 .capability-grid p { font-size:clamp(18px,1.8vw,23px); line-height:1.55; }
 .capability-grid article > span { font-size:15px; }
 @media(max-width:600px){.about-grid{margin-top:30px;gap:24px}.about-copy{font-size:18px}.capability-grid article{min-height:0;padding:25px}.capability-grid h3{margin-top:18px;font-size:27px}.capability-grid p{font-size:18px}}
+
+/* Final recruiter-facing presentation refinements */
+.career-entry { grid-template-columns: 88px minmax(0,.85fr) minmax(0,1.15fr); }
+.career-monogram.career-logo { width:88px;height:88px;background:#fff;padding:9px;overflow:hidden; }
+.career-logo img { display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain; }
+.career-date { font-size:13px; }
+.career-role { font-size:16px; }
+.career-details p { font-size:16px;color:rgba(240,244,255,.82); }
+.project-type { color:#f4b5d0;font-size:12px;letter-spacing:.09em; }
+.project-content { padding:clamp(24px,3.2vw,44px); }
+.project-content p { color:rgba(240,244,255,.82);font-size:17px;line-height:1.65; }
+.project-link { font-size:14px; }
+.project-visual--soft .project-image { width:100%;height:100%;max-height:100%;object-fit:contain;padding:0;background:#fff; }
+.project-visual--soft { padding:16px 24px; }
+.hero-copy .hero-degree { font-size:14px;color:var(--cream);margin:16px 0 0; }
+.research-section { padding-block:64px; }
+.site-nav { gap:clamp(12px,1.8vw,26px); }
+.site-nav a { white-space:nowrap; }
+@media(max-width:1100px) and (min-width:901px){.site-nav{font-size:12px;gap:12px}.brand{gap:8px}.brand-name{font-size:13px}}
+@media(max-width:900px){.career-entry{grid-template-columns:72px minmax(0,1fr)}.career-monogram.career-logo{width:72px;height:72px}}
+@media(max-width:480px){.career-entry{grid-template-columns:60px minmax(0,1fr)}.career-monogram.career-logo{width:60px;height:60px;padding:6px}.project-content p{font-size:16px}}
