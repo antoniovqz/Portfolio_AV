@@ -6,30 +6,30 @@ import Footer from "../components/Footer.astro";
 const projects = [
   {
     index: "01",
-    title: "Biotex R&D Fixtures",
-    type: "Professional · Medical devices",
-    description: "Design and development of manufacturing and testing fixtures, with an emphasis on repeatability, manufacturability, and protected design information.",
-    skills: ["SolidWorks", "Fixture design", "DFM"],
-    href: "#biotex",
-    visual: "fixture"
+    title: "ANGEL Soft Robotic Gripper",
+    type: "Research · Soft robotics",
+    description: "Co-authored research on a cable-driven compliant gripper. Our team tested 56 tomatoes with zero immediate visible damage.",
+    skills: ["Soft robotics", "TPU", "Testing"],
+    href: "/projects/angel",
+    visual: "soft"
   },
   {
     index: "02",
     title: "LARM Robotic Gripper",
     type: "Mechanical design · Robotics",
-    description: "A compact gripper mechanism with a three-gear transmission, synchronized claw motion, tolerance planning, and compliant contact pads.",
+    description: "Designed and fabricated a three-gear PETG end effector with cast silicone pads; successfully gripped a 500 mL beaker after 3–4 prototype iterations.",
     skills: ["Mechanisms", "CAD", "Prototyping"],
     href: "/projects/larm",
     visual: "gripper"
   },
   {
     index: "03",
-    title: "ANGEL Soft Robotic Gripper",
-    type: "Research · Soft robotics",
-    description: "CAD development and TPU pocket iterations for a soft robotic gripper, supported by experimental testing and a co-authored publication.",
-    skills: ["Soft robotics", "TPU", "Testing"],
-    href: "/projects/angel",
-    visual: "soft"
+    title: "Biotex Medical Device R&D",
+    type: "Professional · Medical devices",
+    description: "Medical device mechanisms and fabrication tooling, with 20+ components taken through engineering documentation and approval.",
+    skills: ["SolidWorks", "Fixture design", "DFM"],
+    href: "/projects/biotex",
+    visual: "fixture"
   },
   {
     index: "04",
@@ -58,14 +58,13 @@ const projects = [
         </div>
         <div class="hero-copy" data-reveal>
           <span class="eyebrow">Mechanical engineering · Medical technology</span>
-          <h1>Designing mechanisms that turn precise ideas into <em>working hardware.</em></h1>
+          <h1>Antonio Vazquez.<br /><em>Mechanical engineering.</em></h1>
           <p>
-            I’m Antonio Rafael Vazquez Pantoja, a mechanical engineering student focused on surgical robotics,
-            orthopedic devices, and prototype development.
+            I’m a Texas A&amp;M mechanical engineering student interested in surgical robotics and medical devices. I design, prototype and test mechanical systems, from compliant grippers to manufacturing fixtures.
           </p>
           <div class="hero-actions">
             <a class="button button--primary" href="#work">View selected work <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/resume/Antonio_Vazquez_Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -89,9 +88,10 @@ const projects = [
           </div>
         </div>
 
-        <div class="hero-index" aria-hidden="true">01 / 04</div>
+        
       </section>
 
+      <section class="portfolio-highlights section-pad" aria-label="Engineering highlights"><article><strong>56</strong><span>Tomatoes tested by ANGEL research team</span></article><article><strong>20+</strong><span>Components through engineering approval</span></article><article><strong>3–4</strong><span>LARM prototype iterations</span></article></section>
       <section id="work" class="work-section section-pad">
         <div class="section-heading" data-reveal>
           <div>
@@ -119,10 +119,10 @@ const projects = [
                 ) : project.visual === "gripper" ? (
                   <img
                     class="project-image project-image--wide"
-                    src="/images/larm/larm-gripper-cad.png"
+                    src="/images/larm/larm-three-gear-transmission.png"
                     alt=""
-                    width="1072"
-                    height="853"
+                    width="1672"
+                    height="941"
                     loading="lazy"
                     decoding="async"
                   />
@@ -177,23 +177,23 @@ const projects = [
 
       <section id="experience" class="experience-section section-pad">
         <div class="section-heading section-heading--compact" data-reveal>
-          <div><span class="eyebrow">Experience & education</span><h2>Applied engineering in medical technology and research.</h2></div>
+          <div><span class="eyebrow">Experience & education</span><h2>Engineering experience</h2></div>
         </div>
         <div class="timeline" data-reveal>
           <article>
             <span class="timeline-marker"></span>
-            <div><span class="timeline-label">Mechanical Engineering Intern</span><h3>Biotex, Inc.</h3></div>
-            <p>Medical-device fixtures, CAD development, prototype fabrication, and manufacturing support.</p>
+            <div><span class="timeline-label">May–August 2026 · Houston, TX</span><h3>Biotex, Inc.</h3></div>
+            <p>R&amp;D Mechanical Engineering Intern — medical device mechanisms, fabrication tooling and formal engineering approvals. <a class="text-link" href="/projects/biotex">Case study ↗</a></p>
           </article>
           <article>
             <span class="timeline-marker"></span>
-            <div><span class="timeline-label">Mechanical design research</span><h3>Robotics & biomedical projects</h3></div>
+            <div><span class="timeline-label">2025–Present · College Station, TX</span><h3>Texas A&amp;M Research</h3></div>
             <p>Robotic grippers, experimental fixtures, material testing, and publication-supported design work.</p>
           </article>
           <article>
             <span class="timeline-marker"></span>
-            <div><span class="timeline-label">Manufacturing</span><h3>Process improvement</h3></div>
-            <p>Hands-on production support and practical improvements grounded in shop-floor constraints.</p>
+            <div><span class="timeline-label">October 2023–July 2026 · Brenham, TX</span><h3>Del Sol Foods</h3></div>
+            <p>Manufacturing and Industrial Engineering Intern — equipment evaluation contributed to a 30% reduction in labor requirements and $2,000 in avoided capital expense.</p>
           </article>
           <article>
             <span class="timeline-marker"></span>
@@ -205,8 +205,8 @@ const projects = [
 
       <section id="contact" class="contact-section section-pad">
         <div class="contact-card" data-reveal>
-          <span class="eyebrow">Next build</span>
-          <h2>Have a mechanical design problem worth working through?</h2>
+          <span class="eyebrow">Contact</span>
+          <h2>Let’s connect.</h2>
           <p>I’m interested in opportunities involving surgical robotics, orthopedic devices, medical technology, and prototype development.</p>
           <div class="contact-actions">
             <a class="button button--primary" href="mailto:antonioraf.vqz@gmail.com">Email Antonio <span aria-hidden="true">↗</span></a>
