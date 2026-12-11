@@ -19,6 +19,10 @@ import Footer from "../../components/Footer.astro";
           <p>A lightweight, cable-driven gripper developed to handle delicate fruit with adaptive contact, low mechanical complexity, and tunable grip strength.</p>
         </div>
 
+        <figure class="mechanism-graphic" style="margin:0 0 28px;background:var(--navy-950)">
+          <a href="/images/Final_ANGEL_Design.jpg" target="_blank" rel="noopener"><img src="/images/Final_ANGEL_Design.jpg" alt="Final physical ANGEL soft robotic gripper design" style="display:block;width:100%;max-height:660px;object-fit:contain" decoding="async" fetchpriority="high" /></a>
+          <figcaption>Final ANGEL gripper prototype — physical implementation of the cable-driven design.</figcaption>
+        </figure>
         <div class="angel-gallery" data-reveal>
           <figure>
             <div class="angel-gallery__media">
@@ -71,6 +75,10 @@ import Footer from "../../components/Footer.astro";
       </section>
 
       <section class="case-section section-pad"><div><span class="eyebrow">Design iteration · Failure analysis</span><h2>Change the cable, not just the pocket.</h2></div><div class="prose"><p><strong>Problem:</strong> The initial fishing line cut into the TPU pockets. Its small diameter concentrated contact loads, and its surface provided less friction than desired.</p><p><strong>Corrective action:</strong> I selected larger-diameter steel cable with a rougher surface finish to distribute contact loads and improve friction. This material change complemented the motor sizing and spool calculations rather than relying on geometry alone.</p><p><strong>Lesson:</strong> Cable diameter, surface finish and compliant material interactions matter as much as actuator capacity. Contact pressure and friction improvements were design objectives, not separately quantified test results.</p></div></section>
+      <section class="case-section section-pad">
+        <div><span class="eyebrow">Prototype evolution</span><h2>Build, evaluate, and refine.</h2></div>
+        <div class="prose"><figure class="mechanism-graphic" style="margin:0 0 18px;background:var(--navy-950)"><a href="/images/Older%20Versions%20of%20Angel.jpg" target="_blank" rel="noopener"><img src="/images/Older%20Versions%20of%20Angel.jpg" alt="Earlier ANGEL gripper prototype versions" style="display:block;width:100%;height:auto;object-fit:contain" loading="lazy" decoding="async" /></a><figcaption>Earlier ANGEL prototypes documenting the evolution of the gripper design.</figcaption></figure><p>The earlier prototypes provide context for the mechanical design iterations, including the changes to cable selection, pocket interfaces and actuator packaging described above.</p></div>
+      </section>
       <section class="case-section section-pad case-section--dark angel-publication">
         <div>
           <span class="eyebrow">03 &middot; Publication</span>
