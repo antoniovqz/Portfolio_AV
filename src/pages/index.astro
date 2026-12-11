@@ -39,15 +39,6 @@ const projects = [
     skills: ["Tensile testing", "Corrosion", "Failure analysis"],
     href: "/projects/magnesium-staples",
     visual: "staples"
-  },
-  {
-    index: "05",
-    title: "RF Balloon Catheter Test Bed",
-    type: "Biomedical research · Cardiovascular devices",
-    description: "Three fixture iterations for RF balloon-catheter evaluation, improving tissue positioning, electrode contact, load distribution, and energy-transfer consistency.",
-    skills: ["Fixture design", "RF PCB assembly", "Validation"],
-    href: "/projects/rf-balloon-catheter",
-    visual: "catheter"
   }
 ];
 ---
@@ -139,16 +130,6 @@ const projects = [
                   <div class="staple-visual">
                     <span></span><span></span><span></span><i></i>
                   </div>
-                ) : project.visual === "catheter" ? (
-                  <img
-                    class="project-image"
-                    src="/images/rf-balloon-catheter/test-bed-cad.png"
-                    alt=""
-                    width="762"
-                    height="997"
-                    loading="lazy"
-                    decoding="async"
-                  />
                 ) : (
                   <div class="schematic">
                     <span></span><span></span><span></span><span></span>
