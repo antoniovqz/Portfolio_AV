@@ -3,19 +3,74 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 ---
-<BaseLayout title="Biotex Medical Device R&D | Antonio Vazquez" description="Mechanical product development, analytical verification, manufacturability and design controls in a regulated medical device environment.">
-<div class="page-shell"><Header compact /><main id="main">
-<section class="case-hero section-pad">
-<a class="back-link" href="/#work">← Selected work</a>
-<div class="case-title"><span class="eyebrow">Industry · Houston, Texas · May–August 2026</span><h1>Biotex medical device R&amp;D</h1><p>Turning functional requirements into manufacturable mechanical hardware through analysis, prototyping, verification and documented iteration.</p></div>
-<dl class="case-facts"><div><dt>Role</dt><dd>R&amp;D mechanical engineering intern</dd></div><div><dt>Scope</dt><dd>Mechanisms, tooling and design controls</dd></div><div><dt>Documentation</dt><dd>20+ components through engineering approval</dd></div></dl>
-<p>Confidentiality note: This case study describes my engineering approach and responsibilities. Proprietary geometry, internal documents, product specifications and confidential test results are intentionally omitted.</p>
-</section>
-<section class="case-section section-pad"><div><span class="eyebrow">01 · Requirements &amp; ownership</span><h2>Translate a test need into a mechanical system.</h2></div><div class="prose"><p>I developed an automated medical device test mechanism, starting with documented functional requirements. The design needed repeatable positioning, resistance to reaction loads, and practical assembly and maintenance access.</p><p>I evaluated mechanical concepts, selected components, developed CAD assemblies and produced physical prototypes for testing and design review.</p></div></section>
-<section class="case-section section-pad"><div><span class="eyebrow">02 · Analytical verification</span><h2>Use calculations and physical evidence to select a design.</h2></div><div class="prose"><p>For a compliant retention feature, I calculated deflection by hand and physically tested alternative designs. I used the results to select the preferred iteration and maintained identifiable revision records for engineering change control.</p><p>I also investigated mechanical deformation in the test mechanism and revised its component interfaces to address the problem.</p></div></section>
-<section class="case-section section-pad"><div><span class="eyebrow">03 · Manufacturing &amp; supplier feedback</span><h2>Design for the process, not just the CAD model.</h2></div><div class="prose"><p>I designed fabrication fixtures and components for machining, injection molding and additive manufacturing. When supplier feedback identified difficult-to-manufacture features in a precision fixture, I revised its geometry to improve feasibility.</p><p>I compared materials and manufacturing approaches, considered draft angles and process limitations, and prepared drawings with datums, hole callouts and critical-to-function dimensions. Assembly drawings and bills of materials supported design review and assembly.</p></div></section>
-<section class="case-section section-pad"><div><span class="eyebrow">04 · Failure analysis &amp; risk</span><h2>Investigate potential failure before proposing mitigation.</h2></div><div class="prose"><p>I documented potential mechanical and material failure modes for a medical device component, considered their safety implications, and performed repeated tensile tests with recorded loading and crosshead-speed settings.</p><p>I recommended alternative materials based on the investigation. Verification of the proposed change was not completed during my internship, so I do not claim that the risk was resolved.</p></div></section>
-<section class="case-section section-pad case-section--dark"><div><span class="eyebrow">05 · Design controls</span><h2>Make engineering decisions traceable.</h2></div><div class="prose"><p>I contributed to organizing and maintaining Design History File (DHF) documentation, including design inputs, outputs, verification activities and identifiable design iterations. I prepared engineering drawings, bills of materials and formal change requests, and presented design decisions to my mentor and other engineers.</p><p>More than 20 components progressed through engineering approval. This work connected design intent, manufacturing constraints, physical evidence and regulated engineering documentation.</p></div></section>
-<section class="case-section section-pad case-results"><div><span class="eyebrow">06 · Lessons learned</span><h2>Good design is more than functional geometry.</h2></div><div class="prose"><p>My internship reinforced the importance of measurable requirements, analytical reasoning, supplier collaboration, repeatable testing and clear revision history. These practices are central to developing mechanical systems that can be manufactured, reviewed and improved responsibly.</p></div></section>
-<section class="next-project section-pad"><span class="eyebrow">Next project</span><a href="/projects/angel"><span>ANGEL soft robotic gripper</span><span aria-hidden="true">↗</span></a></section>
-</main><Footer /></div></BaseLayout>
+<BaseLayout title="Biotex Medical Device R&D | Antonio Vazquez" description="Automated puncture testing, catheter tooling and transformer design at Biotex.">
+  <div id="top" class="page-shell">
+    <Header compact />
+    <main id="main">
+      <section class="case-hero section-pad">
+        <a class="back-link" href="/#work">← Selected work</a>
+        <div class="case-title">
+          <span class="eyebrow">Industry · Houston, Texas · May–August 2026</span>
+          <h1>Biotex medical device R&amp;D</h1>
+          <p>I designed test equipment and manufacturing tools at Biotex. Three projects taught me how housing tolerances, cutting tool access and molding constraints can change a design.</p>
+        </div>
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>R&amp;D mechanical engineering intern</dd></div>
+          <div><dt>Focus</dt><dd>Mechanisms and manufacturing</dd></div>
+          <div><dt>Design controls</dt><dd>20+ components through engineering approval</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-section section-pad case-section--intro">
+        <div>
+          <span class="eyebrow">01 · Automated puncture testing</span>
+          <h2>A housing that slipped and cracked</h2>
+        </div>
+        <div class="prose">
+          <p>Biotex needed to automate a manual protocol requiring 2,000 punctures. I designed a CNC-based four-needle fixture, selected components and built prototypes. Biotex now uses the fixture.</p>
+          <p>Two problems surfaced during development. Housing tolerances let the shaft slip, and stress concentrated at a sharp transition. I increased the wall thickness and fillet radii to reinforce the housing. Over five iterations, I also calculated snap-fit strain and bench-tested needle retention before choosing the final design.</p>
+        </div>
+      </section>
+
+      <section class="case-section section-pad">
+        <div>
+          <span class="eyebrow">02 · Catheter tooling</span>
+          <h2>Making narrow features machinable</h2>
+        </div>
+        <div class="prose">
+          <p>I designed aluminum cutting jigs for 3–15 Fr catheters. A supplier flagged narrow features that were difficult to machine. I revised the geometry around the cutting tool’s access limits and updated the fabrication drawings.</p>
+          <p>I also reverse-engineered a skiving tool to guide controlled material removal during catheter fabrication.</p>
+        </div>
+      </section>
+
+      <section class="case-section section-pad case-section--intro">
+        <div>
+          <span class="eyebrow">03 · Transformer bobbin</span>
+          <h2>Adapting a machined part for molding</h2>
+        </div>
+        <div class="prose">
+          <p>I led material selection and obtained supplier quotes for the machined bobbin. For the molded design, I revisited wall thickness, chamfers and draft, then specified datums and critical dimensions on the drawings.</p>
+          <p>The redesign reduced manufacturing complexity and cost. Biotex uses the revised bobbin in its current prototype.</p>
+        </div>
+      </section>
+
+      <section class="case-section section-pad">
+        <div>
+          <span class="eyebrow">04 · Design controls</span>
+          <h2>From drawing to approval</h2>
+        </div>
+        <div class="prose">
+          <p>I prepared GD&amp;T drawings, bills of materials and change requests and presented design decisions in engineering reviews. More than 20 components progressed through approval. I helped maintain revision histories linking design inputs, outputs and verification activities in the Design History File.</p>
+          <p>I also documented potential failure modes and performed tensile tests on an adhesive bond. I summarized the results and recommended materials for further testing.</p>
+          <p class="analysis-note">This account omits proprietary geometry, internal records and confidential test results.</p>
+        </div>
+      </section>
+
+      <section class="next-project section-pad">
+        <span class="eyebrow">Next project</span>
+        <a href="/projects/larm"><span>LARM robotic gripper</span><span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

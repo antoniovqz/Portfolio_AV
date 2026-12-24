@@ -16,7 +16,7 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title" data-reveal>
           <span class="eyebrow">Research &middot; Soft robotics</span>
           <h1>ANGEL soft robotic gripper</h1>
-          <p>A lightweight, cable-driven gripper developed to handle delicate fruit with adaptive contact, low mechanical complexity, and tunable grip strength.</p>
+          <p>I designed the motor housing, cable routing, TPU pockets and Franka arm interface for a gripper that picked 56 tomatoes without immediate visible damage.</p>
         </div>
 
         <figure class="mechanism-graphic" style="margin:0 0 28px;background:var(--navy-950)">
@@ -70,41 +70,58 @@ import Footer from "../../components/Footer.astro";
         <div><span class="eyebrow">02 &middot; Design</span><h2>A drawstring-inspired mechanism closes soft TPU pockets around the fruit.</h2></div>
         <div class="prose">
           <p>Steel cables routed through 3D-printed TPU pockets pull the flexible surfaces inward to envelop the fruit. A second cable path opens the pockets when the closing mechanism is released.</p>
-          <p>Two compact servo motors provide cable actuation and feedback while the cylindrical housing protects the drive hardware and supports integration with a robotic system.</p>
+          <p>I used a Python PID controller to regulate DYNAMIXEL servo position and velocity from voltage inputs. The team’s grasp experiments used the motors’ built-in current control, with a 100 mA reference for most grasps.</p>
+          <figure class="mechanism-graphic">
+            <a href="/images/angel/cable-routing.png">
+              <img loading="lazy" src="/images/angel/cable-routing.png" width="880" height="480" alt="Top view of closing cables wrapping around the fruit and side view of opening cables pulling the pockets apart" />
+            </a>
+            <figcaption>Figure 7 from our preprint. The arrows trace the closing and opening cable paths.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="case-section section-pad"><div><span class="eyebrow">03 · Design iteration · Failure analysis</span><h2>Change the cable, not just the pocket.</h2></div><div class="prose"><p><strong>Problem:</strong> The initial fishing line cut into the TPU pockets. Its small diameter concentrated contact loads, and its surface provided less friction than desired.</p><p><strong>Corrective action:</strong> I selected larger-diameter steel cable with a rougher surface finish to distribute contact loads and improve friction. This material change complemented the motor sizing and spool calculations rather than relying on geometry alone.</p><p><strong>Lesson:</strong> Cable diameter, surface finish and compliant material interactions matter as much as actuator capacity. Contact pressure and friction improvements were design objectives, not separately quantified test results.</p></div></section>
       <section class="case-section section-pad">
-        <div><span class="eyebrow">04 · Prototype evolution</span><h2>Build, evaluate, and refine.</h2></div>
-        <div class="prose"><figure class="mechanism-graphic" style="margin:0 0 18px;background:var(--navy-950)"><a href="/images/Older%20Versions%20of%20Angel.jpg" target="_blank" rel="noopener"><img src="/images/Older%20Versions%20of%20Angel.jpg" alt="Earlier ANGEL gripper prototype versions" style="display:block;width:100%;height:auto;object-fit:contain" loading="lazy" decoding="async" /></a><figcaption>Earlier ANGEL prototypes documenting the evolution of the gripper design.</figcaption></figure><p>The earlier prototypes provide context for the mechanical design iterations, including the changes to cable selection, pocket interfaces and actuator packaging described above.</p></div>
+        <div><span class="eyebrow">03 · Failure analysis</span><h2>Why the pockets tore</h2></div>
+        <div class="prose">
+          <p>The original fishing line cut into the TPU along a narrow contact strip. I selected a larger-diameter steel cable to spread the load over more of the pocket. Its rougher surface also offered a way to increase friction.</p>
+          <p>I based that change on the location of the tears. Our grasp tests evaluated the complete gripper, so the results cannot isolate the effect of cable diameter alone.</p>
+        </div>
+      </section>
+      <section class="case-section section-pad">
+        <div><span class="eyebrow">04 · Prototype evolution</span><h2>From early prototypes to a complete grasp</h2></div>
+        <div class="prose"><figure class="mechanism-graphic" style="margin:0 0 18px;background:var(--navy-950)"><a href="/images/Older%20Versions%20of%20Angel.jpg" target="_blank" rel="noopener"><img src="/images/Older%20Versions%20of%20Angel.jpg" alt="Earlier ANGEL gripper prototype versions" style="display:block;width:100%;height:auto;object-fit:contain" loading="lazy" decoding="async" /></a><figcaption>Earlier ANGEL prototypes documenting the evolution of the gripper design.</figcaption></figure><figure class="mechanism-graphic">
+            <a href="/images/angel/grasp-sequence.jpg">
+              <img src="/images/angel/grasp-sequence.jpg" width="1330" height="550" loading="lazy" alt="Five frames show the gripper approaching, enclosing, securing and detaching an artificial strawberry" />
+            </a>
+            <figcaption>Figure 3 from our preprint. This demonstration used an artificial strawberry. The damage trials used real tomatoes.</figcaption>
+          </figure></div>
       </section>
       <section class="case-section section-pad case-section--dark angel-publication">
         <div>
-          <span class="eyebrow">05 &middot; Publication</span>
+          <span class="eyebrow">05 &middot; Research preprint</span>
           <h2>ANGEL: A Novel Gripper for Versatile and Light-touch Fruit Harvesting</h2>
         </div>
         <div class="publication-panel">
           <p class="publication-authors">Dharmik Patel, Antonio Rafael Vazquez Pantoja, Jiuzhou Lei, Kiju Lee, Xiao Liang, and Minghui Zheng</p>
-          <p>Our team tested 56 tomatoes (21–51 mm diameter), recording 0% immediate visible damage. Five-day bruising rates were 8.6% for medium tomatoes and 9.0% for small tomatoes (Table II).</p><p>The paper documents a nine-component design and two Dynamixel XL330-M288T motors, with a 100 mA reference current selected experimentally for most grasps. Figures 4, 5, 7, and 9–12 provide assembly details, pocket variants, cable routing, and validation plots.</p>
+          <p>Our team tested 56 tomatoes (21–51 mm diameter), recording 0% immediate visible damage. Five-day bruising rates were 8.6% for medium tomatoes and 9.0% for small tomatoes (Table II).</p><p>See Table II for the damage data and Figure 9 for the motor response during a grasp.</p>
           <div class="publication-actions">
             <a class="button button--primary" href="https://arxiv.org/abs/2510.18127" target="_blank" rel="noreferrer">Read on arXiv <span aria-hidden="true">&nearr;</span></a>
-            <a class="text-link" href="/publications/ANGEL-publication.pdf" target="_blank">View publication PDF <span aria-hidden="true">&rarr;</span></a>
+            <a class="text-link" href="/publications/ANGEL-publication.pdf" target="_blank">View preprint PDF <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </section>
 
       <section class="case-section section-pad case-results">
-        <div><span class="eyebrow">06 &middot; Contribution</span><h2>Mechanical development supported a tested, publication-ready research system.</h2></div>
+        <div><span class="eyebrow">06 &middot; Contribution</span><h2>Packaging the drive inside the gripper</h2></div>
         <div class="prose">
-          <p>I designed the motor housing, cable spools, wire guides, pocket support structures and mounting interface to the Franka manipulator. I performed motor sizing and spool geometry calculations, evaluated packaging and assembly constraints, and fabricated components in PLA, PETG and TPU. My mechanical design work connected actuator selection, transmission geometry, material behavior and integration with the Franka manipulator. The experimental results reported in the paper reflect the research team's collective work.</p>
-          <p>The resulting work demonstrates how compliant geometry, simple cable routing, and compact actuator packaging can create a gentler robotic end-effector.</p>
+          <p>I designed the housing around two DYNAMIXEL XL330-M288-T servos and routed the cables from the spools to the flexible pockets. I fabricated the parts in PLA, PETG and TPU, checking assembly access and wire clearance at each iteration.</p>
+          <p>I also designed the mounting interface for a Franka arm. The fruit-handling results reflect our team’s gripper tests.</p>
         </div>
       </section>
 
       <section class="next-project section-pad">
         <span class="eyebrow">Next project</span>
-        <a href="/projects/larm"><span>LARM robotic gripper</span><span aria-hidden="true">&nearr;</span></a>
+        <a href="/projects/biotex"><span>Biotex medical device R&amp;D</span><span aria-hidden="true">&nearr;</span></a>
       </section>
     </main>
     <Footer />

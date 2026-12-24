@@ -1,0 +1,63 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+<BaseLayout title="RF Balloon Catheter Test Fixture | Antonio Vazquez" description="How a compliant fixture interface reduced tissue tearing during radiofrequency balloon catheter research.">
+  <div id="top" class="page-shell">
+    <Header compact />
+    <main id="main">
+      <section class="case-hero section-pad">
+        <a class="back-link" href="/#work">← Selected work</a>
+        <div class="case-title">
+          <span class="eyebrow">Biomedical research · Texas A&amp;M</span>
+          <h1>RF balloon catheter test fixture</h1>
+          <p>I redesigned the surface that held tissue during radiofrequency balloon catheter testing. Visible tearing went from nearly every trial to zero observed tears in 15–20 trials with the revised fixture.</p>
+        </div>
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>Undergraduate research assistant</dd></div>
+          <div><dt>Prototypes</dt><dd>10 catheter assemblies</dd></div>
+          <div><dt>Fixture development</dt><dd>Three design iterations</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-section section-pad case-section--intro">
+        <div>
+          <span class="eyebrow">01 · Test design</span>
+          <h2>Separating fixture damage from catheter effects</h2>
+        </div>
+        <div class="prose">
+          <p>We needed to produce a consistent lesion geometry in tissue during benchtop testing. When tissue tore against the fixture, it became difficult to assess the catheter’s effect.</p>
+          <p>I assembled ten catheter prototypes by soldering lead wires and bonding circuit boards. I also worked on the fixture that positioned the tissue for each test.</p>
+        </div>
+      </section>
+
+      <section class="case-section section-pad">
+        <div>
+          <span class="eyebrow">02 · Mechanical design</span>
+          <h2>Changing how the fixture contacted tissue</h2>
+        </div>
+        <div class="prose">
+          <p>I traced the tearing to concentrated loads at the fixture corners. Over three fixture iterations, I considered how the contact geometry and material hardness affected tissue support.</p>
+          <p>I selected a silicone material and hardness from those available in the lab and shaped a compliant interface to spread contact loads while maintaining the required tissue position.</p>
+        </div>
+      </section>
+
+      <section class="case-section section-pad case-section--intro">
+        <div>
+          <span class="eyebrow">03 · Bench results</span>
+          <h2>Preserving lesion geometry</h2>
+        </div>
+        <div class="prose">
+          <p>With the revised interface, we observed no visible tearing across 15–20 trials. The tissue retained the target lesion geometry, so the team could evaluate the catheter without the recurring damage at the fixture edges.</p>
+        </div>
+      </section>
+
+      <section class="next-project section-pad">
+        <span class="eyebrow">Next project</span>
+        <a href="/projects/magnesium-staples"><span>Bioabsorbable magnesium staples</span><span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

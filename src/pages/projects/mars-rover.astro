@@ -3,8 +3,91 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 ---
-<BaseLayout title="Mars Rover System Optimization | Antonio Vazquez" description="Python-based simulated mission design and constrained optimization.">
-<div class="page-shell"><Header compact /><main id="main">
-<section class="case-hero section-pad"><a class="back-link" href="/#work">← Selected work</a><div class="case-title"><span class="eyebrow">Computational engineering · MEEN 357</span><h1>Mars rover system optimization</h1><p>A numerical engineering project balancing simulated mission performance, subsystem selection and cost.</p></div><dl class="case-facts"><div><dt>Role</dt><dd>Design-space exploration & numerical analysis</dd></div><div><dt>Tools</dt><dd>Python · numerical simulation</dd></div><div><dt>Final simulated cost</dt><dd>$5.31M</dd></div></dl></section><section class="case-section section-pad"><div><span class="eyebrow">01 · Workflow</span><h2>Optimize the entire mission, not just the rover.</h2></div><div class="prose"><p>The team evaluated entry, descent and landing alongside rover traversal. I contributed to directing, modifying, debugging and testing the numerical design workflow, including AI-assisted code development.</p><div class='analysis-flow'><span>Define candidate design</span><span>Simulate landing</span><span>Simulate traversal</span><span>Check constraints and cost</span><span>Refine design</span></div></div></section><section class="case-section section-pad"><div><span class="eyebrow">02 · Trade-offs</span><h2>Search a constrained design space.</h2></div><div class="prose"><p>Variables included parachute diameter, wheel radius, chassis mass, gear diameter, fuel allocation, motor selection and battery configuration. Candidate designs were evaluated against landing, clearance, travel and budget requirements.</p><p>The final design used a 15.25 m parachute, 0.7 m wheel radius, 250 kg magnesium chassis, 0.07 m gear diameter, 230 kg fuel per rocket and six PbAcid-1 battery modules.</p></div></section><section class="case-section section-pad"><div><span class="eyebrow">03 · Results</span><h2>26.2% below the mission budget.</h2></div><div class="prose"><p>Final simulated mission cost: $5,311,154.16 against a $7.2 million budget. Total simulated mission time: 838.02 s. The final landing speed was approximately 0.1 m/s and sky crane clearance approximately 7.6 m.</p><div class='analysis-bars' role='img' aria-label='Budget 7.2 million dollars; final simulated cost 5.31 million dollars'><div><span>Budget · $7.20M</span><i style='width:100%'></i></div><div><span>Final design · $5.31M</span><i style='width:73.77%'></i></div></div><p class='analysis-note'>Simulation results, not measured physical rover performance. Graphic derived from reported project values.</p></div></section>
-<section class="next-project section-pad"><span class="eyebrow">Next project</span><a href="/projects/magnesium-staples"><span>Bioabsorbable magnesium staples</span><span aria-hidden="true">↗</span></a></section>
-</main><Footer /></div></BaseLayout>
+<BaseLayout title="Mars Rover System Optimization | Antonio Vazquez" description="Python simulations of rover landing, traversal, cost and terrain performance.">
+  <div id="top" class="page-shell">
+    <Header compact />
+    <main id="main">
+      <section class="case-hero section-pad">
+        <a class="back-link" href="/#work">← Selected work</a>
+        <div class="case-title">
+          <span class="eyebrow">Computational engineering · MEEN 357</span>
+          <h1>Mars rover system optimization</h1>
+          <p>I wrote the Python code that screened 243 configurations and tested promising designs on steeper terrain. The final simulation landed at 0.10 m/s and completed a 1 km traverse for an estimated $5.31 million.</p>
+        </div>
+        <dl class="case-facts">
+          <div><dt>Role</dt><dd>Simulation code and numerical analysis</dd></div>
+          <div><dt>Method</dt><dd>Full factorial design of experiments</dd></div>
+          <div><dt>Mission budget</dt><dd>$7.20 million</dd></div>
+        </dl>
+      </section>
+
+      <section class="case-section section-pad case-section--intro">
+        <div>
+          <span class="eyebrow">01 · Design space</span>
+          <h2>Five variables, 243 combinations</h2>
+        </div>
+        <div class="prose">
+          <p>I wrote, debugged and tested the project code with AI assistance. My teammates and I collaborated on the report. I set three levels for each of five variables and simulated every combination. The initial search held the motor type, chassis material and battery configuration constant.</p>
+          <table class="design-grid">
+            <caption>Initial simulation inputs</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Three levels</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Parachute diameter</th><td>14, 16.5, 19 m</td></tr>
+              <tr><th scope="row">Wheel radius</th><td>0.3, 0.5, 0.7 m</td></tr>
+              <tr><th scope="row">Chassis mass</th><td>250, 400, 800 kg</td></tr>
+              <tr><th scope="row">Gear diameter</th><td>50, 65, 90 mm</td></tr>
+              <tr><th scope="row">Fuel per rocket</th><td>200, 245, 290 kg</td></tr>
+            </tbody>
+          </table>
+          <div class="analysis-flow">
+            <span><strong>243 candidates</strong> · Three levels for each of five variables (3⁵)</span>
+            <span><strong>Descent</strong> · Check touchdown speed below 1 m/s, clearance and fuel reserve</span>
+            <span><strong>Traversal</strong> · Simulate 1 km for successful landings and check battery capacity</span>
+            <span><strong>Selection</strong> · Compare mission times within chassis strength and budget limits</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section section-pad">
+        <div>
+          <span class="eyebrow">02 · Terrain testing</span>
+          <h2>Why I kept testing after the fastest run</h2>
+        </div>
+        <div class="prose">
+          <p>The fastest feasible initial design completed the supplied course in 489.17 seconds. I then varied the gear diameter and battery configuration to investigate steeper terrain, including constant grades up to 30° and a 200 m segment at 30°.</p>
+          <p>I screened candidates for completing the full kilometer within the battery limit. I then varied parachute diameter and fuel load and compared battery types. The final configuration used a 15.25 m parachute, 230 kg of fuel per rocket, a 250 kg magnesium chassis, 0.7 m wheels, a 70 mm gear and six lead-acid modules.</p>
+        </div>
+      </section>
+
+      <section class="case-section section-pad case-section--intro">
+        <div>
+          <span class="eyebrow">03 · Trade-offs</span>
+          <h2>Lower cost, longer mission</h2>
+        </div>
+        <div class="prose">
+          <p>The final design cost about $601,000 less than the fastest initial candidate. On the original terrain, the mission took about 349 seconds longer. The two runs below include descent and driving.</p>
+          <figure class="mission-chart">
+            <figcaption>Cost and mission time on the original terrain</figcaption>
+            <div class="mission-plot">
+              <span class="mission-point initial">Initial fastest<br />$5.91M · 489 s</span>
+              <span class="mission-point final">Final design<br />$5.31M · 838 s</span>
+              <span class="plot-top">$6.2M</span><span class="plot-bottom">$5.0M</span>
+              <span class="plot-start">400 s</span><span class="plot-end">900 s</span>
+            </div>
+          </figure>
+          <div class="analysis-bars">
+            <div><span>Budget · $7.20M</span><i style="width:100%"></i></div>
+            <div><span>Final estimate · $5.31M</span><i style="width:73.77%"></i></div>
+          </div>
+          <p>The final design came in 26.2% below budget. The simulated descent took 196.38 seconds and left 7.6 m of sky crane clearance. Driving took 641.64 seconds.</p>
+        </div>
+      </section>
+
+      <section class="next-project section-pad">
+        <span class="eyebrow">Next project</span>
+        <a href="/projects/angel"><span>ANGEL soft robotic gripper</span><span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>

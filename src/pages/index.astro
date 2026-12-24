@@ -5,65 +5,70 @@ import Footer from "../components/Footer.astro";
 
 const projects = [
   {
-    index: "01",
     title: "ANGEL Soft Robotic Gripper",
     type: "Research · Soft robotics",
-    description: "Designed actuator packaging, cable routing and the robot interface; sized motors and refined cable materials. Our team tested 56 tomatoes with zero immediate visible damage.",
-    skills: ["Actuator sizing", "Soft robotics", "Testing"],
+    description: "I designed the motor housing, cable routing, soft pockets and robot mount. Our team picked 56 tomatoes without immediate visible damage.",
+    skills: ["Soft robotics", "PID control", "Prototyping"],
     href: "/projects/angel",
-    visual: "soft"
+    visual: "soft",
+    image: "/images/Final_ANGEL_Design.jpg"
   },
   {
-    index: "02",
-    title: "LARM Robotic Gripper",
-    type: "Mechanical design · Robotics",
-    description: "Designed and fabricated a three-gear PETG end effector with cast silicone pads; successfully gripped a 500 mL beaker after 3–4 prototype iterations.",
-    skills: ["Gear transmission", "CAD", "Prototyping"],
-    href: "/projects/larm",
-    visual: "gripper"
-  },
-  {
-    index: "03",
     title: "Biotex Medical Device R&D",
     type: "Professional · Medical devices",
-    description: "Developed and verified mechanical test mechanisms and fabrication tooling, contributed to design history documentation, and advanced 20+ components through engineering approval.",
+    description: "I developed a puncture fixture now in use at Biotex, designed catheter tooling and helped move more than 20 components through engineering approval.",
     skills: ["Design controls", "Mechanism design", "Verification"],
     href: "/projects/biotex",
     visual: "fixture"
   },
   {
-    index: "04",
-    title: "Bolted I-Beam FEA",
-    type: "Structural mechanics · Simulation & testing",
-    description: "Compared three PLA beam configurations using SolidWorks Simulation and physical tests; compared predicted stiffness and stress with physical bending-test results.",
-    skills: ["FEA", "SolidWorks", "Validation"],
-    href: "/projects/ibeam-fea",
-    visual: "fea"
+    title: "LARM Robotic Gripper",
+    type: "Mechanical design · Robotics",
+    description: "I built a three-gear gripper, redesigned its wrist mount and integrated it with the team’s arm to lift 500 mL beakers. The early CAD model shows the gear layout.",
+    skills: ["Gear transmission", "CAD", "Prototyping"],
+    href: "/projects/larm",
+    visual: "gripper",
+    image: "/images/larm/larm-gripper-cad.png"
   },
   {
-    index: "05",
-    title: "Mars Rover System Optimization",
-    type: "Computational engineering · Python",
-    description: "Optimized simulated landing and rover traversal under engineering constraints, with a final mission cost 26.2% below budget.",
-    skills: ["Python", "Optimization", "Simulation"],
-    href: "/projects/mars-rover",
-    visual: "rover"
+    title: "RF Balloon Catheter Test Fixture",
+    type: "Biomedical research · Device testing",
+    description: "I redesigned the silicone interface to protect tissue during testing. The revised fixture preserved the target lesion geometry with no visible tearing across 15–20 trials.",
+    skills: ["Fixture design", "Silicone", "Bench testing"],
+    href: "/projects/rf-balloon-catheter",
+    visual: "catheter"
   },
   {
-    index: "06",
     title: "Bioabsorbable Magnesium Staples",
     type: "Biomedical research · Implant mechanics",
-    description: "Corrosion-mechanical testing and tensile characterization of magnesium surgical staples across varied bend geometries and progressive degradation conditions.",
+    description: "I designed three generations of corrosion fixtures and tested how four bend radii and different exposure times affected magnesium staple wire.",
     skills: ["Tensile testing", "Corrosion", "Failure analysis"],
     href: "/projects/magnesium-staples",
     visual: "staples"
+  },
+  {
+    title: "Bolted I-Beam FEA",
+    type: "Structural mechanics · Simulation & testing",
+    description: "Adding flange plates lowered predicted peak stress by 40.2%. A bending test showed where the model overestimated joint stiffness.",
+    skills: ["FEA", "SolidWorks", "Validation"],
+    href: "/projects/ibeam-fea",
+    visual: "fea",
+    image: "/images/max_stress_web_flange.png"
+  },
+  {
+    title: "Mars Rover System Optimization",
+    type: "Computational engineering · Python",
+    description: "I wrote Python simulations to screen 243 designs. The final rover landed at 0.10 m/s and completed a 1 km traverse at an estimated 26.2% below budget.",
+    skills: ["Python", "Optimization", "Simulation"],
+    href: "/projects/mars-rover",
+    visual: "rover"
   }
 ];
 ---
 
 <BaseLayout
   title="Antonio Vazquez | Mechanical Design Portfolio"
-  description="Mechanical engineering portfolio focused on mechanical product development, robotics, regulated medical device R&D, manufacturing and verification."
+  description="Robotic grippers, surgical device testing and mechanical design projects by Antonio Vazquez, a Texas A&M mechanical engineering student."
 >
   <div id="top" class="page-shell">
     <Header />
@@ -75,10 +80,10 @@ const projects = [
           <span class="field-half"></span>
         </div>
         <div class="hero-copy" data-reveal>
-          <span class="eyebrow">Mechanical engineering · Product development &amp; robotics</span>
-          <h1>Antonio Vazquez.<br /><em>Design. Build. Verify.</em></h1>
+          <span class="eyebrow">Mechanical engineering · Texas A&amp;M</span>
+          <h1>Antonio Vazquez.<br /><em>Robotic mechanisms &amp; medical devices.</em></h1>
           <p>
-            I’m a Texas A&amp;M mechanical engineering student with hands-on experience in regulated medical device development, electromechanical systems and manufacturing. I translate functional requirements into manufacturable hardware through analytical design, prototyping, testing and documented iteration.
+            I design and test hardware, from cable-driven grippers that handle delicate fruit to fixtures for evaluating surgical staples and catheters. I want to bring that experience to surgical robotics.
           </p>
           <p class="hero-degree">Texas A&amp;M University · B.S. Mechanical Engineering · May 2028</p>
           <div class="hero-actions">
@@ -103,87 +108,55 @@ const projects = [
           </div>
           <div class="hero-note">
             <span>Current focus</span>
-            <strong>Mechanical product development</strong>
+            <strong>Surgical robotics</strong>
           </div>
         </div>
 
         
       </section>
 
-      <section class="portfolio-highlights section-pad" aria-label="Engineering highlights"><article><strong>56</strong><span>Tomatoes tested by ANGEL research team</span></article><article><strong>20+</strong><span>Components through engineering approval</span></article><article><strong>3–4</strong><span>LARM prototype iterations</span></article></section>
+      <section class="portfolio-highlights section-pad" aria-label="Engineering highlights">
+        <article><strong>0%</strong><span>Immediate visible damage across 56 tomatoes picked by ANGEL</span></article>
+        <article><strong>20+</strong><span>Components advanced through engineering approval at Biotex</span></article>
+        <article><strong>2nd author</strong><span>ANGEL soft robotic gripper preprint</span></article>
+      </section>
       <section id="work" class="work-section section-pad">
         <div class="section-heading" data-reveal>
           <div>
             <span class="eyebrow">Selected work</span>
-            <h2>Projects built around real engineering constraints.</h2>
+            <h2>Robotic grippers, test fixtures and simulations.</h2>
           </div>
-          <p>Each project follows the decision-making process, from requirements and early concepts through testing and the next iteration.</p>
+          <p>Explore the prototypes, test results and design decisions behind each project.</p>
         </div>
 
         <div class="project-list">
           {projects.map((project) => (
             <a id={project.visual === "fixture" ? "biotex" : project.visual === "soft" ? "angel" : undefined} class="project-card" href={project.href} data-reveal>
               <div class:list={["project-visual", `project-visual--${project.visual}`]} aria-hidden="true">
-                <span class="project-number">{project.index}</span>
-                {project.visual === "staples" ? (
+                {project.image ? (
+                  <img class="project-photo" src={project.image} alt="" loading="lazy" decoding="async" />
+                ) : project.visual === "staples" ? (
                   <div class="staple-visual"><span></span><span></span><span></span><i></i></div>
-                ) : (
-                  <svg class="technical-thumbnail" viewBox="0 0 360 220" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path class="tech-guide" d="M40 190H320M180 22V190" />
-                    {project.visual === "soft" ? (
-                      <g>
-                        <rect class="tech-muted" x="132" y="27" width="96" height="60" rx="12"/>
-                        <circle class="tech-gold" cx="155" cy="57" r="13"/><circle class="tech-blue" cx="205" cy="57" r="13"/>
-                        <path class="tech-muted" d="M120 88H240M145 88V105M215 88V105"/>
-                        <path class="tech-blue" d="M145 105Q105 114 116 152Q124 177 153 160L180 131"/>
-                        <path class="tech-red" d="M215 105Q255 114 244 152Q236 177 207 160L180 131"/>
-                        <circle class="tech-gold" cx="180" cy="151" r="30"/>
-                        <path class="tech-gold tech-dashed" d="M155 70L145 105L126 150M205 70L215 105L234 150"/>
-                      </g>
-                    ) : project.visual === "gripper" ? (
-                      <g>
-                        <rect class="tech-muted" x="126" y="28" width="108" height="105" rx="12"/>
-                        <circle class="tech-gold" cx="157" cy="78" r="24"/><circle class="tech-red" cx="205" cy="78" r="24"/>
-                        <circle class="tech-blue" cx="205" cy="117" r="15"/>
-                        <circle class="tech-muted" cx="157" cy="78" r="5"/><circle class="tech-muted" cx="205" cy="78" r="5"/>
-                        <path class="tech-gold" d="M145 91L109 132Q90 157 126 181L151 165"/>
-                        <path class="tech-red" d="M217 91L251 132Q270 157 234 181L209 165"/>
-                        <path class="tech-muted tech-dashed" d="M151 165Q180 180 209 165"/>
-                      </g>
-                    ) : project.visual === "fixture" ? (
-                      <g>
-                        <rect class="tech-muted" x="95" y="65" width="170" height="105" rx="7"/>
-                        <path class="tech-blue" d="M112 150V85H248V150M112 118H248"/>
-                        <circle class="tech-gold" cx="180" cy="118" r="32"/>
-                        <circle class="tech-muted" cx="180" cy="118" r="11"/>
-                        <path class="tech-red" d="M180 76V38M172 48L180 38L188 48"/>
-                        <circle class="tech-muted" cx="112" cy="150" r="5"/><circle class="tech-muted" cx="248" cy="150" r="5"/>
-                        <path class="tech-gold" d="M140 182H220"/>
-                      </g>
-                    ) : project.visual === "fea" ? (
-                      <g>
-                        <path class="tech-blue" d="M52 83H308V96H52ZM52 139H308V152H52ZM52 96H308V139H52"/>
-                        <rect class="tech-gold" x="143" y="98" width="74" height="39" rx="2"/>
-                        <path class="tech-gold" d="M135 78H225M135 157H225"/>
-                        {[153,169,191,207].map(x=><g><circle class="tech-muted" cx={x} cy="108" r="3"/><circle class="tech-muted" cx={x} cy="127" r="3"/></g>)}
-                        <path class="tech-red" d="M180 26V70M172 60L180 70L188 60"/>
-                        <path class="tech-muted" d="M72 152L60 176H84ZM288 152L276 176H300Z"/>
-                        <path class="tech-gold tech-dashed" d="M72 152Q180 184 288 152"/>
-                      </g>
-                    ) : (
-                      <g>
-                        <path class="tech-muted" d="M55 174L87 152L120 166L152 140L189 166L227 150L265 169L305 151"/>
-                        <path class="tech-blue" d="M90 122H270M102 122L135 88H225L258 122"/>
-                        <rect class="tech-gold" x="135" y="64" width="90" height="47" rx="5"/>
-                        <path class="tech-gold" d="M180 64V38H212"/>
-                        <circle class="tech-red" cx="111" cy="143" r="22"/><circle class="tech-red" cx="180" cy="143" r="22"/><circle class="tech-red" cx="249" cy="143" r="22"/>
-                        <path class="tech-blue tech-dashed" d="M80 48H125M235 48H280"/>
-                        <path class="tech-muted" d="M80 42V54M280 42V54"/>
-                      </g>
-                    )}
+                ) : project.visual === "fixture" ? (
+                  <svg class="technical-thumbnail" viewBox="0 0 360 220" fill="none" stroke-linecap="round">
+                    <rect class="tech-muted" x="95" y="65" width="170" height="105" rx="7"/>
+                    <path class="tech-blue" d="M112 150V85H248V150M112 118H248"/>
+                    <circle class="tech-gold" cx="180" cy="118" r="32"/>
+                    <circle class="tech-muted" cx="180" cy="118" r="11"/>
+                    <path class="tech-red" d="M180 76V38M172 48L180 38L188 48"/>
+                    <circle class="tech-muted" cx="112" cy="150" r="5"/><circle class="tech-muted" cx="248" cy="150" r="5"/>
+                    <path class="tech-gold" d="M140 182H220"/>
                   </svg>
+                ) : project.visual === "catheter" ? (
+                  <div class="trial-preview"><strong>15–20 trials</strong><span>No visible tissue tearing after redesign</span></div>
+                ) : (
+                  <div class="metric-preview">
+                    <span>SIMULATED MISSION COST</span>
+                    <strong>$5.31M</strong>
+                    <div class="mini-bars"><i></i><i style="width:73.77%"></i></div>
+                    <small>26.2% below the $7.2M budget</small>
+                  </div>
                 )}
-                {project.visual === "fixture" && <span class="confidential">Approved details only</span>}
               </div>
               <div class="project-content">
                 <span class="project-type">{project.type}</span>
@@ -192,7 +165,7 @@ const projects = [
                 <div class="tag-row">
                   {project.skills.map((skill) => <span>{skill}</span>)}
                 </div>
-                <span class="project-link">{project.href.startsWith("/") ? "Open case study" : "Case study in progress"} <span aria-hidden="true">↗</span></span>
+                <span class="project-link">Open case study <span aria-hidden="true">↗</span></span>
               </div>
             </a>
           ))}
@@ -211,7 +184,7 @@ const projects = [
               I combine hand calculations, CAD, manufacturing constraints and physical testing, then document what changed and why.
             </p>
             <p>
-              The goal is not a perfect first concept. It is a design that becomes clearer, safer, and more reliable with every iteration.
+              When a prototype fails, I trace the load path, check the interfaces and use the next test to evaluate the change.
             </p>
           <p class="personal-note"><span>Beyond engineering</span> I enjoy playing soccer and following FC Barcelona. The blaugrana palette is a small nod to that passion. <a class="text-link" href="/beyond">More beyond engineering ↗</a></p>
           </div>
@@ -220,7 +193,7 @@ const projects = [
             <article><span>02</span><h3>Manufacturing &amp; assembly</h3><p>DFM/DFA, machining and molding constraints, supplier feedback and rapid prototyping.</p></article>
             <article><span>03</span><h3>Verification &amp; testing</h3><p>Hand calculations, test procedures, mechanical testing and evidence-based iteration.</p></article>
             <article><span>04</span><h3>Design controls</h3><p>Design inputs and outputs, DHF documentation, revision traceability and design reviews.</p></article>
-            <article><span>05</span><h3>Robotics &amp; automation</h3><p>Gear and cable transmissions, motor-driven mechanisms, sensors and PLC troubleshooting.</p></article>
+            <article><span>05</span><h3>Robotics &amp; automation</h3><p>Gear and cable transmissions, PID control, sensors and PLC troubleshooting.</p></article>
             <article><span>06</span><h3>Engineering risk &amp; documentation</h3><p>Failure mode investigation, engineering drawings, bills of materials and change requests.</p></article>
           </div>
         </div>
@@ -259,13 +232,13 @@ const projects = [
       <section id="publication" class="experience-section section-pad research-section">
         <div class="section-heading section-heading--compact"><div><span class="eyebrow">Research publication</span><h2>Research &amp; technical skills</h2></div></div>
         <div class="career-education"><span class="eyebrow">arXiv preprint · Second author</span><h3>ANGEL: A Novel Gripper for Versatile and Light-touch Fruit Harvesting</h3><p>Mechanical design, actuator integration and experimental validation of a compliant robotic gripper.</p><div class="publication-actions"><a class="text-link" href="https://arxiv.org/abs/2510.18127" target="_blank" rel="noopener">Read research paper ↗</a><a class="text-link" href="/projects/angel">Explore the design ↗</a></div></div>
-        <div class="capability-grid" style="margin-top:32px"><article><span>01</span><h3>Design &amp; analysis</h3><p>SolidWorks, GD&amp;T, actuator sizing, tolerance stack-up, FEA.</p></article><article><span>02</span><h3>Manufacturing</h3><p>DFM/DFA, additive manufacturing, silicone casting, machining and injection molding DFM.</p></article><article><span>03</span><h3>Testing &amp; automation</h3><p>Tensile testing, failure analysis, sensor integration, pneumatic systems and PLC troubleshooting.</p></article><article><span>04</span><h3>Computational tools</h3><p>Python, Excel and SolidWorks Simulation.</p></article><article><span>05</span><h3>Medical device development</h3><p>Design controls, DHF documentation, design verification and failure mode analysis.</p></article><article><span>06</span><h3>Engineering documentation</h3><p>Assembly drawings, BOMs, revision control, technical reviews and engineering change requests.</p></article></div>
+        <div class="capability-grid" style="margin-top:32px"><article><span>01</span><h3>Design &amp; analysis</h3><p>SolidWorks, GD&amp;T, actuator sizing, tolerance stack-up, FEA.</p></article><article><span>02</span><h3>Manufacturing</h3><p>DFM/DFA, additive manufacturing, silicone casting, machining and injection molding DFM.</p></article><article><span>03</span><h3>Testing &amp; automation</h3><p>Tensile testing, failure analysis, sensor integration, pneumatic systems and PLC troubleshooting.</p></article><article><span>04</span><h3>Computational tools</h3><p>Python, LabVIEW, Excel and SolidWorks Simulation.</p></article><article><span>05</span><h3>Medical device development</h3><p>Design controls, DHF documentation, design verification and failure mode analysis.</p></article><article><span>06</span><h3>Engineering documentation</h3><p>Assembly drawings, BOMs, revision control, technical reviews and engineering change requests.</p></article></div>
       </section>
       <section id="contact" class="contact-section section-pad">
         <div class="contact-card" data-reveal>
           <span class="eyebrow">Contact</span>
           <h2>Let’s connect.</h2>
-          <p>I’m interested in mechanical design, robotics, manufacturing and hands-on engineering development.</p>
+          <p>I’m interested in mechanical design, surgical robotics and hardware testing roles.</p>
           <div class="contact-actions">
             <a class="button button--primary" href="mailto:antonioraf.vqz@gmail.com">Email Antonio <span aria-hidden="true">↗</span></a>
             <a class="text-link" href="https://www.linkedin.com/in/antoniorvazquez" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>

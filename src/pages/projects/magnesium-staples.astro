@@ -16,7 +16,7 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title" data-reveal>
           <span class="eyebrow">Biomedical research &middot; Implant mechanics</span>
           <h1>Bioabsorbable magnesium staples</h1>
-          <p>Corrosion-mechanical testing to understand how degradation and bend geometry affect the structural behavior of magnesium surgical staples.</p>
+          <p>I designed three generations of 3D-printed ABS fixtures to control where magnesium staple wires corroded before tensile testing.</p>
         </div>
         <div class="case-cover research-cover" data-reveal aria-label="Abstract test graphic showing magnesium staples across multiple bend geometries and degradation states">
           <div class="staple-visual" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
@@ -40,9 +40,9 @@ import Footer from "../../components/Footer.astro";
       <section class="case-section section-pad">
         <div><span class="eyebrow">02 &middot; Test design</span><h2>Compare bend geometry across progressive corrosion conditions.</h2></div>
         <div class="requirement-grid">
-          <article><span>T.01</span><h3>Bend geometry</h3><p>Test varied bend configurations to study how shape influences mechanical response.</p></article>
-          <article><span>T.02</span><h3>Stress-strain response</h3><p>Use tensile testing to characterize mechanical response and identify fracture events.</p></article>
-          <article><span>T.03</span><h3>Corrosion progression</h3><p>Track how degradation changes structural integrity and performance.</p></article>
+          <article><span>T.01</span><h3>Bend geometry</h3><p>Compare four bend radii to investigate how forming affects failure.</p></article>
+          <article><span>T.02</span><h3>Stress-strain response</h3><p>Record stress and strain on an Instron tensile tester and locate the drop in load at fracture.</p></article>
+          <article><span>T.03</span><h3>Corrosion progression</h3><p>Vary exposure time while keeping the exposed region consistent across wires.</p></article>
           <article><span>T.04</span><h3>Failure constraints</h3><p>Connect bend radius and observed failure modes to implant-design limits.</p></article>
         </div>
       </section>
@@ -50,22 +50,22 @@ import Footer from "../../components/Footer.astro";
       <section class="case-section section-pad case-section--dark">
         <div><span class="eyebrow">03 &middot; Analysis</span><h2>Translate test curves into usable mechanical constraints.</h2></div>
         <div class="prose">
-          <p>I contributed to corrosion protocol development, designed three generations of 3D-printed ABS fixtures, and performed tensile testing to characterize staple failure across different bend radii and corrosion exposure durations. My analysis focused on the abrupt drop in the test curve associated with fracture, rather than assuming that fracture and the onset of yielding are identical.</p>
+          <p>I contributed to the corrosion protocol and ran approximately 12 trials with six wires per trial. I compared stress–strain curves across bend radii and exposure durations. I used the abrupt load drop to identify fracture and evaluated the onset of yielding separately.</p>
           <p>Comparing those responses under progressive corrosion supports evaluation of degradation-driven failure modes for bioresorbable implant design.</p>
         </div>
       </section>
 
       <section class="case-section section-pad case-results">
-        <div><span class="eyebrow">04 &middot; Research contribution</span><h2>A mechanical evidence base for safer geometry decisions.</h2></div>
+        <div><span class="eyebrow">04 &middot; Research contribution</span><h2>Keeping the exposure region consistent</h2></div>
         <div class="prose">
-          <p>The ongoing work connects material degradation, staple geometry, and measured structural performance. Its purpose is to make future implant-design constraints more explicit and defensible.</p>
+          <p>Changing the exposed length of wire can complicate comparisons across test groups. The revised fixtures held six samples at a consistent angle and improved the repeatability of the exposed region.</p>
           <p>Additional quantitative findings will be added when the research team approves them for public release.</p>
         </div>
       </section>
 
       <section class="next-project section-pad">
         <span class="eyebrow">Next project</span>
-        <a href="/projects/larm"><span>LARM robotic gripper</span><span aria-hidden="true">&nearr;</span></a>
+        <a href="/projects/ibeam-fea"><span>Bolted I-beam FEA</span><span aria-hidden="true">&nearr;</span></a>
       </section>
     </main>
     <Footer />

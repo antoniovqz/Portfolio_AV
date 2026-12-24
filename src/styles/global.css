@@ -92,7 +92,6 @@ button { font: inherit; }
 .staple-visual span:nth-child(2) { transform: translateX(-50%); }
 .staple-visual span:nth-child(3) { transform: translateX(-50%) rotate(33deg); border-color: var(--red); opacity: .84; }
 .staple-visual i { position: absolute; left: 8%; right: 8%; bottom: 17%; height: 1px; background: linear-gradient(90deg,var(--blue),var(--gold),var(--red)); }
-.project-number { position: absolute; left: 24px; top: 20px; z-index: 2; color: rgba(255,255,255,.55); font-size: 11px; letter-spacing: .16em; }
 .confidential { position: absolute; right: 21px; bottom: 19px; padding: 6px 10px; color: rgba(255,255,255,.65); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.23); }
 .schematic { width: 58%; aspect-ratio: 1.12; position: relative; border: 1px solid rgba(255,255,255,.23); transform: rotate(-4deg); }
 .schematic::before, .schematic::after { content: ""; position: absolute; inset: 15%; border: 1px solid rgba(255,255,255,.25); }
@@ -348,7 +347,7 @@ button { font: inherit; }
 @media(max-width:900px){.career-entry{grid-template-columns:72px minmax(0,1fr)}.career-monogram.career-logo{width:72px;height:72px}}
 @media(max-width:480px){.career-entry{grid-template-columns:60px minmax(0,1fr)}.career-monogram.career-logo{width:60px;height:60px;padding:6px}.project-content p{font-size:16px}}
 
-/* Consistent conceptual thumbnail system; original project evidence remains in case studies. */
+/* Project cards and case study figures */
 .project-list .project-visual { background: radial-gradient(ellipse at center,rgba(0,77,152,.13),transparent 72%),var(--navy-800); padding:24px; }
 .technical-thumbnail { display:block;width:min(84%,360px);height:auto;max-height:90%;overflow:visible; }
 .technical-thumbnail .tech-guide { stroke:rgba(224,232,255,.19);stroke-width:1; }
@@ -359,3 +358,72 @@ button { font: inherit; }
 .technical-thumbnail .tech-dashed { stroke-dasharray:5 6;stroke-width:1.5; }
 .project-list .staple-visual { width:min(72%,310px); }
 @media(max-width:650px){.technical-thumbnail{width:min(90%,320px)}}
+
+.project-list .project-visual:has(.project-photo) {
+  padding: 0;
+  background: #fff;
+}
+.project-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.project-list .project-visual--soft:has(.project-photo) { background: #0a1225; }
+.trial-preview { max-width: 260px; display: grid; gap: 10px; }
+.trial-preview strong { font: 600 clamp(30px, 4vw, 46px)/1.1 var(--font-display); color: var(--gold); }
+.trial-preview span { color: var(--ink); }
+@media (min-width: 651px) {
+  .project-list #angel { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
+  #angel .project-visual { height: 100%; min-height: 360px; }
+}
+.design-grid {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin: 24px 0;
+  font-size: .9em;
+}
+.design-grid caption, .mission-chart figcaption { color: var(--ink); text-align: left; font-weight: 600; }
+.design-grid th, .design-grid td { border-bottom: 1px solid var(--line-light); padding: 12px 6px 12px 0; }
+.design-grid thead th { color: var(--gold); }
+.mission-chart { margin: 30px 0; }
+.mission-plot {
+  margin: 24px 18px 48px 52px;
+  height: 240px;
+  position: relative;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--muted);
+  border-bottom: 1px solid var(--muted);
+  background: linear-gradient(var(--line-light) 1px,transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg,var(--line-light) 1px,transparent 1px) 0 0 / 20% 100%;
+}
+.mission-plot span { position: absolute; }
+.plot-top, .plot-bottom { right: calc(100% + 10px); }
+.plot-top { top: -8px; }
+.plot-bottom { bottom: -8px; }
+.plot-start, .plot-end { top: calc(100% + 8px); }
+.plot-start { left: -12px; }
+.plot-end { right: -12px; }
+.mission-point { white-space: nowrap; color: var(--ink); line-height: 1.5; }
+.mission-point::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+/* Plot limits: 400–900 seconds, $5.0–6.2 million. */
+.mission-point.initial { left: 17.834%; bottom: 76.03%; padding-left: 14px; transform: translateY(100%); }
+.mission-point.initial::before { left: -6px; background: #75bbff; }
+.mission-point.final { right: 12.396%; bottom: 25.93%; text-align: right; padding-right: 14px; transform: translateY(100%); }
+.mission-point.final::before { right: -6px; }
+@media (max-width: 650px) {
+  .case-title h1 { font-size: clamp(36px, 11vw, 54px); overflow-wrap: anywhere; }
+  .case-section > *, .project-content { min-width: 0; }
+  .case-section h2, .project-content h3 { overflow-wrap: anywhere; }
+}
