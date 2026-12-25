@@ -1,0 +1,143 @@
+---
+interface Item {
+  src: string;
+  alt: string;
+  caption: string;
+  poster?: string;
+  light?: boolean;
+}
+interface Props {
+  project: string;
+  items: Item[];
+}
+const { project, items } = Astro.props;
+---
+
+<project-gallery id="project-media" role="region" aria-label={`${project} project gallery`}>
+  <div class="gallery-bar">
+    <h2>Project gallery</h2>
+    <div class="gallery-controls" hidden>
+      <button type="button" data-prev aria-label="Previous slide" aria-controls="project-media-track" aria-disabled="true"><span aria-hidden="true">←</span></button>
+      <span class="gallery-count" data-count role="status" aria-atomic="true">1 of {items.length}</span>
+      <button type="button" data-next aria-label="Next slide" aria-controls="project-media-track"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div id="project-media-track" class="gallery-track" role="group" aria-label="Slides. Swipe or use the left and right arrow keys." tabindex="0">
+    {items.map(({ src, alt, caption, poster, light }, index) => (
+      <figure class="gallery-slide">
+        <div class:list={["gallery-frame", { "gallery-frame--light": light }]}>
+          {poster ? (
+            <video controls playsinline preload="none" poster={poster} aria-label={alt}>
+              <source src={src} type="video/mp4" />
+              <a href={src}>Download video (MP4)</a>
+            </video>
+          ) : (
+            <a href={src} target="_blank" rel="noopener" aria-label={`Open full image in a new tab: ${alt}`}>
+              <img src={src} alt={alt} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+            </a>
+          )}
+        </div>
+        <figcaption>{poster && <span class="gallery-video-label">Video · </span>}{caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</project-gallery>
+
+<style>
+  project-gallery { display: block; margin: 0 0 24px; background: var(--navy-950); border: 1px solid var(--line-light); scroll-margin-top: 100px; }
+  .gallery-bar { min-height: 54px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px clamp(10px, 2vw, 24px); }
+  .gallery-bar h2 { margin: 0; font-size: 14px; font-weight: 600; }
+  .gallery-controls { display: flex; align-items: center; gap: 4px; }
+  .gallery-controls[hidden] { display: none; }
+  .gallery-controls button {
+    width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-light); border-radius: 4px;
+    background: transparent; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer;
+  }
+  .gallery-controls button:not([aria-disabled="true"]):hover { color: var(--gold); border-color: var(--gold); }
+  .gallery-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+  .gallery-count { min-width: 48px; font-size: 12px; color: var(--muted); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gallery-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  project-gallery[data-ready] .gallery-track { scrollbar-width: none; }
+  project-gallery[data-ready] .gallery-track::-webkit-scrollbar { display: none; }
+  .gallery-slide { margin: 0; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .gallery-frame { height: clamp(220px, 49vw, 480px); display: grid; place-items: center; background: #0a1225; }
+  .gallery-frame--light { background: #f3f4f6; }
+  .gallery-frame a { display: block; min-width: 0; width: 100%; height: 100%; }
+  .gallery-frame img, .gallery-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .gallery-frame video { width: auto; max-width: 100%; background: #000; }
+  .gallery-slide figcaption { padding: 10px clamp(10px, 2vw, 24px) 14px; color: var(--muted); font-size: 13px; }
+  .gallery-video-label { color: var(--cream); font-weight: 600; }
+  .gallery-controls button:focus-visible, .gallery-track:focus-visible, .gallery-frame a:focus-visible, .gallery-frame video:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+</style>
+
+<script>
+  class ProjectGallery extends HTMLElement {
+    connectedCallback() {
+      if (this.hasAttribute("data-ready")) return;
+      const track = this.querySelector<HTMLElement>(".gallery-track");
+      const controls = this.querySelector<HTMLElement>(".gallery-controls");
+      const previous = this.querySelector<HTMLButtonElement>("[data-prev]");
+      const next = this.querySelector<HTMLButtonElement>("[data-next]");
+      const count = this.querySelector<HTMLElement>("[data-count]");
+      const slides = Array.from(this.querySelectorAll<HTMLElement>(".gallery-slide"));
+      if (!track || !controls || !previous || !next || !count || slides.length < 2) return;
+
+      let current = -1;
+      let destination: number | null = null;
+      let scrollTimer = 0;
+
+      function update() {
+        const index = Math.max(0, Math.min(slides.length - 1, Math.round(track!.scrollLeft / track!.clientWidth)));
+        if (index === current || !Number.isFinite(index)) return;
+        current = index;
+        slides.forEach((slide, i) => {
+          slide.inert = i !== index;
+          if (i !== index) slide.querySelector("video")?.pause();
+        });
+        count!.textContent = `${index + 1} of ${slides.length}`;
+        previous!.setAttribute("aria-disabled", String(index === 0));
+        next!.setAttribute("aria-disabled", String(index === slides.length - 1));
+      }
+
+      function goTo(index: number) {
+        const target = Math.max(0, Math.min(slides.length - 1, index));
+        if (target === (destination ?? current)) return;
+        destination = target;
+        track!.scrollTo({
+          left: target * track!.clientWidth,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        });
+      }
+
+      function finish() {
+        window.clearTimeout(scrollTimer);
+        destination = null;
+        update();
+      }
+
+      previous.addEventListener("click", () => goTo((destination ?? current) - 1));
+      next.addEventListener("click", () => goTo((destination ?? current) + 1));
+      track.addEventListener("scroll", () => {
+        update();
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(finish, 180);
+      }, { passive: true });
+      track.addEventListener("scrollend", finish);
+      track.addEventListener("pointerdown", () => { destination = null; }, { passive: true });
+      track.addEventListener("keydown", (event) => {
+        if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const position = destination ?? current;
+        const target = ({ ArrowLeft: position - 1, ArrowRight: position + 1, Home: 0, End: slides.length - 1 } as Record<string, number>)[event.key];
+        if (target === undefined) return;
+        event.preventDefault();
+        goTo(target);
+      });
+
+      update();
+      this.setAttribute("data-ready", "");
+      controls.hidden = false;
+    }
+  }
+
+  if (!customElements.get("project-gallery")) customElements.define("project-gallery", ProjectGallery);
+</script>
