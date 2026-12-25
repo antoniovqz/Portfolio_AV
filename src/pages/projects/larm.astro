@@ -22,17 +22,26 @@ import Footer from "../../components/Footer.astro";
           <a href="/me_with_larm.jpg" target="_blank" rel="noopener"><img src="/me_with_larm.jpg" alt="Antonio Vazquez alongside the LARM laboratory robotic manipulator" style="display:block;width:100%;max-height:680px;object-fit:contain" decoding="async" fetchpriority="high" /></a>
           <figcaption>With the team's physical LARM robotic manipulator. My contribution was the mechanical design and fabrication of its end effector.</figcaption>
         </figure>
-        <div class="case-cover case-cover--image" data-reveal>
-          <img
-            class="case-cover-image"
-            src="/images/larm/larm-gripper-cad.png"
-            alt="Transparent CAD rendering of the LARM robotic gripper showing its internal three-gear transmission and circular claw"
-            width="1072"
-            height="853"
-            decoding="async"
-            loading="lazy"
-          />
-          <p>Early CAD reference showing the mechanism layout; final geometry is not represented by this model.</p>
+        <div class="larm-demo-grid">
+          <figure class="mechanism-graphic larm-demo" aria-labelledby="larm-demo-caption">
+            <video controls playsinline preload="metadata" width="406" height="720" poster="/videos/larm-demo-poster.jpg" aria-label="LARM gripper demonstration">
+              <source src="/videos/larm-demo.mp4" type="video/mp4" />
+              <a href="/videos/larm-demo.mp4">Download the LARM demo (MP4)</a>
+            </video>
+            <figcaption id="larm-demo-caption">LARM gripper closing, lifting, and carrying a lab container on the team’s robot. Silent, 13-second demonstration.</figcaption>
+          </figure>
+          <div class="case-cover case-cover--image" data-reveal>
+            <img
+              class="case-cover-image"
+              src="/images/larm/larm-gripper-cad.png"
+              alt="Transparent CAD rendering of the LARM robotic gripper showing its internal three-gear transmission and circular claw"
+              width="1072"
+              height="853"
+              decoding="async"
+              loading="lazy"
+            />
+            <p>Early CAD reference showing the mechanism layout; final geometry is not represented by this model.</p>
+          </div>
         </div>
         <dl class="case-facts" data-reveal>
           <div><dt>Role</dt><dd>Gripper mechanism & integration</dd></div>
@@ -107,3 +116,24 @@ import Footer from "../../components/Footer.astro";
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  .larm-demo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 1rem;
+  }
+  .larm-demo-grid > * { min-width: 0; }
+  .larm-demo { margin: 0; background: var(--navy-950); }
+  .larm-demo video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+  }
+  @media (max-width: 650px) {
+    .larm-demo-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
