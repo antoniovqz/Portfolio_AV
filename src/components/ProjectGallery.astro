@@ -1,5 +1,6 @@
 ---
 interface Item {
+  title: string;
   src: string;
   alt: string;
   caption: string;
@@ -23,7 +24,7 @@ const { project, items } = Astro.props;
     </div>
   </div>
   <div id="project-media-track" class="gallery-track" role="group" aria-label="Slides. Swipe or use the left and right arrow keys." tabindex="0">
-    {items.map(({ src, alt, caption, poster, light }, index) => (
+    {items.map(({ title, src, alt, caption, poster, light }, index) => (
       <figure class="gallery-slide">
         <div class:list={["gallery-frame", { "gallery-frame--light": light }]}>
           {poster ? (
@@ -37,36 +38,63 @@ const { project, items } = Astro.props;
             </a>
           )}
         </div>
-        <figcaption>{poster && <span class="gallery-video-label">Video · </span>}{caption}</figcaption>
+        <figcaption>
+          <strong>{title}</strong>
+          <span>{caption}</span>
+        </figcaption>
       </figure>
     ))}
   </div>
 </project-gallery>
 
 <style>
-  project-gallery { display: block; margin: 0 0 24px; background: var(--navy-950); border: 1px solid var(--line-light); scroll-margin-top: 100px; }
-  .gallery-bar { min-height: 54px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px clamp(10px, 2vw, 24px); }
+  project-gallery {
+    display: block;
+    max-width: 1080px;
+    margin: 0 auto clamp(18px, 3vw, 32px);
+    background: var(--navy-950);
+    border: 1px solid var(--line-light);
+    border-radius: 12px;
+    scroll-margin-top: 100px;
+  }
+  .gallery-bar { min-height: 56px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px clamp(12px, 2vw, 24px); }
   .gallery-bar h2 { margin: 0; font-size: 14px; font-weight: 600; }
   .gallery-controls { display: flex; align-items: center; gap: 4px; }
   .gallery-controls[hidden] { display: none; }
   .gallery-controls button {
-    width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-light); border-radius: 4px;
-    background: transparent; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer;
+    width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: #142443; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer;
   }
-  .gallery-controls button:not([aria-disabled="true"]):hover { color: var(--gold); border-color: var(--gold); }
-  .gallery-controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
-  .gallery-count { min-width: 48px; font-size: 12px; color: var(--muted); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .gallery-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; }
+  .gallery-controls button:not([aria-disabled="true"]):hover { color: var(--gold); background: #1c3056; }
+  .gallery-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
+  .gallery-count { min-width: 46px; font-size: 12px; color: #c6d3ef; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gallery-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; border-radius: 0 0 11px 11px; }
   project-gallery[data-ready] .gallery-track { scrollbar-width: none; }
   project-gallery[data-ready] .gallery-track::-webkit-scrollbar { display: none; }
-  .gallery-slide { margin: 0; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
-  .gallery-frame { height: clamp(220px, 49vw, 480px); display: grid; place-items: center; background: #0a1225; }
+  .gallery-slide { margin: 0; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; background: #0c1831; }
+  .gallery-frame {
+    display: block;
+    width: 100%;
+    height: clamp(230px, 72vw, 475px);
+    background: #0a1225;
+    overflow: hidden;
+  }
   .gallery-frame--light { background: #f3f4f6; }
-  .gallery-frame a { display: block; min-width: 0; width: 100%; height: 100%; }
-  .gallery-frame img, .gallery-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .gallery-frame video { width: auto; max-width: 100%; background: #000; }
-  .gallery-slide figcaption { padding: 10px clamp(10px, 2vw, 24px) 14px; color: var(--muted); font-size: 13px; }
-  .gallery-video-label { color: var(--cream); font-weight: 600; }
+  .gallery-frame a { display: block; width: 100%; height: 100%; }
+  .gallery-frame img, .gallery-frame video { display: block; width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+  .gallery-frame img { padding: clamp(4px, 1vw, 12px); }
+  .gallery-frame video { background: #090f1d; }
+  .gallery-slide figcaption {
+    display: grid;
+    gap: 4px;
+    padding: 12px clamp(12px, 2vw, 24px) 16px;
+    border-top: 1px solid var(--line-light);
+    color: #dce6fa;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .gallery-slide figcaption strong { color: #fff; font-size: 16px; font-weight: 700; }
+  .gallery-slide figcaption span { max-width: 72ch; }
   .gallery-controls button:focus-visible, .gallery-track:focus-visible, .gallery-frame a:focus-visible, .gallery-frame video:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 </style>
 
