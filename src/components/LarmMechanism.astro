@@ -1,8 +1,8 @@
 ---
 const gears = [
-  { id: "left", x: 136, y: 143, radius: 54, teeth: 26, initial: -14, jaw: true },
-  { id: "right", x: 244, y: 143, radius: 54, teeth: 26, initial: 14, jaw: true },
-  { id: "pinion", x: 244, y: 230.23, radius: 54 * 16 / 26, teeth: 16, initial: -22.75, jaw: false },
+  { id: "left", x: 136, y: 185, radius: 54, teeth: 26, initial: -10, jaw: true },
+  { id: "right", x: 244, y: 185, radius: 54, teeth: 26, initial: 10, jaw: true },
+  { id: "pinion", x: 244, y: 272.23, radius: 54 * 16 / 26, teeth: 16, initial: -16.25, jaw: false },
 ];
 
 // Simplified tooth shapes make rotation visible. The artwork is not a CAD model.
@@ -22,33 +22,68 @@ function gearOutline(radius: number, teeth: number) {
   <div class="demo-head">
     <span>MECHANISM STUDY</span>
     <h3>Drive the gripper</h3>
+    <p>Top-down view inspired by the physical LARM prototype.</p>
   </div>
   <div class="stage">
-    <svg viewBox="0 0 380 282" role="img" aria-labelledby="larm-demo-title larm-demo-desc">
-      <title id="larm-demo-title">LARM’s three-gear transmission</title>
-      <desc id="larm-demo-desc">The gold servo pinion drives the right jaw gear. The right gear turns the left jaw gear in the opposite direction. Each jaw is fixed to its own gear.</desc>
+    <svg viewBox="0 0 380 356" role="img" aria-labelledby="larm-demo-title larm-demo-desc">
+      <title id="larm-demo-title">Interactive top-down view of the LARM gripper</title>
+      <desc id="larm-demo-desc">A black housing supports two ring-shaped jaws with blue contact pads. The optional cutaway reveals how the servo pinion drives the right gear and the right gear turns the left gear in the opposite direction.</desc>
       <defs>
         <pattern id="larm-demo-grid" width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M18 0H0V18" fill="none" stroke="#39567c" stroke-opacity=".2" />
         </pattern>
+        <linearGradient id="larm-housing" x2=".8" y2="1">
+          <stop stop-color="#3d4753" /><stop offset="1" stop-color="#1c2430" />
+        </linearGradient>
+        <linearGradient id="larm-jaw" x2=".8" y2="1">
+          <stop stop-color="#353e48" /><stop offset="1" stop-color="#111820" />
+        </linearGradient>
       </defs>
-      <rect width="380" height="282" fill="url(#larm-demo-grid)" />
-      <path d="M190 18V260" stroke="#54718e" stroke-dasharray="3 6" opacity=".65"/>
-      <path d="M74 143H306M244 143V269" stroke="#375575" stroke-dasharray="3 5" />
+      <rect width="380" height="356" fill="url(#larm-demo-grid)" />
+      <path d="M190 12V346" stroke="#54718e" stroke-dasharray="3 6" opacity=".6"/>
+
+      <!-- Fixed rear bracket and printed gear housing. -->
+      <path d="M133 295H247V338L236 348H144L133 338Z" class="mount" />
+      <path d="M147 332H233" class="edge-highlight" />
+      <circle cx="158" cy="339" r="4.5" class="mount-hole" />
+      <circle cx="222" cy="339" r="4.5" class="mount-hole" />
+      <rect x="68" y="128" width="244" height="199" rx="17" class="housing-depth" />
+      <rect x="68" y="119" width="244" height="199" rx="17" class="housing-base" />
+
       {gears.map(({ id, x, y, radius, teeth, initial, jaw }) => (
         <g transform={`translate(${x} ${y})`}>
           <g data-gear={id} class:list={["gear", !jaw && "gear--driver"]} transform={`rotate(${initial})`}>
             <polygon points={gearOutline(radius, teeth)} class="gear-outline" />
             <circle r={radius * .72} class="gear-guide" />
             <path d={`M0 ${radius * .74}V${radius * .46}M${-radius * .74} 0H${-radius * .48}M${radius * .48} 0H${radius * .74}`} class="gear-ticks" />
-            {jaw && (
-              <g transform={id === "right" ? "scale(-1 1)" : undefined}>
-                <path d="M0 -27C-16 -27 -20 -44 -17 -58C-13 -76 0 -91 18 -97L43 -104L48 -91L26 -80C12 -74 7 -58 13 -41L16 -28Z" class="jaw" />
-                <path d="M31 -81L46 -89L42 -101" class="pad" />
-              </g>
-            )}
             <circle r={radius * .19} class="gear-hub" />
             <circle r={radius * .077} class="gear-axle" />
+          </g>
+        </g>
+      ))}
+
+      <g class="front-cover">
+        <rect x="70" y="121" width="240" height="195" rx="15" fill="url(#larm-housing)" stroke="#8291a0" stroke-width="1.5" />
+        <rect x="77" y="128" width="226" height="181" rx="10" class="cover-inset" />
+      </g>
+      <g class="fasteners">
+        {[ [86,138], [294,138], [86,300], [294,300] ].map(([x, y]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <circle r="4.5" /><path d="M-2 0H2" />
+          </g>
+        ))}
+      </g>
+
+      {gears.filter(({ jaw }) => jaw).map(({ id, x, y, initial }) => (
+        <g transform={`translate(${x} ${y})`}>
+          <g data-jaw={id} transform={`rotate(${initial})`}>
+            <g transform={id === "right" ? "scale(-1 1)" : undefined}>
+              <path d="M-15 4L-17 -20L11 -58L45 -57L50 -43L21 -16L15 7Z" class="jaw-stem" />
+              <path d="M50 -165A61 61 0 0 0 50 -43L50 -58A46 46 0 0 1 50 -150Z" class="jaw-ring" />
+              <path d="M49 -150A46 46 0 0 0 49 -58" class="jaw-pad" />
+              <path d="M47 -161A57 57 0 0 0 -5 -104" class="edge-highlight" />
+            </g>
+            <circle r="11" class="pivot" /><circle r="4" class="pivot-core" />
           </g>
         </g>
       ))}
@@ -61,12 +96,15 @@ function gearOutline(radius: number, teeth: number) {
     </div>
     <input id="larm-opening" data-opening type="range" min="0" max="100" step="1" value="50" aria-valuetext="Half open" />
     <div class="presets">
-      <button type="button" data-preset="0">Close</button>
-      <button type="button" data-preset="100">Open</button>
+      <div class="preset-pair">
+        <button type="button" data-preset="0">Close</button>
+        <button type="button" data-preset="100">Open</button>
+      </div>
+      <button type="button" data-cutaway-toggle aria-pressed="false">Gear cutaway</button>
     </div>
   </div>
-  <p class="demo-caption"><span class="pinion-key" aria-hidden="true"></span>Servo pinion → right jaw gear → left jaw gear</p>
-  <p class="demo-note">Motion schematic only. Not to scale or a measurement of travel, ratio, or grip force.</p>
+  <p class="demo-caption" data-drive-caption hidden><span class="pinion-key" aria-hidden="true"></span>Servo pinion → right jaw gear → left jaw gear</p>
+  <p class="demo-note">Illustration based on the prototype and early CAD. Motion is schematic, not measured.</p>
 </larm-mechanism>
 
 <style>
@@ -74,25 +112,41 @@ function gearOutline(radius: number, teeth: number) {
   .demo-head { padding: 16px 18px 10px; }
   .demo-head span { display: block; color: #89b0d7; font-size: 10px; letter-spacing: .15em; font-weight: 700; }
   .demo-head h3 { color: #f4f8ff; margin: 2px 0 0; font: 700 clamp(20px, 4vw, 27px)/1.2 var(--font-display); }
+  .demo-head p { margin: 5px 0 0; color: #afc6dd; font-size: 12px; }
   .stage { background: radial-gradient(ellipse at 50% 45%, #122f50, #071427 76%); border-block: 1px solid #2a425e; }
-  .stage svg { display: block; width: 100%; max-height: 365px; margin: auto; }
-  .gear { --gear-fill: #18415c; --gear-edge: #83d2ec; --gear-tone: #b2edff; }
+  .stage svg { display: block; width: 100%; max-height: 405px; margin: auto; }
+  .gear { --gear-fill: #1f3d57; --gear-edge: #91c8e4; --gear-tone: #cbe9f9; }
   .gear--driver { --gear-fill: #53411d; --gear-edge: #f4cc69; --gear-tone: #ffe595; }
   .gear-outline { fill: var(--gear-fill); stroke: var(--gear-edge); stroke-width: 1.35; stroke-linejoin: round; }
   .gear-guide { fill: none; stroke: var(--gear-edge); opacity: .42; stroke-dasharray: 3 4; }
   .gear-ticks { stroke: var(--gear-tone); stroke-width: 2.4; stroke-linecap: round; }
   .gear-hub { fill: #0b1b2e; stroke: var(--gear-edge); stroke-width: 1.4; }
   .gear-axle { fill: var(--gear-tone); }
-  .jaw { fill: #234e69; stroke: #a7e9fa; stroke-width: 2; stroke-linejoin: round; }
-  .pad { fill: none; stroke: #e6f9ff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .housing-depth { fill: #0d141d; stroke: #101923; stroke-width: 2; }
+  .housing-base, .mount { fill: #242e3a; stroke: #758398; stroke-width: 1.4; }
+  .mount-hole { fill: #0b1520; stroke: #68758a; stroke-width: 1.2; }
+  .cover-inset { fill: none; stroke: #566373; stroke-width: 1; }
+  .fasteners circle { fill: #aeb8c2; stroke: #242f3b; }
+  .fasteners path { stroke: #283443; }
+  .jaw-stem, .jaw-ring { fill: url(#larm-jaw); stroke: #8998aa; stroke-width: 1.7; stroke-linejoin: round; }
+  .jaw-pad { fill: none; stroke: #628dce; stroke-width: 5; stroke-linecap: round; }
+  .edge-highlight { fill: none; stroke: #9daec1; stroke-width: 1.2; opacity: .5; }
+  .pivot { fill: #3e4a57; stroke: #a9b7c7; stroke-width: 1.4; }
+  .pivot-core { fill: #b8c4d2; }
+  .front-cover { opacity: 1; }
+  .demo[data-cutaway] .jaw-stem { opacity: .73; }
+  .demo-caption[hidden] { display: none; }
   .controls { padding: 14px 18px 10px; }
   .controls[hidden] { display: none; }
   .slider-heading, .presets { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .slider-heading { font-size: 14px; font-weight: 600; color: #f5f8ff; }
   .slider-heading output { color: #a7c8e9; font-size: 12px; font-weight: 400; }
   .controls input { display: block; width: 100%; height: 44px; margin: 1px 0; accent-color: #f4cc69; cursor: ew-resize; }
+  .presets { flex-wrap: wrap; gap: 7px; }
+  .preset-pair { display: inline-flex; gap: 6px; }
   .presets button { min-height: 44px; min-width: 66px; padding: 0 13px; border: 1px solid #52749a; border-radius: 8px; background: #152b46; color: #f4f8ff; font-size: 13px; cursor: pointer; }
   .presets button:hover { background: #223e61; }
+  .presets button[aria-pressed="true"] { border-color: #f4cc69; color: #ffe595; }
   .controls :is(input, button):focus-visible { outline: 2px solid #ffe595; outline-offset: 3px; }
   .demo-caption, .demo-note { margin: 0; padding-inline: 18px; }
   .demo-caption { padding-top: 10px; color: #d8ebfc; font-size: 13px; }
@@ -106,15 +160,15 @@ function gearOutline(radius: number, teeth: number) {
       const slider = this.querySelector<HTMLInputElement>("[data-opening]");
       const controls = this.querySelector<HTMLElement>("[data-controls]");
       const position = this.querySelector<HTMLOutputElement>("[data-position]");
-      const gear = (id: string) => this.querySelector<SVGGElement>(`[data-gear="${id}"]`);
+      const pieces = (id: string) => this.querySelectorAll<SVGGElement>(`[data-gear="${id}"], [data-jaw="${id}"]`);
       if (!slider || !controls || !position || !controls.hidden) return;
 
       let animation = 0;
       const render = (value: number) => {
-        const angle = 28 * value / 100;
-        gear("left")?.setAttribute("transform", `rotate(${-angle})`);
-        gear("right")?.setAttribute("transform", `rotate(${angle})`);
-        gear("pinion")?.setAttribute("transform", `rotate(${-angle * 26 / 16})`);
+        const angle = 20 * value / 100;
+        pieces("left").forEach((piece) => piece.setAttribute("transform", `rotate(${-angle})`));
+        pieces("right").forEach((piece) => piece.setAttribute("transform", `rotate(${angle})`));
+        pieces("pinion").forEach((piece) => piece.setAttribute("transform", `rotate(${-angle * 26 / 16})`));
         slider.value = String(value);
         const label = value <= 0 ? "Closed" : value >= 100 ? "Open" : value === 50 ? "Half open" : `${slider.value}% of demo range`;
         position.value = label;
@@ -140,6 +194,16 @@ function gearOutline(radius: number, teeth: number) {
           };
           animation = requestAnimationFrame(tick);
         });
+      });
+
+      const cutaway = this.querySelector<HTMLButtonElement>("[data-cutaway-toggle]");
+      const caption = this.querySelector<HTMLElement>("[data-drive-caption]");
+      const cover = this.querySelector<SVGGElement>(".front-cover");
+      cutaway?.addEventListener("click", () => {
+        const active = this.toggleAttribute("data-cutaway");
+        cutaway.setAttribute("aria-pressed", String(active));
+        if (cover) cover.style.display = active ? "none" : "";
+        if (caption) caption.hidden = !active;
       });
 
       render(slider.valueAsNumber);
