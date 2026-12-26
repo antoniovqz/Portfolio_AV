@@ -1,0 +1,151 @@
+---
+const gears = [
+  { id: "left", x: 136, y: 143, radius: 54, teeth: 26, initial: -14, jaw: true },
+  { id: "right", x: 244, y: 143, radius: 54, teeth: 26, initial: 14, jaw: true },
+  { id: "pinion", x: 244, y: 230.23, radius: 54 * 16 / 26, teeth: 16, initial: -22.75, jaw: false },
+];
+
+// Simplified tooth shapes make rotation visible. The artwork is not a CAD model.
+function gearOutline(radius: number, teeth: number) {
+  const flange = radius + 3;
+  const root = radius - 3;
+  return Array.from({ length: teeth }, (_, i) =>
+    [[0, root], [.26, flange], [.65, flange], [.91, root]].map(([offset, r]) => {
+      const angle = 2 * Math.PI * (i + offset) / teeth;
+      return `${(r * Math.cos(angle)).toFixed(2)},${(r * Math.sin(angle)).toFixed(2)}`;
+    })
+  ).flat().join(" ");
+}
+---
+
+<larm-mechanism id="gripper-demo" class="demo">
+  <div class="demo-head">
+    <span>MECHANISM STUDY</span>
+    <h3>Drive the gripper</h3>
+  </div>
+  <div class="stage">
+    <svg viewBox="0 0 380 282" role="img" aria-labelledby="larm-demo-title larm-demo-desc">
+      <title id="larm-demo-title">LARM’s three-gear transmission</title>
+      <desc id="larm-demo-desc">The gold servo pinion drives the right jaw gear. The right gear turns the left jaw gear in the opposite direction. Each jaw is fixed to its own gear.</desc>
+      <defs>
+        <pattern id="larm-demo-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+          <path d="M18 0H0V18" fill="none" stroke="#39567c" stroke-opacity=".2" />
+        </pattern>
+      </defs>
+      <rect width="380" height="282" fill="url(#larm-demo-grid)" />
+      <path d="M190 18V260" stroke="#54718e" stroke-dasharray="3 6" opacity=".65"/>
+      <path d="M74 143H306M244 143V269" stroke="#375575" stroke-dasharray="3 5" />
+      {gears.map(({ id, x, y, radius, teeth, initial, jaw }) => (
+        <g transform={`translate(${x} ${y})`}>
+          <g data-gear={id} class:list={["gear", !jaw && "gear--driver"]} transform={`rotate(${initial})`}>
+            <polygon points={gearOutline(radius, teeth)} class="gear-outline" />
+            <circle r={radius * .72} class="gear-guide" />
+            <path d={`M0 ${radius * .74}V${radius * .46}M${-radius * .74} 0H${-radius * .48}M${radius * .48} 0H${radius * .74}`} class="gear-ticks" />
+            {jaw && (
+              <g transform={id === "right" ? "scale(-1 1)" : undefined}>
+                <path d="M0 -27C-16 -27 -20 -44 -17 -58C-13 -76 0 -91 18 -97L43 -104L48 -91L26 -80C12 -74 7 -58 13 -41L16 -28Z" class="jaw" />
+                <path d="M31 -81L46 -89L42 -101" class="pad" />
+              </g>
+            )}
+            <circle r={radius * .19} class="gear-hub" />
+            <circle r={radius * .077} class="gear-axle" />
+          </g>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="controls" data-controls hidden>
+    <div class="slider-heading">
+      <label for="larm-opening">Jaw opening</label>
+      <output for="larm-opening" data-position>Half open</output>
+    </div>
+    <input id="larm-opening" data-opening type="range" min="0" max="100" step="1" value="50" aria-valuetext="Half open" />
+    <div class="presets">
+      <button type="button" data-preset="0">Close</button>
+      <button type="button" data-preset="100">Open</button>
+    </div>
+  </div>
+  <p class="demo-caption"><span class="pinion-key" aria-hidden="true"></span>Servo pinion → right jaw gear → left jaw gear</p>
+  <p class="demo-note">Motion schematic only. Not to scale or a measurement of travel, ratio, or grip force.</p>
+</larm-mechanism>
+
+<style>
+  .demo { display: block; min-width: 0; border: 1px solid #395575; border-radius: 14px; overflow: hidden; background: #08172c; scroll-margin-top: 95px; margin: 0 0 24px; }
+  .demo-head { padding: 16px 18px 10px; }
+  .demo-head span { display: block; color: #89b0d7; font-size: 10px; letter-spacing: .15em; font-weight: 700; }
+  .demo-head h3 { color: #f4f8ff; margin: 2px 0 0; font: 700 clamp(20px, 4vw, 27px)/1.2 var(--font-display); }
+  .stage { background: radial-gradient(ellipse at 50% 45%, #122f50, #071427 76%); border-block: 1px solid #2a425e; }
+  .stage svg { display: block; width: 100%; max-height: 365px; margin: auto; }
+  .gear { --gear-fill: #18415c; --gear-edge: #83d2ec; --gear-tone: #b2edff; }
+  .gear--driver { --gear-fill: #53411d; --gear-edge: #f4cc69; --gear-tone: #ffe595; }
+  .gear-outline { fill: var(--gear-fill); stroke: var(--gear-edge); stroke-width: 1.35; stroke-linejoin: round; }
+  .gear-guide { fill: none; stroke: var(--gear-edge); opacity: .42; stroke-dasharray: 3 4; }
+  .gear-ticks { stroke: var(--gear-tone); stroke-width: 2.4; stroke-linecap: round; }
+  .gear-hub { fill: #0b1b2e; stroke: var(--gear-edge); stroke-width: 1.4; }
+  .gear-axle { fill: var(--gear-tone); }
+  .jaw { fill: #234e69; stroke: #a7e9fa; stroke-width: 2; stroke-linejoin: round; }
+  .pad { fill: none; stroke: #e6f9ff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .controls { padding: 14px 18px 10px; }
+  .controls[hidden] { display: none; }
+  .slider-heading, .presets { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .slider-heading { font-size: 14px; font-weight: 600; color: #f5f8ff; }
+  .slider-heading output { color: #a7c8e9; font-size: 12px; font-weight: 400; }
+  .controls input { display: block; width: 100%; height: 44px; margin: 1px 0; accent-color: #f4cc69; cursor: ew-resize; }
+  .presets button { min-height: 44px; min-width: 66px; padding: 0 13px; border: 1px solid #52749a; border-radius: 8px; background: #152b46; color: #f4f8ff; font-size: 13px; cursor: pointer; }
+  .presets button:hover { background: #223e61; }
+  .controls :is(input, button):focus-visible { outline: 2px solid #ffe595; outline-offset: 3px; }
+  .demo-caption, .demo-note { margin: 0; padding-inline: 18px; }
+  .demo-caption { padding-top: 10px; color: #d8ebfc; font-size: 13px; }
+  .pinion-key { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: #f4cc69; }
+  .demo-note { padding-block: 5px 16px; color: #a7bdd5; font-size: 12px; }
+</style>
+
+<script>
+  class LarmMechanism extends HTMLElement {
+    connectedCallback() {
+      const slider = this.querySelector<HTMLInputElement>("[data-opening]");
+      const controls = this.querySelector<HTMLElement>("[data-controls]");
+      const position = this.querySelector<HTMLOutputElement>("[data-position]");
+      const gear = (id: string) => this.querySelector<SVGGElement>(`[data-gear="${id}"]`);
+      if (!slider || !controls || !position || !controls.hidden) return;
+
+      let animation = 0;
+      const render = (value: number) => {
+        const angle = 28 * value / 100;
+        gear("left")?.setAttribute("transform", `rotate(${-angle})`);
+        gear("right")?.setAttribute("transform", `rotate(${angle})`);
+        gear("pinion")?.setAttribute("transform", `rotate(${-angle * 26 / 16})`);
+        slider.value = String(value);
+        const label = value <= 0 ? "Closed" : value >= 100 ? "Open" : value === 50 ? "Half open" : `${slider.value}% of demo range`;
+        position.value = label;
+        slider.setAttribute("aria-valuetext", label);
+      };
+
+      slider.addEventListener("input", () => {
+        cancelAnimationFrame(animation);
+        render(slider.valueAsNumber);
+      });
+
+      this.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((button) => {
+        button.addEventListener("click", () => {
+          cancelAnimationFrame(animation);
+          const target = Number(button.dataset.preset);
+          const startValue = slider.valueAsNumber;
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return render(target);
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.max(0, Math.min(1, (now - start) / 380));
+            render(startValue + (target - startValue) * (1 - (1 - progress) ** 3));
+            if (progress < 1) animation = requestAnimationFrame(tick);
+          };
+          animation = requestAnimationFrame(tick);
+        });
+      });
+
+      render(slider.valueAsNumber);
+      controls.hidden = false;
+    }
+  }
+
+  if (!customElements.get("larm-mechanism")) customElements.define("larm-mechanism", LarmMechanism);
+</script>

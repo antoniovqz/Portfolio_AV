@@ -10,6 +10,7 @@ const projects = [
     description: "I built a three-gear gripper, redesigned its wrist mount and integrated it with the team’s arm to lift 500 mL beakers. The early CAD model shows the gear layout.",
     skills: ["Gear transmission", "CAD", "Prototyping"],
     href: "/projects/larm",
+    focus: "robotics",
     visual: "gripper",
     image: "/images/larm/larm-gripper-cad.png"
   },
@@ -19,6 +20,7 @@ const projects = [
     description: "I designed the motor housing, cable routing, soft pockets and robot mount. Our team picked 56 tomatoes without immediate visible damage.",
     skills: ["Soft robotics", "PID control", "Prototyping"],
     href: "/projects/angel",
+    focus: "robotics",
     visual: "soft",
     image: "/images/Final_ANGEL_Design.jpg"
   },
@@ -28,6 +30,7 @@ const projects = [
     description: "I developed a puncture fixture now in use at Biotex, designed catheter tooling and helped move more than 20 components through engineering approval.",
     skills: ["Design controls", "Mechanism design", "Verification"],
     href: "/projects/biotex",
+    focus: "medtech",
     visual: "fixture"
   },
   {
@@ -36,6 +39,7 @@ const projects = [
     description: "I redesigned the silicone interface to protect tissue during testing. The revised fixture preserved the target lesion geometry with no visible tearing across 15–20 trials.",
     skills: ["Fixture design", "Silicone", "Bench testing"],
     href: "/projects/rf-balloon-catheter",
+    focus: "medtech",
     visual: "catheter"
   },
   {
@@ -44,6 +48,7 @@ const projects = [
     description: "I designed three generations of corrosion fixtures and tested how four bend radii and different exposure times affected magnesium staple wire.",
     skills: ["Tensile testing", "Corrosion", "Failure analysis"],
     href: "/projects/magnesium-staples",
+    focus: "medtech",
     visual: "staples"
   },
   {
@@ -52,6 +57,7 @@ const projects = [
     description: "Adding flange plates lowered predicted peak stress by 40.2%. A bending test showed where the model overestimated joint stiffness.",
     skills: ["FEA", "SolidWorks", "Validation"],
     href: "/projects/ibeam-fea",
+    focus: "analysis",
     visual: "fea",
     image: "/images/max_stress_web_flange.png"
   },
@@ -61,6 +67,7 @@ const projects = [
     description: "I wrote Python simulations to screen 243 designs. The final rover landed at 0.10 m/s and completed a 1 km traverse at an estimated 26.2% below budget.",
     skills: ["Python", "Optimization", "Simulation"],
     href: "/projects/mars-rover",
+    focus: "analysis",
     visual: "rover"
   }
 ];
@@ -129,9 +136,18 @@ const projects = [
           <p>Explore the prototypes, test results and design decisions behind each project.</p>
         </div>
 
-        <div class="project-list">
+        <div class="project-filters" data-project-filters hidden>
+          <div role="group" aria-label="Filter projects by focus">
+            <button type="button" data-focus-filter="all" aria-controls="project-list" aria-pressed="true">All work</button>
+            <button type="button" data-focus-filter="robotics" aria-controls="project-list" aria-pressed="false">Robotics</button>
+            <button type="button" data-focus-filter="medtech" aria-controls="project-list" aria-pressed="false">Medical devices</button>
+            <button type="button" data-focus-filter="analysis" aria-controls="project-list" aria-pressed="false">Analysis</button>
+          </div>
+          <span data-project-count role="status">7 projects</span>
+        </div>
+        <div id="project-list" class="project-list">
           {projects.map((project) => (
-            <a id={project.visual === "fixture" ? "biotex" : project.visual === "soft" ? "angel" : undefined} class="project-card" href={project.href} data-reveal>
+            <a id={project.visual === "fixture" ? "biotex" : project.visual === "soft" ? "angel" : undefined} class="project-card" href={project.href} data-project-focus={project.focus} data-reveal>
               <div class:list={["project-visual", `project-visual--${project.visual}`]} aria-hidden="true">
                 {project.image ? (
                   <img class="project-photo" src={project.image} alt="" loading="lazy" decoding="async" />
@@ -251,3 +267,45 @@ const projects = [
     <Footer />
   </div>
 </BaseLayout>
+
+
+<style>
+  .project-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 18px; }
+  .project-filters[hidden], .project-card[hidden] { display: none; }
+  .project-filters [role="group"] { display: flex; flex-wrap: wrap; gap: 8px; }
+  .project-filters button {
+    min-height: 44px; padding: 6px 14px; background: transparent; color: var(--ink);
+    border: 1px solid #536b91; border-radius: 999px; cursor: pointer; font-size: 13px;
+  }
+  .project-filters button:hover { border-color: #a8c3e8; }
+  .project-filters button[aria-pressed="true"] { background: var(--cream); border-color: var(--cream); color: var(--navy-950); font-weight: 700; }
+  .project-filters button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .project-filters [role="status"] { color: #b8c9e2; font-size: 12px; }
+</style>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("[data-project-filters]");
+  const buttons = Array.from(filters?.querySelectorAll<HTMLButtonElement>("[data-focus-filter]") ?? []);
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-project-focus]"));
+  const count = filters?.querySelector("[data-project-count]");
+
+  if (filters && buttons.length && cards.length && count) {
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const focus = button.dataset.focusFilter;
+        let visible = 0;
+        for (const card of cards) {
+          const shown = focus === "all" || card.dataset.projectFocus === focus;
+          card.hidden = !shown;
+          if (shown) {
+            card.setAttribute("data-visible", "");
+            visible++;
+          }
+        }
+        for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+        count.textContent = `${visible} ${visible === 1 ? "project" : "projects"}`;
+      });
+    }
+    filters.hidden = false;
+  }
+</script>

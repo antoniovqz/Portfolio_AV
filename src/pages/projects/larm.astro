@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import ProjectGallery from "../../components/ProjectGallery.astro";
+import LarmMechanism from "../../components/LarmMechanism.astro";
 
 const media = [
   { title: "The built manipulator", src: "/me_with_larm.jpg", alt: "Antonio Vazquez alongside the LARM laboratory robotic manipulator", caption: "With the team’s physical LARM manipulator. My contribution was the mechanical design and fabrication of its end effector." },
@@ -27,6 +28,7 @@ const media = [
           <h1>LARM robotic gripper</h1>
           <p>I designed and built the gripper, then <strong>used it to lift a 500 mL lab beaker</strong> on the team’s robot.</p>
         </div>
+        <a class="demo-link text-link" href="#gripper-demo">Try the gripper demo <span aria-hidden="true">↓</span></a>
         <ProjectGallery project="LARM" items={media} />
         <dl class="case-facts" data-reveal>
           <div><dt>Role</dt><dd>Gripper mechanism & integration</dd></div>
@@ -56,6 +58,7 @@ const media = [
       <section class="case-section section-pad case-section--dark">
         <div><span class="eyebrow">03 · Mechanism</span><h2>A three-gear transmission coordinated the claw movement.</h2></div>
         <div class="mechanism-panel">
+          <LarmMechanism />
           <div class="prose">
             <p>The servo pinion meshes only with the right jaw gear. The right jaw gear drives the equal-size left jaw gear in the opposite direction, synchronizing the two claws. Each claw extends directly from its jaw gear.</p>
             <p>CAD development focused on center distances, clearances, fastener access, and tolerance stack-up. Physical prototypes then exposed the areas that needed adjustment. I checked critical dimensions through repeated measurements and refined mating geometry, gear spacing and assembly clearances based on physical fit.</p>
@@ -90,3 +93,7 @@ const media = [
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  .demo-link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; margin: -8px 0 10px; }
+</style>
