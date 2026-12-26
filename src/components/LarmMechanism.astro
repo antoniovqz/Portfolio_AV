@@ -18,7 +18,7 @@ function gearOutline(radius: number, teeth: number) {
 }
 ---
 
-<larm-mechanism id="gripper-demo" class="demo">
+<larm-mechanism id="gripper-demo" class="demo" data-cutaway>
   <div class="demo-head">
     <span>MECHANISM STUDY</span>
     <h3>Drive the gripper</h3>
@@ -27,7 +27,7 @@ function gearOutline(radius: number, teeth: number) {
   <div class="stage">
     <svg viewBox="0 0 380 356" role="img" aria-labelledby="larm-demo-title larm-demo-desc">
       <title id="larm-demo-title">Interactive top-down view of the LARM gripper</title>
-      <desc id="larm-demo-desc">A black housing supports two ring-shaped jaws with blue contact pads. The optional cutaway reveals how the servo pinion drives the right gear and the right gear turns the left gear in the opposite direction.</desc>
+      <desc id="larm-demo-desc">A black housing supports two ring-shaped jaws with blue contact pads. The exposed servo pinion drives the right gear, which turns the left gear in the opposite direction. Use the solid cover control to show the assembled housing.</desc>
       <defs>
         <pattern id="larm-demo-grid" width="18" height="18" patternUnits="userSpaceOnUse">
           <path d="M18 0H0V18" fill="none" stroke="#39567c" stroke-opacity=".2" />
@@ -62,7 +62,7 @@ function gearOutline(radius: number, teeth: number) {
         </g>
       ))}
 
-      <g class="front-cover">
+      <g class="front-cover" style="display:none">
         <rect x="70" y="121" width="240" height="195" rx="15" fill="url(#larm-housing)" stroke="#8291a0" stroke-width="1.5" />
         <rect x="77" y="128" width="226" height="181" rx="10" class="cover-inset" />
       </g>
@@ -100,10 +100,10 @@ function gearOutline(radius: number, teeth: number) {
         <button type="button" data-preset="0">Close</button>
         <button type="button" data-preset="100">Open</button>
       </div>
-      <button type="button" data-cutaway-toggle aria-pressed="false">Gear cutaway</button>
+      <button type="button" data-cutaway-toggle aria-pressed="false">Solid cover</button>
     </div>
   </div>
-  <p class="demo-caption" data-drive-caption hidden><span class="pinion-key" aria-hidden="true"></span>Servo pinion → right jaw gear → left jaw gear</p>
+  <p class="demo-caption" data-drive-caption><span class="pinion-key" aria-hidden="true"></span>Servo pinion → right jaw gear → left jaw gear</p>
   <p class="demo-note">Illustration based on the prototype and early CAD. Motion is schematic, not measured.</p>
 </larm-mechanism>
 
@@ -201,7 +201,7 @@ function gearOutline(radius: number, teeth: number) {
       const cover = this.querySelector<SVGGElement>(".front-cover");
       cutaway?.addEventListener("click", () => {
         const active = this.toggleAttribute("data-cutaway");
-        cutaway.setAttribute("aria-pressed", String(active));
+        cutaway.setAttribute("aria-pressed", String(!active));
         if (cover) cover.style.display = active ? "none" : "";
         if (caption) caption.hidden = !active;
       });
