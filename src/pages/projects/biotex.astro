@@ -12,56 +12,138 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title">
           <span class="eyebrow">Industry · Houston, Texas · May–August 2026</span>
           <h1>Biotex medical device R&amp;D</h1>
-          <p>I designed test equipment and manufacturing tools at Biotex. Three projects taught me how housing tolerances, cutting tool access and molding constraints can change a design.</p>
+        </div>
+        <div class="case-overview">
+          <div>
+            <h2 class="eyebrow">Project overview</h2>
+            <p>At Biotex, I independently designed, fabricated and tested a four-needle fixture to automate a 2,000-puncture medical device test. I also designed two matching catheter cutting jigs covering 3–15 Fr and reverse-engineered a transformer bobbin for injection molding.</p>
+          </div>
+          <nav aria-label="Case study sections">
+            <h2 class="eyebrow">In this study</h2>
+            <a href="#section-01"><span>01</span> Challenge</a>
+            <a href="#section-02"><span>02</span> My contribution</a>
+            <a href="#section-03"><span>03</span> Automated puncture testing</a>
+            <a href="#section-04"><span>04</span> Catheter tooling</a>
+            <a href="#section-05"><span>05</span> Transformer bobbin</a>
+            <a href="#section-06"><span>06</span> Design controls</a>
+          </nav>
         </div>
         <dl class="case-facts">
-          <div><dt>Role</dt><dd>R&amp;D mechanical engineering intern</dd></div>
+          <div><dt>My role</dt><dd>R&amp;D mechanical engineering intern</dd></div>
           <div><dt>Focus</dt><dd>Mechanisms and manufacturing</dd></div>
           <div><dt>Design controls</dt><dd>20+ components through engineering approval</dd></div>
         </dl>
+
+
       </section>
 
-      <section class="case-section section-pad case-section--intro">
-        <div>
-          <span class="eyebrow">01 · Automated puncture testing</span>
-          <h2>A housing that slipped and cracked</h2>
-        </div>
+      <section id="section-01" class="case-section section-pad">
+        <div><span class="eyebrow">01 · Challenge</span><h2>What if you had to do it 2,000 times?</h2></div>
         <div class="prose">
-          <p>Biotex needed to automate a manual protocol requiring 2,000 punctures. I designed a CNC-based four-needle fixture, selected components and built prototypes. Biotex now uses the fixture.</p>
-          <p>Two problems surfaced during development. Housing tolerances let the shaft slip, and stress concentrated at a sharp transition. I increased the wall thickness and fillet radii to reinforce the housing. Over five iterations, I also calculated snap-fit strain and bench-tested needle retention before choosing the final design.</p>
+          <p>Imagine you’re at a lab bench with a needle and a medical device. You puncture the device once. Now you have 1,999 more punctures to go.</p>
+          <p>At Biotex, operators performed every puncture by hand. The test protocol, informed by ISO standards, called for 2,000 punctures to simulate how the device is used. That tied up an operator for a long stretch of time.</p>
+          <p>My challenge was to automate that repetitive motion while keeping the needles securely in place throughout the test.</p>
         </div>
       </section>
 
-      <section class="case-section section-pad">
+      <section id="section-02" class="case-section section-pad">
+        <div><span class="eyebrow">02 · My contribution</span><h2>From the first sketches to a working fixture</h2></div>
+        <div class="prose">
+          <p>I had one servo motor to work with. My manager also asked me to see if I could repurpose the lab’s three-axis CNC wood engraver for the test.</p>
+          <p>I brainstormed ways to automate the puncture motion, sketched several concepts and walked my manager through them before I started modeling in CAD.</p>
+          <p>I modeled the four-needle fixture in CAD, selected the components, fabricated the prototypes and tested them on the bench. Biotex now uses the fixture.</p>
+        </div>
+      </section>
+
+      <section id="section-03" class="case-section section-pad case-section--intro">
         <div>
-          <span class="eyebrow">02 · Catheter tooling</span>
-          <h2>Making narrow features machinable</h2>
+          <span class="eyebrow">03 · Automated puncture testing</span>
+          <h2>Four needles, a quarter turn apart</h2>
+          <figure class="mechanism-graphic" style="margin-top:28px">
+            <a href="/images/biotex-snap-fit.png">
+              <img src="/images/biotex-snap-fit.png" width="1536" height="1024" loading="lazy" alt="Illustration of a yellow C-shaped LEGO minifigure hand gripping a gray wrench" />
+            </a>
+            <figcaption>The C-shaped grip of a LEGO minifigure inspired my snap-fit holder for Huber needles.</figcaption>
+          </figure>
         </div>
         <div class="prose">
-          <p>I designed aluminum cutting jigs for 3–15 Fr catheters. A supplier flagged narrow features that were difficult to machine. I revised the geometry around the cutting tool’s access limits and updated the fabrication drawings.</p>
+          <p>I chose a rotating fixture because it gave me a simple way to switch needles. With four needles spaced evenly around the fixture, the servo could bring the next one into position with a 90° turn in the XY plane. The CNC engraver then provided the motion for the puncture.</p>
+          <h3>The “LEGO hand”</h3>
+          <p>My mentor called my needle holder the “LEGO hand.” That was exactly where I’d found the inspiration. When I was sketching ways to hold a Huber needle, I thought about how a wrench snaps into a minifigure’s C-shaped hand and stays put until you pull it out.</p>
+          <p>I added strain-relief features to help the snap-fit holder flex as operators inserted or removed a Huber needle. Once the needle snapped into place, the holder still had to keep it secure through repeated punctures. Across five fixture iterations, I calculated snap-fit strain and bench-tested needle retention.</p>
+          <p><strong>Refining the shaft collar adapter.</strong> I designed the adapter to connect the fixture directly to the servo’s output shaft. Early prototypes slipped on the shaft and developed cracks at a sharp transition. I increased the wall thickness and used larger fillet radii to reinforce that area. After further iteration, the final adapter held the fixture securely as the servo indexed the needles.</p>
+        </div>
+      </section>
+
+      <section id="section-04" class="case-section section-pad">
+        <div>
+          <span class="eyebrow">04 · Catheter tooling</span>
+          <h2>How do you guide a cut while letting the catheter turn?</h2>
+          <figure class="diameters">
+            <table>
+              <caption>Catheter outer diameter</caption>
+              <thead><tr><th>Size</th><th>mm</th><th>inches</th><th>Relative size</th></tr></thead>
+              {['Odd sizes', 'Even sizes'].map((label, group) => (
+                <tbody>
+                  <tr><th colspan="4" scope="rowgroup">Jig {group + 1} · {label}</th></tr>
+                  {Array.from({ length: 7 - group }, (_, i) => 3 + group + 2 * i).map(fr => (
+                    <tr>
+                      <th scope="row">{fr} Fr</th>
+                      <td>{(fr / 3).toFixed(2)}</td>
+                      <td>{(fr / 3 / 25.4).toFixed(3)}</td>
+                      <td><span aria-hidden="true" style={{width: fr * 1.6 + "px"}}></span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+            <figcaption>Nominal diameters range from 1 to 5 mm. Circles show relative size, enlarged for comparison. <a href="https://unicat.msf.org/intros">French scale (MSF)</a></figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>At Biotex, operators cut catheters by hand when building R&amp;D prototypes. To get a cleaner cut, they rotated the catheter as they brought the blade down. My challenge was to address the safety concerns of cutting by hand while preserving that familiar motion.</p>
+          <h3>Two jigs, each with both cutting methods</h3>
+          <p>I wanted operators to know which jig to reach for as soon as they knew the catheter size. I grouped the seven odd sizes on one jig and the six even sizes on the other. For a 3 Fr catheter, an operator can go straight to the odd-numbered jig without checking both.</p>
+          <p>Operators can choose a guillotine cut by pressing the blade straight down or a slicing cut by rotating the catheter as they lower the blade.</p>
+          <p>I positioned the blade away from the operator so the cutting edge stayed clear of their hands during either motion. We chose aluminum to keep the fixture cost down.</p>
+          <h3>Why I opened the top of the jigs</h3>
+          <p>The smallest catheter was just 1 mm across. For the 3–5 Fr sizes, the supplier would have needed to drill a long, narrow passage. They flagged the risk of breaking such a thin drill bit over that distance. I opened the top of each jig so the machinist could reach the channel from above, then updated the fabrication drawings.</p>
+          <p>By the end of my internship, purchasing and shipping arrangements were underway with our supplier. Biotex now uses the jigs for prototype work.</p>
           <p>I also reverse-engineered a skiving tool to guide controlled material removal during catheter fabrication.</p>
         </div>
       </section>
 
-      <section class="case-section section-pad case-section--intro">
+      <section id="section-05" class="case-section section-pad case-section--intro">
         <div>
-          <span class="eyebrow">03 · Transformer bobbin</span>
-          <h2>Adapting a machined part for molding</h2>
+          <span class="eyebrow">05 · Transformer bobbin</span>
+          <h2>Preparing a transformer bobbin for mass production</h2>
         </div>
         <div class="prose">
-          <p>I led material selection and obtained supplier quotes for the machined bobbin. For the molded design, I revisited wall thickness, chamfers and draft, then specified datums and critical dimensions on the drawings.</p>
-          <p>The redesign reduced manufacturing complexity and cost. Biotex uses the revised bobbin in its current prototype.</p>
+          <p>Biotex planned to mass-produce the device, but the supplier couldn’t provide an editable CAD model of the transformer bobbin. I measured a physical bobbin with calipers and used the Measure tool in SOLIDWORKS to check dimensions in a non-editable STEP file. I used both sets of measurements to rebuild an editable model for injection molding.</p>
+          <h3>Choosing the material</h3>
+          <p>I gathered supplier quotes for the machined bobbin and led material selection. We chose PEEK after weighing its electrical insulation and heat resistance against its price. A lower material price and less material per part both contributed to the cost savings.</p>
+          <h3>Designing for mold release</h3>
+          <p>I added 3° to 5° of draft so the bobbin could release from the mold more easily. I also made the wall thickness uniform to promote even cooling.</p>
+          <h3>One SOLIDWORKS file, two configurations</h3>
+          <p>I created separate configurations for the machined and injection-molded versions in the same SOLIDWORKS part file. Engineers revisiting the design can switch between the two without tracking down a second model.</p>
+          <p>I applied ASME Y14.5 to the bobbin drawings to define datums, critical dimensions and geometric tolerances.</p>
+          <p>Biotex adopted my revision as its current bobbin design and included it in the device’s Design History File (DHF).</p>
         </div>
       </section>
 
-      <section class="case-section section-pad">
+      <section id="section-06" class="case-section section-pad">
         <div>
-          <span class="eyebrow">04 · Design controls</span>
-          <h2>From drawing to approval</h2>
+          <span class="eyebrow">06 · Design controls</span>
+          <h2>From design review to engineering approval</h2>
         </div>
         <div class="prose">
-          <p>I prepared GD&amp;T drawings, bills of materials and change requests and presented design decisions in engineering reviews. More than 20 components progressed through approval. I helped maintain revision histories linking design inputs, outputs and verification activities in the Design History File.</p>
-          <p>I also documented potential failure modes and performed tensile tests on an adhesive bond. I summarized the results and recommended materials for further testing.</p>
+          <h3>Design reviews</h3>
+          <p>I presented my designs to two senior mechanical engineers at Biotex, one of whom was both my manager and mentor. After each review, I was responsible for incorporating their feedback into the next revision.</p>
+          <h3>Engineering changes</h3>
+          <p>I prepared engineering change orders (ECOs) for inventory items including fasteners, actuators and electrical components. I also submitted engineering change requests (ECRs) through Biotex’s internal system and helped move more than 20 components through engineering approval.</p>
+          <p>I prepared GD&amp;T drawings and bills of materials and helped maintain revision histories in the Design History File linking design inputs, outputs and verification activities.</p>
+          <h3>Adhesive bond failure in a probe</h3>
+          <p>I contributed to the early stages of a design failure mode and effects analysis (DFMEA) by examining how the probe’s adhesive bond could fail. I also performed tensile tests on an adhesive bond, summarized the results and recommended materials for further testing.</p>
           <p class="analysis-note">This account omits proprietary geometry, internal records and confidential test results.</p>
         </div>
       </section>
@@ -74,3 +156,16 @@ import Footer from "../../components/Footer.astro";
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  .diameters { margin: 20px 0 0; background: var(--navy-950); border: 1px solid var(--line-light); }
+  .diameters table { width: 100%; border-collapse: collapse; font-size: clamp(14px,1.1vw,16px); line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .diameters caption { text-align: left; font-weight: 600; font-size: 18px; padding: 12px 14px; }
+  .diameters :is(th,td) { text-align: right; padding: 1px 5px; height: 28px; border-bottom: 1px solid var(--line-light); font-weight: 500; }
+  .diameters th:first-child { text-align: left; padding-left: 16px; }
+  .diameters :is(th,td):last-child:not(:first-child) { text-align: center; width: 32%; }
+  .diameters th[scope=rowgroup] { color: var(--gold); background: var(--navy-800); height: 32px; }
+  .diameters td span { display: block; margin: auto; aspect-ratio: 1; background: var(--gold); border-radius: 50%; }
+  .diameters figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .diameters a { text-decoration: underline; }
+</style>

@@ -16,50 +16,127 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title" data-reveal>
           <span class="eyebrow">Biomedical research &middot; Implant mechanics</span>
           <h1>Bioabsorbable magnesium staples</h1>
-          <p>I designed three generations of 3D-printed ABS fixtures to control where magnesium staple wires corroded before tensile testing.</p>
         </div>
+        <div class="case-overview">
+          <div>
+            <h2 class="eyebrow">Project overview</h2>
+            <p>I designed three generations of 3D-printed ABS fixtures to control where magnesium staple wires corroded before tensile testing.</p>
+          </div>
+          <nav aria-label="Case study sections">
+            <h2 class="eyebrow">In this study</h2>
+            <a href="#section-01"><span>01</span> Research question</a>
+            <a href="#section-02"><span>02</span> My contribution</a>
+            <a href="#section-03"><span>03</span> Test design</a>
+            <a href="#section-04"><span>04</span> Analysis</a>
+          </nav>
+        </div>
+        <dl class="case-facts" data-reveal>
+          <div><dt>My role</dt><dd>Undergraduate research assistant</dd></div>
+          <div><dt>Focus</dt><dd>Corrosion-mechanical coupling</dd></div>
+          <div><dt>Methods</dt><dd>Tensile testing &amp; failure analysis</dd></div>
+        </dl>
+
         <div class="case-cover research-cover" data-reveal aria-label="Abstract test graphic showing magnesium staples across multiple bend geometries and degradation states">
           <div class="staple-visual" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
           <p>Ethicon-sponsored research &middot; Ongoing testing</p>
         </div>
-        <dl class="case-facts" data-reveal>
-          <div><dt>Role</dt><dd>Undergraduate research assistant</dd></div>
-          <div><dt>Focus</dt><dd>Corrosion-mechanical coupling</dd></div>
-          <div><dt>Methods</dt><dd>Tensile testing &amp; failure analysis</dd></div>
-        </dl>
+
       </section>
 
-      <section class="case-section section-pad case-section--intro">
-        <div><span class="eyebrow">01 &middot; Research question</span><h2>How does degradation change the mechanical limits of an implant?</h2></div>
+      <section id="section-01" class="case-section section-pad case-section--intro">
+        <div><span class="eyebrow">01 · Research question</span><h2>How does degradation change the mechanical limits of an implant?</h2></div>
         <div class="prose">
           <p>Bioabsorbable magnesium staples are intended to provide structural support and then degrade. The design challenge is understanding how that degradation changes strength, deformation, and failure behavior over time.</p>
           <p>The research couples controlled corrosion conditions with mechanical testing so geometric and material effects can be evaluated together.</p>
         </div>
       </section>
 
-      <section class="case-section section-pad">
-        <div><span class="eyebrow">02 &middot; Test design</span><h2>Compare bend geometry across progressive corrosion conditions.</h2></div>
-        <div class="requirement-grid">
-          <article><span>T.01</span><h3>Bend geometry</h3><p>Compare four bend radii to investigate how forming affects failure.</p></article>
-          <article><span>T.02</span><h3>Stress-strain response</h3><p>Record stress and strain on an Instron tensile tester and locate the drop in load at fracture.</p></article>
-          <article><span>T.03</span><h3>Corrosion progression</h3><p>Vary exposure time while keeping the exposed region consistent across wires.</p></article>
-          <article><span>T.04</span><h3>Failure constraints</h3><p>Connect bend radius and observed failure modes to implant-design limits.</p></article>
+      <section id="section-02" class="case-section section-pad case-results">
+        <div><span class="eyebrow">02 · My contribution</span><h2>Keeping immersion depth at 2 mm</h2>
+          <figure class="mechanism-graphic" style="margin-top: 28px">
+            <a href="/images/mg-fixtures.png" style="position:relative;display:block">
+              <img src="/images/mg-fixtures.png" width="1092" height="891" alt="CAD model of a divided immersion tray with a bent wire on the left and a separate slotted locating jig on the right" loading="lazy" />
+              <svg viewBox="0 0 1092 891" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+                <g fill="none" stroke="#02143f" stroke-width="8" stroke-linejoin="round">
+                  <path d="M178 246 V350 L292 467 M885 365 V458 L795 624" />
+                </g>
+                <g fill="none" stroke="#edbb00" stroke-width="4">
+                  <path d="M178 246 V350 L292 467 M885 365 V458 L795 624" />
+                </g>
+                <g fill="#edbb00" stroke="#02143f" stroke-width="4">
+                  <circle cx="292" cy="467" r="10" /><circle cx="795" cy="624" r="10" />
+                </g>
+                <g fill="#02143f">
+                  <rect x="22" y="146" width="312" height="100" rx="12" />
+                  <rect x="755" y="300" width="260" height="66" rx="12" />
+                </g>
+                <g fill="#ffd44c" font-family="Arial,sans-serif" font-size="35" font-weight="bold" text-anchor="middle">
+                  <text x="178" y="188">Corrosive test</text>
+                  <text x="178" y="228">fixture</text>
+                  <text x="885" y="345">Locating jig</text>
+                </g>
+              </svg>
+            </a>
+            <figcaption>The corrosive test fixture (left) holds SGF or HBSS. The locating jig (right) sets the wire height for 2 mm of immersion.</figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p>If one wire sat deeper in the bath than another, more of it would be exposed to corrosion. That made it harder to compare how the wires performed in tensile testing.</p>
+          <p>I designed three generations of 3D-printed ABS fixtures to hold six samples at a consistent angle. A silicone lining inside each corrosion cell kept the test medium from contacting the ABS.</p>
+          <p>I added a handle at each end so researchers could carry the loaded fixture around the lab with both hands, reducing the risk of dropping samples.</p>
+          <p>The locating jig set the wire height, but the liquid level mattered just as much. I added a fill line to show researchers where to stop when pouring SGF or HBSS into each cell. Together, the jig and fill line set the immersion depth to 2 mm at the bottom of each bend.</p>
+          <figure class="mechanism-graphic" style="margin-bottom:24px">
+            <a href="/images/mg-bed-section.png" style="position:relative;display:block">
+              <img src="/images/mg-bed-section.png" width="943" height="763" alt="Cross-section of the corrosion test bed showing the tip of the V-shaped wire below the horizontal fill line" loading="lazy" />
+              <svg viewBox="0 0 943 763" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+                <path d="M650 345 V454 L691 495" fill="none" stroke="#02143f" stroke-width="8" />
+                <path d="M650 345 V454 L691 495" fill="none" stroke="#ffd44c" stroke-width="4" />
+                <circle cx="650" cy="345" r="9" fill="#ffd44c" stroke="#02143f" stroke-width="3" />
+                <rect x="590" y="493" width="202" height="64" rx="10" fill="#02143f" />
+                <text x="691" y="537" fill="#ffd44c" font-family="Arial,sans-serif" font-weight="bold" font-size="35" text-anchor="middle">Fill line</text>
+              </svg>
+            </a>
+            <figcaption>Cross-section of the test bed. Only the bottom 2 mm of the wire bend sits below the fill line.</figcaption>
+          </figure>
+          <p>I also helped develop the corrosion protocol and ran approximately 12 trials with six wires per trial.</p>
         </div>
       </section>
 
-      <section class="case-section section-pad case-section--dark">
-        <div><span class="eyebrow">03 &middot; Analysis</span><h2>Translate test curves into usable mechanical constraints.</h2></div>
+      <section id="section-03" class="case-section section-pad">
+        <div><span class="eyebrow">03 · Test design</span><h2>Compare bend geometry across progressive corrosion conditions.</h2>
+          <figure class="mechanism-graphic" style="margin-top: 28px">
+            <a href="/images/mg-tensile-tester.png" style="display:block;position:relative">
+              <img src="/images/mg-tensile-tester.png" width="4284" height="5712" alt="Thin magnesium wire held vertically between the upper and lower grips of the tensile tester" loading="lazy" decoding="async" />
+              <svg viewBox="0 0 4284 5712" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+                <rect x="1908" y="2990" width="206" height="222" rx="64" fill="none" stroke="#ffd44c" stroke-width="18" />
+                <path d="M2114 3101 H2290 L2530 2861 H2650" stroke="#ffd44c" stroke-width="18" fill="none" />
+                <rect x="2640" y="2726" width="1520" height="270" rx="36" fill="#02143f" />
+                <text x="3400" y="2910" text-anchor="middle" fill="#ffd44c" font-family="Arial,sans-serif" font-size="158" font-weight="bold">Corroded area</text>
+              </svg>
+            </a>
+            <figcaption>Magnesium wire mounted between the grips for tensile testing. The gold outline marks the corroded area at the bend.</figcaption>
+          </figure>
+        </div>
+        <div class="process-line">
+          <article><span>01</span><h3>Bend geometry</h3><p>Compare four bend radii to investigate how forming affects failure.</p></article>
+          <article><span>02</span><h3>Stress-strain response</h3><p>Record stress and strain on an Instron tensile tester and locate the drop in load at fracture.</p></article>
+          <article><span>03</span><h3>Corrosion progression</h3><p>Vary exposure time while keeping the exposed region consistent across wires.</p></article>
+          <article><span>04</span><h3>Failure constraints</h3><p>Connect bend radius and observed failure modes to implant-design limits.</p></article>
+        </div>
+      </section>
+
+      <section id="section-04" class="case-section section-pad case-section--dark">
+        <div><span class="eyebrow">04 · Analysis</span><h2>Translate test curves into usable mechanical constraints.</h2></div>
         <div class="prose">
-          <p>I contributed to the corrosion protocol and ran approximately 12 trials with six wires per trial. I compared stress–strain curves across bend radii and exposure durations. I used the abrupt load drop to identify fracture and evaluated the onset of yielding separately.</p>
+          <p>I compared stress–strain curves across bend radii and exposure durations. I used the abrupt load drop to identify fracture and evaluated the onset of yielding separately.</p>
           <p>Comparing those responses under progressive corrosion supports evaluation of degradation-driven failure modes for bioresorbable implant design.</p>
-        </div>
-      </section>
-
-      <section class="case-section section-pad case-results">
-        <div><span class="eyebrow">04 &middot; Research contribution</span><h2>Keeping the exposure region consistent</h2></div>
-        <div class="prose">
-          <p>Changing the exposed length of wire can complicate comparisons across test groups. The revised fixtures held six samples at a consistent angle and improved the repeatability of the exposed region.</p>
           <p>Additional quantitative findings will be added when the research team approves them for public release.</p>
+          <figure class="mechanism-graphic">
+            <a href="/images/mg-wire-inspection.png">
+              <img src="/images/mg-wire-inspection.png" alt="Magnified view of the uneven tip of a magnesium wire against a black background" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Magnesium wire tip, illustrated from a microscope photograph. Scale bar for reference only, not calibrated.</figcaption>
+          </figure>
         </div>
       </section>
 

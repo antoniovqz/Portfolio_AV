@@ -12,22 +12,51 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title">
           <span class="eyebrow">Computational engineering · MEEN 357</span>
           <h1>Mars rover system optimization</h1>
-          <p>I wrote the Python code that screened 243 configurations and tested promising designs on steeper terrain. The final simulation landed at 0.10 m/s and completed a 1 km traverse for an estimated $5.31 million.</p>
+        </div>
+        <div class="case-overview">
+          <div>
+            <h2 class="eyebrow">Project overview</h2>
+            <p>I wrote the Python code that screened 243 configurations and tested promising designs on steeper terrain. The final simulation landed at 0.10 m/s and completed a 1 km traverse for an estimated $5.31 million.</p>
+          </div>
+          <nav aria-label="Case study sections">
+            <h2 class="eyebrow">In this study</h2>
+            <a href="#section-01"><span>01</span> Challenge</a>
+            <a href="#section-02"><span>02</span> My contribution</a>
+            <a href="#section-03"><span>03</span> Design space</a>
+            <a href="#section-04"><span>04</span> Terrain testing</a>
+            <a href="#section-05"><span>05</span> Trade-offs</a>
+          </nav>
         </div>
         <dl class="case-facts">
-          <div><dt>Role</dt><dd>Simulation code and numerical analysis</dd></div>
+          <div><dt>My role</dt><dd>Simulation code and numerical analysis</dd></div>
           <div><dt>Method</dt><dd>Full factorial design of experiments</dd></div>
           <div><dt>Mission budget</dt><dd>$7.20 million</dd></div>
         </dl>
+
+
       </section>
 
-      <section class="case-section section-pad case-section--intro">
+      <section id="section-01" class="case-section section-pad">
+        <div><span class="eyebrow">01 · Challenge</span><h2>Would the fastest rover still finish on steeper terrain?</h2></div>
+        <div class="prose">
+          <p>The simulated mission had to land safely and cover a kilometer within a $7.20 million budget. A fast run on the supplied course left an open question. How much steeper could the terrain get before the rover struggled?</p>
+        </div>
+      </section>
+
+      <section id="section-02" class="case-section section-pad">
+        <div><span class="eyebrow">02 · My contribution</span><h2>Writing the simulation and comparing designs</h2></div>
+        <div class="prose">
+          <p>I wrote, debugged and tested the project code with AI assistance. My teammates and I collaborated on the report. I used Python to screen 243 configurations and reran promising designs on steeper slopes.</p>
+        </div>
+      </section>
+
+      <section id="section-03" class="case-section section-pad case-section--intro">
         <div>
-          <span class="eyebrow">01 · Design space</span>
+          <span class="eyebrow">03 · Design space</span>
           <h2>Five variables, 243 combinations</h2>
         </div>
         <div class="prose">
-          <p>I wrote, debugged and tested the project code with AI assistance. My teammates and I collaborated on the report. I set three levels for each of five variables and simulated every combination. The initial search held the motor type, chassis material and battery configuration constant.</p>
+          <p> I set three levels for each of five variables and simulated every combination. The initial search held the motor type, chassis material and battery configuration constant.</p>
           <table class="design-grid">
             <caption>Initial simulation inputs</caption>
             <thead><tr><th scope="col">Variable</th><th scope="col">Three levels</th></tr></thead>
@@ -48,9 +77,9 @@ import Footer from "../../components/Footer.astro";
         </div>
       </section>
 
-      <section class="case-section section-pad">
+      <section id="section-04" class="case-section section-pad">
         <div>
-          <span class="eyebrow">02 · Terrain testing</span>
+          <span class="eyebrow">04 · Terrain testing</span>
           <h2>Why I kept testing after the fastest run</h2>
         </div>
         <div class="prose">
@@ -59,9 +88,9 @@ import Footer from "../../components/Footer.astro";
         </div>
       </section>
 
-      <section class="case-section section-pad case-section--intro">
+      <section id="section-05" class="case-section section-pad case-section--intro">
         <div>
-          <span class="eyebrow">03 · Trade-offs</span>
+          <span class="eyebrow">05 · Trade-offs</span>
           <h2>Lower cost, longer mission</h2>
         </div>
         <div class="prose">

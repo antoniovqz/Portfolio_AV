@@ -16,8 +16,29 @@ import Footer from "../../components/Footer.astro";
         <div class="case-title" data-reveal>
           <span class="eyebrow">Mechanical design · Robotics</span>
           <h1>LARM robotic gripper</h1>
-          <p>A 20 kg·cm servo-actuated PETG end effector with synchronized claws and cast silicone contact pads, built to grip 500 mL laboratory beakers.</p>
         </div>
+        <div class="case-overview">
+          <div>
+            <h2 class="eyebrow">Project overview</h2>
+            <p>I designed and built a gripper that uses one servo to close two claws around a 500 mL beaker. After several prototypes and a broken wrist connection, I used the assembled arm to lift the beaker.</p>
+          </div>
+          <nav aria-label="Case study sections">
+            <h2 class="eyebrow">In this study</h2>
+            <a href="#section-01"><span>01</span> Challenge</a>
+            <a href="#section-02"><span>02</span> My contribution</a>
+            <a href="#section-03"><span>03</span> Requirements</a>
+            <a href="#section-04"><span>04</span> Mechanism</a>
+            <a href="#section-05"><span>05</span> Validation</a>
+            <a href="#section-06"><span>06</span> Structural stability</a>
+            <a href="#section-07"><span>07</span> Results & next iteration</a>
+          </nav>
+        </div>
+        <dl class="case-facts" data-reveal>
+          <div><dt>My role</dt><dd>Gripper mechanism & integration</dd></div>
+          <div><dt>Focus</dt><dd>Motion, torque & tolerances</dd></div>
+          <div><dt>Methods</dt><dd>CAD, prototyping & testing</dd></div>
+        </dl>
+
         <figure class="mechanism-graphic" style="margin:0 0 28px;background:var(--navy-950)">
           <a href="/me_with_larm.jpg" target="_blank" rel="noopener"><img src="/me_with_larm.jpg" alt="Antonio Vazquez alongside the LARM laboratory robotic manipulator" style="display:block;width:100%;max-height:680px;object-fit:contain" decoding="async" fetchpriority="high" /></a>
           <figcaption>With the team's physical LARM robotic manipulator. My contribution was the mechanical design and fabrication of its end effector.</figcaption>
@@ -34,68 +55,113 @@ import Footer from "../../components/Footer.astro";
           />
           <p>Early CAD reference showing the mechanism layout; final geometry is not represented by this model.</p>
         </div>
-        <dl class="case-facts" data-reveal>
-          <div><dt>Role</dt><dd>Gripper mechanism & integration</dd></div>
-          <div><dt>Focus</dt><dd>Motion, torque & tolerances</dd></div>
-          <div><dt>Methods</dt><dd>CAD, prototyping & testing</dd></div>
-        </dl>
+
       </section>
 
-      <section class="case-section section-pad case-section--intro">
-        <div><span class="eyebrow">01 · Context</span><h2>A defined contribution inside a larger robotics system.</h2></div>
+      <section id="section-01" class="case-section section-pad case-section--intro">
+        <div><span class="eyebrow">01 · Challenge</span><h2>How do you give a robot a steady hand?</h2></div>
         <div class="prose">
-          <p>The broader team developed the laboratory robotic manipulator. I designed the complete end effector, printed its PETG components, cast the silicone pads, and integrated it into the team's 3D-printed robotic manipulator.</p>
-          <p>The end-effector needed coordinated claw motion in a compact package, enough gripping force for the intended tasks, and interfaces that respected the rest of the robot’s geometry.</p>
+          <p>Imagine you’re at a lab bench and need to move a glass beaker just a few inches. You’d probably do it without a second thought. Now imagine that beaker contains a corrosive chemical. Suddenly, you’re thinking about what might happen if it slips.</p>
+          <p>Our team designed LARM so lab workers could put some distance between themselves and the chemicals they handled. The robotic arm could reach across the bench, but how would it pick up a smooth, round beaker without tipping it or squeezing the glass too hard?</p>
+
         </div>
       </section>
 
-      <section class="case-section section-pad">
-        <div><span class="eyebrow">02 · Requirements</span><h2>Translate system needs into mechanical constraints.</h2></div>
+      <section id="section-02" class="case-section section-pad">
+        <div><span class="eyebrow">02 · My contribution</span><h2>Designing the gripper for a 500 mL beaker</h2></div>
+        <div class="prose">
+          <p>I designed and built the gripper for our team’s robotic arm. I wanted both claws to close together so one wouldn’t push the beaker away before the other made contact. I printed the parts in PETG, cast silicone pads to grip the glass, and mounted the finished gripper on our team’s robotic arm.</p>
+        </div>
+      </section>
+
+      <section id="section-03" class="case-section section-pad">
+        <div><span class="eyebrow">03 · Requirements</span><h2>Two claws, one available servo</h2></div>
         <div class="requirement-grid">
-          <article><span>R.01</span><h3>Synchronized motion</h3><p>Both claws needed to move predictably from a shared mechanical input.</p></article>
-          <article><span>R.02</span><h3>Useful torque</h3><p>The transmission needed to support gripping force without unnecessary size.</p></article>
-          <article><span>R.03</span><h3>Compact integration</h3><p>The mechanism had to fit the manipulator envelope and preserve service access.</p></article>
-          <article><span>R.04</span><h3>Reliable contact</h3><p>Silicone contact pads improved grip and protected handled objects.</p></article>
+          <article><span>R.01</span><h3>Synchronized motion</h3><p>Both claws had to close together to keep the beaker centered.</p></article>
+          <article><span>R.02</span><h3>Available hardware</h3><p>I had to use a single servo. Our lab already had a 20 kg·cm model, so I designed around it.</p></article>
+          <article><span>R.03</span><h3>Compact integration</h3><p>The gripper had to fit the wrist while leaving the fasteners accessible.</p></article>
+          <article><span>R.04</span><h3>Reliable contact</h3><p>The pads needed to hold smooth glass without letting the beaker slide.</p></article>
         </div>
       </section>
 
-      <section class="case-section section-pad case-section--dark">
-        <div><span class="eyebrow">03 · Mechanism</span><h2>A three-gear transmission coordinated the claw movement.</h2></div>
+      <section id="section-04" class="case-section section-pad case-section--dark">
+        <div><span class="eyebrow">04 · Mechanism</span><h2>Why three gears?</h2></div>
         <div class="mechanism-panel">
           <figure class="mechanism-graphic">
-            <img
-              src="/images/gear%20transmission.png"
-              alt="Conceptual reconstruction: the servo pinion drives only the right jaw gear, which meshes with the left jaw gear"
-              width="1536"
-              height="1024"
-              loading="lazy"
-              decoding="async"
-            />
-          <figcaption>Conceptual illustration of the three-gear transmission, not an original CAD drawing. Gear geometry and output-link depiction are schematic; refer to the mechanism description for the actual load path.</figcaption>
+            <a href="/images/larm/gear-mesh-test.webp" style="display:block;position:relative">
+              <img src="/images/larm/gear-mesh-test.webp" width="1152" height="1536" loading="lazy" alt="Printed LARM gear test setup. The lower servo drive gear meshes with the upper right jaw gear, which drives the upper left jaw gear." />
+              <svg viewBox="0 0 450 600" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
+                <path d="M95 132 V163 L123 236 M351 132 V166 L310 235 M340 524 V489 L317 437" stroke="#02143f" stroke-width="5" fill="none"/>
+                <path d="M95 132 V163 L123 236 M351 132 V166 L310 235 M340 524 V489 L317 437" stroke="#ffd44c" stroke-width="2.5" fill="none"/>
+                <g fill="#ffd44c" stroke="#02143f" stroke-width="2">
+                  <circle cx="123" cy="236" r="5"/><circle cx="310" cy="235" r="5"/><circle cx="317" cy="437" r="5"/>
+                </g>
+                <g fill="#02143f">
+                  <rect x="15" y="92" width="160" height="41" rx="6"/>
+                  <rect x="263" y="92" width="176" height="41" rx="6"/>
+                  <rect x="239" y="523" width="199" height="41" rx="6"/>
+                </g>
+                <g fill="#ffd44c" font-family="Arial,sans-serif" font-weight="bold" font-size="19" text-anchor="middle">
+                  <text x="95" y="119">Left jaw gear</text>
+                  <text x="351" y="119">Right jaw gear</text>
+                  <text x="339" y="550">Servo drive gear</text>
+                </g>
+              </svg>
+            </a>
+            <figcaption>I used this printed test setup to check gear spacing and tooth engagement. The labels show each gear’s role in the gripper.</figcaption>
           </figure>
           <div class="prose">
-            <p>The servo pinion meshes only with the right jaw gear. The right jaw gear drives the equal-size left jaw gear in the opposite direction, synchronizing the two claws. Each claw extends directly from its jaw gear.</p>
-            <p>CAD development focused on center distances, clearances, fastener access, and tolerance stack-up. Physical prototypes then exposed the areas that needed adjustment. I checked critical dimensions through repeated measurements and refined mating geometry, gear spacing and assembly clearances based on physical fit.</p>
+            <p>I chose three gears because I could use the motion of one claw to drive the other. The servo drive gear turns the right jaw gear, which meshes with an equally sized gear on the left. Each claw extends directly from its gear, so the claws rotate through equal angles in opposite directions.</p>
+            <p>This was my first gear train, and the gears often slipped in my early prototypes. I measured the printed parts, compared the fit with my CAD model and adjusted the gear spacing and assembly clearances between builds.</p>
           </div>
         </div>
       </section>
 
-      <section class="case-section section-pad">
-        <div><span class="eyebrow">04 · Validation</span><h2>Build, observe, adjust, and document.</h2></div>
+      <section id="section-05" class="case-section section-pad">
+        <div><span class="eyebrow">05 · Validation</span><h2>What would keep the glass from slipping?</h2></div>
         <div class="process-line">
-          <article><span>01</span><h3>Model</h3><p>Define motion, interfaces, and component relationships in CAD.</p></article>
-          <article><span>02</span><h3>Prototype</h3><p>Fabricate the assembly and check fit, access, and range of motion.</p></article>
-          <article><span>03</span><h3>Test</h3><p>Evaluate claw coordination, grip behavior, and integration with the robot.</p></article>
-          <article><span>04</span><h3>Iterate</h3><p>Use observed interference and tolerance issues to refine the next revision.</p></article>
+          <article><span>01</span><h3>Fit the claws to the beaker</h3><p>I tried several claw shapes and radii to see how closely the jaws followed the curve of the glass.</p></article>
+          <article><span>02</span><h3>Build for repeated use</h3><p>We chose PETG for the printed structure because we wanted strength and fatigue resistance through repeated opening and closing.</p></article>
+          <article><span>03</span><h3>Try a different contact surface</h3><p>The TPU pads slid too easily against the glass. I cast silicone pads to give the claws a better grip.</p></article>
+          <article><span>04</span><h3>Test the complete assembly</h3><p>I mounted the gripper on the arm to check how the claws closed around the beaker and how the wrist handled the load.</p></article>
         </div>
       </section>
 
-      <section class="case-section section-pad"><div><span class="eyebrow">05 · Structural stability</span><h2>Improve the load path at the wrist interface.</h2></div><div class="prose"><p><strong>Problem:</strong> Early prototypes transferred end-effector loads through a single attachment region. The offset from the wrist created a bending moment and compromised stability at the connection.</p><p><strong>Corrective action:</strong> I redesigned the connecting component with a fillet at its base and multiple attachment points on the end effector, creating a smoother transition and distributing the load across the assembly.</p><p><strong>Lesson:</strong> The interface is part of the structural system. The revised geometry was intended to improve strength and stability; no quantified stress reduction or rated payload is claimed.</p></div></section>
-      <section class="case-section section-pad case-results">
-        <div><span class="eyebrow">06 · Results & next iteration</span><h2>Lifting a 500 mL beaker</h2></div>
+      <section id="section-06" class="case-section section-pad">
+        <div><span class="eyebrow">06 · Structural stability</span><h2>When the wrist connection snapped</h2></div>
         <div class="prose">
-          <p>Across three to four prototype iterations, I refined claw geometry, gear spacing, and fit. I mounted the gripper on our team’s arm and used it to lift a 500 mL beaker, food items and a smartphone.</p>
-          <p>Future work would quantify gripping force, backlash, repeatability, and load capacity. The successful grip test does not establish a rated payload.</p>
+          <p>During the robot’s initial tests, the part connecting my gripper to the wrist snapped. I used the setback as a chance to learn from the more experienced engineers on our team.</p>
+          <p>Looking back at the design, I could see that the load passed through a single attachment region. The gripper extended away from the wrist, so its weight created a bending moment at that connection.</p>
+          <p>I added a fillet at the base of the connector to smooth the transition and gave it multiple attachment points on the gripper to spread the load.</p>
+        </div>
+      </section>
+
+      <section id="section-07" class="case-section section-pad case-results">
+        <div><span class="eyebrow">07 · Results & next iteration</span><h2>From closing the claws to lifting a cup</h2>
+          <figure class="mechanism-graphic" style="max-width:340px;margin:24px 0 0">
+            <video controls playsinline preload="metadata" width="406" height="720" style="display:block;width:100%;height:auto" aria-label="LARM lifting a yellow cup" aria-describedby="demo-caption">
+              <source src="/videos/larm-demo.mp4" type="video/mp4" />
+              <a href="/videos/larm-demo.mp4">Watch the LARM demonstration</a>
+            </video>
+            <figcaption id="demo-caption">The claws close around a yellow cup, then the arm lifts it off the bench and holds it upright. Silent video · 13 seconds.</figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <h3>Gripper specifications</h3>
+          <dl class="grip-specs">
+            <div><dt>Actuation</dt><dd>Single servo</dd></div>
+            <div><dt>Servo torque rating</dt><dd>20 kg·cm</dd></div>
+            <div><dt>Transmission</dt><dd>Three gears</dd></div>
+            <div><dt>Structure</dt><dd>3D-printed PETG</dd></div>
+            <div><dt>Contact pads</dt><dd>Cast silicone</dd></div>
+            <div><dt>Prototype iterations</dt><dd>3–4</dd></div>
+            <div><dt>Objects lifted across tests</dt><dd>Cup, 500 mL beaker, food items and smartphone</dd></div>
+          </dl>
+          <h3>Lessons learned</h3>
+          <p>When the gears slipped, I learned to check the fit of the printed assembly against the CAD model. Measuring the parts together helped me decide where to adjust gear spacing and clearances.</p>
+          <p>The broken wrist connection changed how I think about mounting a gripper. I now trace how the load travels from the claws back to the arm and look for places where one attachment carries too much of it.</p>
+          <h3>What I’d test next</h3>
+          <p>The lifts showed that the gripper could hold these objects. To establish a rated payload, I’d measure grip force, backlash and repeatability across a range of loads.</p>
         </div>
       </section>
 
@@ -107,3 +173,12 @@ import Footer from "../../components/Footer.astro";
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+  #section-07 h3 { color: var(--ink); margin: 24px 0 12px; }
+  #section-07 h3:first-child { margin-top: 0; }
+  .grip-specs { margin: 0; font-size: 16px; }
+  .grip-specs div { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line-light); }
+  .grip-specs dd { margin: 0; color: var(--ink); }
+  .grip-specs dt { color: var(--cream); }
+</style>
