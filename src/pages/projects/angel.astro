@@ -2,6 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+
+const media = [
+  { title: "Final prototype", src: "/images/Final_ANGEL_Design.jpg", alt: "Final physical ANGEL soft robotic gripper design", caption: "Final ANGEL gripper prototype and its cable-driven design." },
+  { title: "Grasp demonstration", src: "/videos/angel-grasp-demo.mp4", alt: "ANGEL soft gripper approaching and grasping an artificial strawberry", caption: "ANGEL closes around an artificial strawberry and withdraws. This silent demonstration is separate from the real-tomato damage trials.", poster: "/videos/angel-grasp-demo-poster.jpg" },
+  { title: "Gripper assembly", src: "/images/angel/angel-gripper-overview.png", alt: "CAD overview of the ANGEL gripper with TPU pockets and red cylindrical housing", caption: "Complete gripper assembly and compliant pocket structure.", light: true },
+  { title: "Motor packaging", src: "/images/angel/angel-gripper-internals.png", alt: "Transparent CAD view of the two Dynamixel motors inside the ANGEL housing", caption: "Internal motor packaging and cable-actuation hardware.", light: true },
+  { title: "Closing and opening cables", src: "/images/angel/cable-routing.png", alt: "Top and side diagrams of cables closing and opening the gripper pockets", caption: "Figure 7 from our preprint. The arrows show the closing and opening cable paths.", light: true },
+  { title: "Earlier prototypes", src: "/images/Older%20Versions%20of%20Angel.jpg", alt: "Earlier ANGEL gripper prototypes", caption: "Earlier iterations of the ANGEL gripper." },
+  { title: "Five frames of a grasp", src: "/images/angel/grasp-sequence.jpg", alt: "Five frames of ANGEL approaching, enclosing, securing, and detaching an artificial strawberry", caption: "Figure 3 from our preprint. The demonstration used an artificial strawberry; the damage trials used real tomatoes.", light: true },
+];
 ---
 
 <BaseLayout
@@ -38,41 +49,7 @@ import Footer from "../../components/Footer.astro";
           <div><dt>Focus</dt><dd>Adaptive, light-touch fruit handling</dd></div>
           <div><dt>Methods</dt><dd>CAD, 3D printing &amp; experimental testing</dd></div>
         </dl>
-
-
-        <figure class="mechanism-graphic" style="margin:0 0 28px;background:var(--navy-950)">
-          <a href="/images/Final_ANGEL_Design.jpg" target="_blank" rel="noopener"><img src="/images/Final_ANGEL_Design.jpg" alt="Final physical ANGEL soft robotic gripper design" style="display:block;width:100%;max-height:660px;object-fit:contain" decoding="async" fetchpriority="high" /></a>
-          <figcaption>Final ANGEL gripper prototype — physical implementation of the cable-driven design.</figcaption>
-        </figure>
-        <div class="angel-gallery" data-reveal>
-          <figure>
-            <div class="angel-gallery__media">
-              <img
-                src="/images/angel/angel-gripper-overview.png"
-                alt="CAD overview of the ANGEL gripper with TPU pockets and red cylindrical electronics housing"
-                width="537"
-                height="1021"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </div>
-            <figcaption>Complete gripper assembly and compliant pocket structure.</figcaption>
-          </figure>
-          <figure>
-            <div class="angel-gallery__media">
-              <img
-                src="/images/angel/angel-gripper-internals.png"
-                alt="Transparent CAD view showing the two Dynamixel motors inside the ANGEL gripper housing"
-                width="1146"
-                height="991"
-                decoding="async"
-              />
-            </div>
-            <figcaption>Internal motor packaging and cable-actuation hardware.</figcaption>
-          </figure>
-        </div>
-
-
+        <ProjectGallery project="ANGEL" items={media} />
       </section>
 
       <section id="section-01" class="case-section section-pad case-section--intro">

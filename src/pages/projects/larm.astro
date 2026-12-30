@@ -2,6 +2,15 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+import LarmMechanism from "../../components/LarmMechanism.astro";
+
+const media = [
+  { title: "The built manipulator", src: "/me_with_larm.jpg", alt: "Antonio Vazquez alongside the LARM laboratory robotic manipulator", caption: "With the team’s physical LARM manipulator. My contribution was the mechanical design and fabrication of its end effector." },
+  { title: "Gripper in action", src: "/videos/larm-demo.mp4", alt: "LARM gripper demonstration", caption: "LARM closes, lifts, and carries a lab container on the team’s robot. Silent, 13-second demonstration.", poster: "/videos/larm-demo-poster.jpg" },
+  { title: "Early gripper CAD", src: "/images/larm/larm-gripper-cad.png", alt: "CAD model of the gripper showing its three-gear transmission and circular claw", caption: "Early CAD reference showing the mechanism layout, not the final geometry.", light: true },
+  { title: "Gear-mesh test piece", src: "/images/larm/gear-mesh-test.webp", alt: "Three 3D-printed gears mounted on a small test plate", caption: "I 3D-printed a small test assembly and confirmed that all three gears meshed in the original layout before printing the full gripper." },
+];
 ---
 
 <BaseLayout
@@ -38,24 +47,8 @@ import Footer from "../../components/Footer.astro";
           <div><dt>Focus</dt><dd>Motion, torque & tolerances</dd></div>
           <div><dt>Methods</dt><dd>CAD, prototyping & testing</dd></div>
         </dl>
-
-        <figure class="mechanism-graphic" style="margin:0 0 28px;background:var(--navy-950)">
-          <a href="/me_with_larm.jpg" target="_blank" rel="noopener"><img src="/me_with_larm.jpg" alt="Antonio Vazquez alongside the LARM laboratory robotic manipulator" style="display:block;width:100%;max-height:680px;object-fit:contain" decoding="async" fetchpriority="high" /></a>
-          <figcaption>With the team's physical LARM robotic manipulator. My contribution was the mechanical design and fabrication of its end effector.</figcaption>
-        </figure>
-        <div class="case-cover case-cover--image" data-reveal>
-          <img
-            class="case-cover-image"
-            src="/images/larm/larm-gripper-cad.png"
-            alt="Transparent CAD rendering of the LARM robotic gripper showing its internal three-gear transmission and circular claw"
-            width="1072"
-            height="853"
-            decoding="async"
-            loading="lazy"
-          />
-          <p>Early CAD reference showing the mechanism layout; final geometry is not represented by this model.</p>
-        </div>
-
+        <a class="demo-link text-link" href="#gripper-demo">Try the gripper demo <span aria-hidden="true">↓</span></a>
+        <ProjectGallery project="LARM" items={media} />
       </section>
 
       <section id="section-01" class="case-section section-pad case-section--intro">
@@ -87,6 +80,7 @@ import Footer from "../../components/Footer.astro";
       <section id="section-04" class="case-section section-pad case-section--dark">
         <div><span class="eyebrow">04 · Mechanism</span><h2>Why three gears?</h2></div>
         <div class="mechanism-panel">
+          <LarmMechanism />
           <figure class="mechanism-graphic">
             <a href="/images/larm/gear-mesh-test.webp" style="display:block;position:relative">
               <img src="/images/larm/gear-mesh-test.webp" width="1152" height="1536" loading="lazy" alt="Printed LARM gear test setup. The lower servo drive gear meshes with the upper right jaw gear, which drives the upper left jaw gear." />
@@ -139,7 +133,7 @@ import Footer from "../../components/Footer.astro";
       <section id="section-07" class="case-section section-pad case-results">
         <div><span class="eyebrow">07 · Results & next iteration</span><h2>From closing the claws to lifting a cup</h2>
           <figure class="mechanism-graphic" style="max-width:340px;margin:24px 0 0">
-            <video controls playsinline preload="metadata" width="406" height="720" style="display:block;width:100%;height:auto" aria-label="LARM lifting a yellow cup" aria-describedby="demo-caption">
+            <video controls poster="/videos/larm-demo-poster.jpg" playsinline preload="metadata" width="406" height="720" style="display:block;width:100%;height:auto" aria-label="LARM lifting a yellow cup" aria-describedby="demo-caption">
               <source src="/videos/larm-demo.mp4" type="video/mp4" />
               <a href="/videos/larm-demo.mp4">Watch the LARM demonstration</a>
             </video>
@@ -167,7 +161,7 @@ import Footer from "../../components/Footer.astro";
 
       <section class="next-project section-pad">
         <span class="eyebrow">Next project</span>
-        <a href="/projects/rf-balloon-catheter"><span>RF balloon catheter test fixture</span><span aria-hidden="true">↗</span></a>
+        <a href="/projects/angel"><span>ANGEL soft robotic gripper</span><span aria-hidden="true">↗</span></a>
       </section>
     </main>
     <Footer />
@@ -181,4 +175,7 @@ import Footer from "../../components/Footer.astro";
   .grip-specs div { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line-light); }
   .grip-specs dd { margin: 0; color: var(--ink); }
   .grip-specs dt { color: var(--cream); }
+</style>
+<style>
+  .demo-link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; margin: -8px 0 10px; }
 </style>

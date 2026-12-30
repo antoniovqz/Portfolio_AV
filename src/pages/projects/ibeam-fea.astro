@@ -2,6 +2,15 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+
+const media = [
+  { title: "Peak stress in the combined splice", src: "/images/max_stress_web_flange.png", alt: "SolidWorks von Mises stress contour of the combined web and flange repair", caption: "Combined splice stress analysis: peak von Mises stress of 7.211 MPa.", light: true },
+  { title: "Physical bend-test setup", src: "/images/ibeam/bend-test-setup.webp", alt: "Black I-beam with a bolted splice resting on two silver supports and carrying hanging weights", caption: "Our team placed the repaired beam on two supports and applied the bending load with hanging weights." },
+  { title: "Web-only splice", src: "/images/web_drawing.png", alt: "Dimensioned web-only splice assembly drawing", caption: "Baseline design: web-only splice reinforcement.", light: true },
+  { title: "Web and flange splice", src: "/images/web_flange_drawing.png", alt: "Dimensioned combined web and flange splice drawing", caption: "Combined design: web and flange reinforcement, 4 mm flange plates and 24 fastener holes.", light: true },
+  { title: "Displacement under bending", src: "/images/displacement.png", alt: "SolidWorks vertical displacement contour for the combined web and flange splice", caption: "Vertical displacement (UZ) under bending. The contour shows the displacement field, not the specific midspan probe value used to compare stiffness.", light: true },
+];
 ---
 <BaseLayout title="Bolted I-Beam Finite Element Analysis | Antonio Vazquez" description="Structural simulation and physical testing of bolted beam repair designs.">
 <div class="page-shell"><Header compact /><main id="main">
@@ -18,11 +27,12 @@ import Footer from "../../components/Footer.astro";
             <a href="#section-02"><span>02</span> My contribution</a>
             <a href="#section-03"><span>03</span> Design</a>
             <a href="#section-04"><span>04</span> Simulation results</a>
-            <a href="#section-05"><span>05</span> Experimental validation</a>
+            <a href="#experimental-validation"><span>05</span> Experimental validation</a>
           </nav>
         </div>
         <dl class="case-facts"><div><dt>My role</dt><dd>CAD, FEA and team testing</dd></div><div><dt>Tools</dt><dd>SolidWorks Simulation · 3D printing</dd></div><div><dt>Applied load</dt><dd>88.96 N</dd></div></dl>
-<figure class="mechanism-graphic" style="margin:24px 0;background:#e8e8e8"><a href="/images/max_stress_web_flange.png" target="_blank" rel="noopener"><img src="/images/max_stress_web_flange.png" alt="Final SolidWorks von Mises stress contour of combined web and flange repair" loading="lazy" decoding="async" /></a><figcaption style="background:var(--navy-950)">Final combined-splice stress analysis — peak von Mises stress: 7.211 MPa.</figcaption></figure></section>
+        <ProjectGallery project="I-beam" items={media} />
+      </section>
 <section id="section-01" class="case-section section-pad">
         <div><span class="eyebrow">01 · Challenge</span><h2>How much stiffness can a splice restore?</h2></div>
         <div class="prose">
@@ -37,12 +47,37 @@ import Footer from "../../components/Footer.astro";
         </div>
       </section>
 
-      <section id="section-03" class="case-section section-pad"><div><span class="eyebrow">03 · Design</span><h2>Compare three structural configurations.</h2></div><div class="prose"><p>The analysis compared peak stress, deflection and stiffness using controlled loading and support conditions. I checked the intact model against beam theory and refined all three meshes until peak stress changed by less than 3% in the final refinement.</p><figure class="mechanism-graphic" style="margin:24px 0;background:#e8e8e8"><a href="/images/web_drawing.png" target="_blank" rel="noopener"><img src="/images/web_drawing.png" alt="Dimensioned web-only splice assembly drawing" loading="lazy" decoding="async" /></a><figcaption style="background:var(--navy-950)">Baseline design: web-only splice reinforcement.</figcaption></figure>
-<figure class="mechanism-graphic" style="margin:24px 0;background:#e8e8e8"><a href="/images/web_flange_drawing.png" target="_blank" rel="noopener"><img src="/images/web_flange_drawing.png" alt="Dimensioned combined web and flange splice drawing" loading="lazy" decoding="async" /></a><figcaption style="background:var(--navy-950)">Combined design: web and flange reinforcement, 4 mm flange plates and 24 fastener holes.</figcaption></figure></div></section>
+      <section id="section-03" class="case-section section-pad"><div><span class="eyebrow">03 · Design</span><h2>Compare three structural configurations.</h2></div><div class="prose"><p>The analysis compared peak stress, deflection and stiffness using controlled loading and support conditions. I checked the intact model against beam theory and refined all three meshes until peak stress changed by less than 3% in the final refinement.</p>
+</div></section>
 
-      <section id="section-04" class="case-section section-pad"><div><span class="eyebrow">04 · Simulation results</span><h2>Adding flange reinforcement improved predicted stiffness.</h2></div><div class="prose"><div class='analysis-bars' role='img' aria-label='Simulated stiffness: intact 535.6, web only 269.6, web and flange 580.3 newtons per millimeter'><div><span>Intact · 535.6 N/mm</span><i style='width:92.3%'></i></div><div><span>Web only · 269.6 N/mm</span><i style='width:46.5%'></i></div><div><span>Web + flange · 580.3 N/mm</span><i style='width:100%'></i></div></div><p>In the bonded combined-splice model, peak stress was 7.211 MPa compared with 12.06 MPa for the web-only design, a 40.2% reduction. Predicted stiffness increased approximately 115%.</p><figure class="mechanism-graphic" style="margin:24px 0;background:#e8e8e8"><a href="/images/displacement.png" target="_blank" rel="noopener"><img src="/images/displacement.png" alt="SolidWorks vertical displacement contour for the combined web and flange splice" loading="lazy" decoding="async" /></a><figcaption style="background:var(--navy-950)">Vertical displacement (UZ) of the combined splice under bending. The contour shows the displacement field, rather than the specific midspan probe value used in the stiffness comparison.</figcaption></figure>
-<figure class="mechanism-graphic" style="margin:24px 0;background:#e8e8e8"><a href="/images/displacement.png" target="_blank" rel="noopener"><img src="/images/displacement.png" alt="SolidWorks vertical displacement contour of the combined web and flange splice" loading="lazy" decoding="async" /></a><figcaption style="background:var(--navy-950)">Vertical displacement (UZ) distribution under bending. The contour legend represents the displayed field, while the stiffness comparison uses the reported midspan displacement.</figcaption></figure><p class='analysis-note'>Comparisons are simulated and depend on the modeled contact conditions.</p></div></section>
+      <section id="section-04" class="case-section section-pad"><div><span class="eyebrow">04 · Simulation results</span><h2>Adding flange reinforcement improved predicted stiffness.</h2></div><div class="prose"><div class='analysis-bars' role='img' aria-label='Simulated stiffness: intact 535.6, web only 269.6, web and flange 580.3 newtons per millimeter'><div><span>Intact · 535.6 N/mm</span><i style='width:92.3%'></i></div><div><span>Web only · 269.6 N/mm</span><i style='width:46.5%'></i></div><div><span>Web + flange · 580.3 N/mm</span><i style='width:100%'></i></div></div><p>In the bonded combined-splice model, peak stress was 7.211 MPa compared with 12.06 MPa for the web-only design, a 40.2% reduction. Predicted stiffness increased approximately 115%.</p>
+<p class='analysis-note'>Comparisons are simulated and depend on the modeled contact conditions.</p></div></section>
 
-      <section id="section-05" class="case-section section-pad"><div><span class="eyebrow">05 · Experimental validation</span><h2>Use the discrepancy to identify modeling limitations.</h2></div><div class="prose"><p>Across eight load steps, our team recorded the midspan response of the combined repair. At 88.96 N, measured deflection exceeded the model’s 0.1533 mm prediction. The simulation made the joint too stiff.</p><p>Bonded faces prevent the plates from slipping. In the next model I would use contact between the plates, include bolt clearance and match the fixture’s support span before comparing the two load curves.</p></div></section>
+      <section id="experimental-validation" class="case-section section-pad">
+  <div><span class="eyebrow">05 · Experimental validation</span><h2>The repaired beam deflected more than the model predicted.</h2></div>
+  <div class="prose">
+    <p>Across eight load steps, our team measured midspan deflection of the combined web-and-flange repair.</p>
+    <figure class="deflection-comparison">
+      <figcaption>Midspan deflection at 88.96 N</figcaption>
+      <dl>
+        <div><dt>Physical test</dt><dd>0.412 <span>mm</span></dd></div>
+        <div><dt>Bonded FEA</dt><dd>0.1533 <span>mm</span></dd></div>
+      </dl>
+    </figure>
+    <p>The measured deflection was about <strong>2.7× the prediction</strong>. The bonded model did not allow plate slip. In the next model, I would allow slip at the plate interfaces, include bolt clearance, and match the test fixture’s support span before comparing the load–deflection curves.</p>
+  </div>
+</section>
 <section class="next-project section-pad"><span class="eyebrow">Next project</span><a href="/projects/mars-rover"><span>Mars rover system optimization</span><span aria-hidden="true">↗</span></a></section>
 </main><Footer /></div></BaseLayout>
+
+
+<style>
+  #experimental-validation { scroll-margin-top: 90px; }
+  .deflection-comparison { margin: 20px 0; padding: clamp(12px, 2vw, 20px); background: var(--navy-950); border: 1px solid var(--line-light); border-radius: 10px; }
+  .deflection-comparison figcaption { color: var(--ink); font-size: 15px; font-weight: 700; }
+  .deflection-comparison dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 0 0; }
+  .deflection-comparison dl > div + div { padding-left: clamp(9px, 2vw, 20px); border-left: 1px solid var(--line-light); }
+  .deflection-comparison dt { color: #dce6fa; font-size: 13px; }
+  .deflection-comparison dd { margin: 3px 0 0; color: var(--ink); font: 700 clamp(20px, 5.2vw, 36px)/1.2 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .deflection-comparison dd span { font-size: .55em; }
+</style>
