@@ -1,4 +1,5 @@
 ---
+import FixtureContact from "../components/FixtureContact.astro";
 import Turret from "../components/Turret.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
@@ -50,7 +51,8 @@ const projects = [
     skills: ["Tensile testing", "Corrosion", "Failure analysis"],
     href: "/projects/magnesium-staples",
     focus: "medtech",
-    visual: "staples"
+    visual: "staples",
+    image: "/images/mg-fixtures.png"
   },
   {
     title: "Bolted I-Beam FEA & Load Testing",
@@ -60,7 +62,7 @@ const projects = [
     href: "/projects/ibeam-fea",
     focus: "analysis",
     visual: "fea",
-    image: "/images/max_stress_web_flange.png"
+    image: "/images/ibeam/bend-test-setup.webp"
   },
   {
     title: "Mars Rover System Optimization",
@@ -145,20 +147,23 @@ const projectGroups = [
                     <div class:list={["project-visual", `project-visual--${project.visual}`]} aria-hidden="true">
                       {project.visual === "gripper" || project.visual === "soft" ? (
                         <video class="card-film" muted playsinline loop preload="none" tabindex="-1" poster={project.visual === "gripper" ? "/previews/larm.webp" : "/previews/angel.webp"} src={project.visual === "gripper" ? "/previews/larm.mp4" : "/previews/angel.mp4"}></video>
+                      ) : project.visual === "fea" ? (
+                        <div class="beam-pair">
+                          <img src={project.image} loading="lazy" alt="" />
+                          <div><img src="/images/displacement.png" loading="lazy" alt="" /></div>
+                          <span>Load test</span><span>FEA</span>
+                        </div>
                       ) : project.image ? (
                         <img class="project-photo" src={project.image} alt="" loading="lazy" decoding="async" />
-                      ) : project.visual === "staples" ? (
-                        <div class="staple-visual"><span></span><span></span><span></span><i></i></div>
                       ) : project.visual === "fixture" ? (
                         <Turret preview />
                       ) : project.visual === "catheter" ? (
-                        <div class="trial-preview"><strong>15–20 trials</strong><span>No visible tissue tearing after redesign</span></div>
+                        <FixtureContact preview />
                       ) : (
-                        <div class="metric-preview">
-                          <span>SIMULATED MISSION COST</span>
-                          <strong>$5.31M</strong>
-                          <div class="mini-bars"><i></i><i style="width:73.77%"></i></div>
-                          <small>26.2% below the $7.2M budget</small>
+                        <div class="trade">
+                          <b>Mission time &amp; cost</b>
+                          <div><span>Initial · 489 s</span><i></i><strong>$5.91M</strong></div>
+                          <div><span>Final · 838 s</span><i></i><strong>$5.31M</strong></div>
                         </div>
                       )}
                     </div>
@@ -423,3 +428,21 @@ const projectGroups = [
    new IntersectionObserver(([item])=>{if(!item.isIntersecting)stop()}).observe(card);
  });
 </script>
+
+<style>
+ .project-group .project-list .project-visual:is(.project-visual--fea,.project-visual--catheter,.project-visual--rover){padding:0}
+ .project-group .project-list .project-visual--catheter{padding:7px}
+ .project-group .project-list .project-visual--staples{background:#e6e6e6}
+ .beam-pair{position:absolute;inset:0;display:grid;grid-template-columns:44% 56%;grid-template-rows:minmax(0,1fr) 30px}
+ .beam-pair>img{width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+ .beam-pair>div{overflow:hidden;position:relative;background:#eee}
+ .beam-pair>div img{position:absolute;top:50%;left:50%;width:151%;max-width:none;transform:translate(-41%,-48%);clip-path:inset(18% 27% 20% 7%)}
+ .beam-pair span{font:600 13px/30px var(--font-body);text-align:center;background:var(--navy-950);color:var(--cream)}
+ .beam-pair span:last-child{color:var(--gold)}
+ .trade{width:min(85%,330px);color:var(--cream);font-size:14px;line-height:1.2}
+ .trade b{font-size:16px}
+ .trade div{display:grid;grid-template-columns:92px 1fr 55px;gap:10px;align-items:center;margin-top:12px;font-variant-numeric:tabular-nums}
+ .trade i{height:9px;border-radius:3px;background:#91b4ef;width:58.35%}
+ .trade div:last-child i{background:var(--gold);width:100%}
+ .trade div:last-child strong{color:var(--gold)}
+</style>

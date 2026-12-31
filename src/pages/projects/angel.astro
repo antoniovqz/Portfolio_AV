@@ -9,12 +9,12 @@ import Footer from "../../components/Footer.astro";
 import ProjectGallery from "../../components/ProjectGallery.astro";
 
 const media = [
-  { title: "Final prototype", src: "/images/Final_ANGEL_Design.jpg", alt: "Final physical ANGEL soft robotic gripper design", caption: "Final ANGEL gripper prototype and its cable-driven design." },
+  { title: "Final prototype", src: "/images/Final_ANGEL_Design.jpg", alt: "Final physical ANGEL soft robotic gripper design", caption: "Steel cables draw the white TPU pockets around the fruit." },
   { title: "Grasp demonstration", src: "/videos/angel-grasp-demo.mp4", alt: "ANGEL soft gripper approaching and grasping an artificial strawberry", caption: "ANGEL closes around an artificial strawberry and withdraws. This silent demonstration is separate from the real-tomato damage trials.", poster: "/videos/angel-grasp-demo-poster.jpg" },
+  { title: "Earlier prototypes", src: "/images/Older%20Versions%20of%20Angel.jpg", alt: "Earlier ANGEL gripper prototypes", caption: "Compare the arm spacing on the two prototypes. A wider opening made room for larger fruit." },
   { title: "Gripper assembly", src: "/images/angel/angel-gripper-overview.png", alt: "CAD overview of the ANGEL gripper with TPU pockets and red cylindrical housing", caption: "Complete gripper assembly and compliant pocket structure.", light: true },
   { title: "Motor packaging", src: "/images/angel/angel-gripper-internals.png", alt: "Transparent CAD view of the two Dynamixel motors inside the ANGEL housing", caption: "Internal motor packaging and cable-actuation hardware.", light: true },
-  { title: "Closing and opening cables", src: "/images/angel/cable-routing.png", alt: "Top and side diagrams of cables closing and opening the gripper pockets", caption: "Figure 7 from our preprint. The arrows show the closing and opening cable paths.", light: true },
-  { title: "Earlier prototypes", src: "/images/Older%20Versions%20of%20Angel.jpg", alt: "Earlier ANGEL gripper prototypes", caption: "Earlier iterations of the ANGEL gripper." },
+  { title: "Closing and opening cables", src: "/images/angel/cable-routing.png", alt: "Top and side diagrams of cables closing and opening the gripper pockets", caption: "Figure 7 from our preprint. Follow the red arrows around the fruit in the top view and along the pocket edges in the side view.", light: true },
   { title: "Five frames of a grasp", src: "/images/angel/grasp-sequence.jpg", alt: "Five frames of ANGEL approaching, enclosing, securing, and detaching an artificial strawberry", caption: "Figure 3 from our preprint. The demonstration used an artificial strawberry; the damage trials used real tomatoes.", light: true },
 ];
 ---
@@ -135,12 +135,14 @@ const media = [
           <p>We pressed separate tomatoes until they bruised irreversibly or burst. The average damage threshold was 20.36 N for medium tomatoes and 23.64 N for small ones. Every force we measured while pulling tomatoes from the vine (blue dots) fell below the corresponding threshold (red dashed line).</p>
           <div class="plots">
             <figure class="mechanism-graphic">
+              <div class="force-key"><strong>23 medium tomatoes</strong><span>20.36 N mean damage threshold</span></div>
             <a href="/images/angel/force-medium.png"><img loading="lazy" src="/images/angel/force-medium.png" alt="Figure 11. All 23 medium tomato detachment forces fell below the 20.36 N reference line." /></a>
-            <figcaption>Figure 11 · 23 medium tomatoes. Average damage threshold from 13 samples.</figcaption>
+            <figcaption>Fig. 11 · 13 separate samples for the damage test.</figcaption>
           </figure>
             <figure class="mechanism-graphic">
+              <div class="force-key"><strong>33 small tomatoes</strong><span>23.64 N mean damage threshold</span></div>
             <a href="/images/angel/force-small.png"><img loading="lazy" src="/images/angel/force-small.png" alt="Figure 12. All 33 small tomato detachment forces fell below the 23.64 N reference line." /></a>
-            <figcaption>Figure 12 · 33 small tomatoes. Average damage threshold from 11 samples.</figcaption>
+            <figcaption>Fig. 12 · 11 separate samples for the damage test.</figcaption>
           </figure>
           </div>
           <h3>What I’d test next</h3>
@@ -189,4 +191,12 @@ const media = [
     .trial-stats div { display: flex; align-items: center; gap: 12px; }
     .trial-stats strong { min-width: 100px; }
   }
+</style>
+
+<style>
+ .force-key{padding:16px;display:grid;gap:4px;background:var(--navy-950);color:var(--cream);font-size:16px}
+ .force-key span{font-size:14px;color:var(--gold)}
+ .plots{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+ .plots img{width:100%;max-height:none}
+ :global(#project-media img[src$="Final_ANGEL_Design.jpg"]){filter:contrast(1.12) brightness(1.04)}
 </style>

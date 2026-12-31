@@ -109,14 +109,16 @@ import Footer from "../../components/Footer.astro";
       <section id="section-03" class="case-section section-pad">
         <div><span class="eyebrow">03 · Test design</span><h2>Compare bend geometry across progressive corrosion conditions.</h2>
           <figure class="mechanism-graphic" style="margin-top: 28px">
-            <a href="/images/mg-tensile-tester.png" style="display:block;position:relative">
+            <a href="/images/mg-tensile-tester.png" class="grip-view">
+              <div>
               <img src="/images/mg-tensile-tester.png" width="4284" height="5712" alt="Thin magnesium wire held vertically between the upper and lower grips of the tensile tester" loading="lazy" decoding="async" />
               <svg viewBox="0 0 4284 5712" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none">
                 <rect x="1908" y="2990" width="206" height="222" rx="64" fill="none" stroke="#ffd44c" stroke-width="18" />
-                <path d="M2114 3101 H2290 L2530 2861 H2650" stroke="#ffd44c" stroke-width="18" fill="none" />
-                <rect x="2640" y="2726" width="1520" height="270" rx="36" fill="#02143f" />
-                <text x="3400" y="2910" text-anchor="middle" fill="#ffd44c" font-family="Arial,sans-serif" font-size="158" font-weight="bold">Corroded area</text>
+                <path d="M2114 3101 H2200 L2350 2840 H2400" stroke="#ffd44c" stroke-width="18" fill="none" />
+                <rect x="2380" y="2726" width="850" height="198" rx="36" fill="#02143f" />
+                <text x="2805" y="2860" text-anchor="middle" fill="#ffd44c" font-family="Arial,sans-serif" font-size="104" font-weight="bold">Corroded area</text>
               </svg>
+              </div>
             </a>
             <figcaption>Magnesium wire mounted between the grips for tensile testing. The gold outline marks the corroded area at the bend.</figcaption>
           </figure>
@@ -152,3 +154,8 @@ import Footer from "../../components/Footer.astro";
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+ .grip-view{display:block;position:relative;overflow:hidden;aspect-ratio:1.04;cursor:zoom-in}
+ .grip-view>div{position:absolute;width:168%;left:-31%;top:50%;transform:translateY(-52%)}
+</style>

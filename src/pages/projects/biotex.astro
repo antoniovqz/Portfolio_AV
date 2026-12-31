@@ -66,11 +66,19 @@ import Footer from "../../components/Footer.astro";
         <div>
           <span class="eyebrow">03 · Automated puncture testing</span>
           <h2>Four needles, a quarter turn apart</h2><Turret />
-          <figure class="mechanism-graphic" style="margin-top:28px">
+          <figure class="mechanism-graphic snap" style="margin-top:28px">
+            <div class="snap-row">
             <a href="/images/biotex-snap-fit.png">
               <img src="/images/biotex-snap-fit.png" width="1536" height="1024" loading="lazy" alt="Illustration of a yellow C-shaped LEGO minifigure hand gripping a gray wrench" />
             </a>
-            <figcaption>The C-shaped grip of a LEGO minifigure inspired my snap-fit holder for Huber needles.</figcaption>
+              <svg viewBox="0 0 180 154" role="img" aria-label="Conceptual cross section of a C-shaped clip around a round shaft. The opening is narrower than the shaft.">
+                <circle cx="90" cy="68" r="37" fill="#aec2db" stroke="#e1eaff" stroke-width="2"/>
+                <path d="M62 31 A46 46 0 1 0 118 31" fill="none" stroke="#ffcc4b" stroke-width="15" stroke-linecap="round"/>
+                <path d="M90 4v19m-6-6 6 6 6-6" stroke="#f4f6fb" stroke-width="2.5" fill="none"/>
+                <text x="90" y="143" fill="#f4f6fb" font-size="13" text-anchor="middle">Snap-fit concept</text>
+              </svg>
+            </div>
+            <figcaption>The opening is narrower than the part it holds. The arms flex during insertion and spring back around the shaft. The sketch illustrates the principle.</figcaption>
           </figure>
         </div>
         <div class="prose">
@@ -176,4 +184,12 @@ import Footer from "../../components/Footer.astro";
   .diameters td span { display: block; margin: auto; aspect-ratio: 1; background: var(--gold); border-radius: 50%; }
   .diameters figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
   .diameters a { text-decoration: underline; }
+</style>
+
+<style>
+ .snap-row{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--navy-950)}
+ .snap-row a{display:block;height:100%;min-width:0}
+ .snap-row a img{height:100%;object-fit:cover}
+ .snap-row svg{display:block;width:100%}
+ .snap figcaption{font-size:15px;line-height:1.5;padding:16px}
 </style>

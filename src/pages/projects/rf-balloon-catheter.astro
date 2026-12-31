@@ -1,4 +1,5 @@
 ---
+import FixtureContact from "../../components/FixtureContact.astro";
 import Highlights from "../../components/Highlights.astro";
 import StudyBar from "../../components/StudyBar.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -61,10 +62,15 @@ import Footer from "../../components/Footer.astro";
         <div>
           <span class="eyebrow">03 · Mechanical design</span>
           <h2>Changing how the fixture contacted tissue</h2>
+          <figure class="contact-plan">
+            <FixtureContact />
+            <figcaption>Conceptual top view · The dashed circle marks the catheter position. Gold highlights the corners where the tissue tore. The revised silicone ring surrounds the test area.</figcaption>
+          </figure>
         </div>
         <div class="prose">
           <p>I traced the tearing to concentrated loads at the fixture corners. Over three fixture iterations, I considered how the contact geometry and material hardness affected tissue support.</p>
           <p>I selected a silicone material and hardness from those available in the lab and shaped a compliant interface to spread contact loads while maintaining the required tissue position.</p>
+          <p>I used a vertical guide to limit sideways movement as the catheter approached the tissue.</p>
         </div>
       </section>
 
@@ -86,3 +92,8 @@ import Footer from "../../components/Footer.astro";
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+ .contact-plan{margin:24px 0 0;background:var(--navy-950);border:1px solid var(--line-light);padding:18px;border-radius:14px}
+ .contact-plan figcaption{font-size:15px;line-height:1.5;color:var(--muted);margin-top:18px}
+</style>
