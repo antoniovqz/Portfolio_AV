@@ -2,6 +2,7 @@
 import Highlights from "../../components/Highlights.astro";
 import StudyBar from "../../components/StudyBar.astro";
 import Revision from "../../components/Revision.astro";
+import GripComparison from "../../components/GripComparison.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -122,21 +123,22 @@ const media = [
       <section id="gear-analysis" class="case-section section-pad">
         <div>
           <span class="eyebrow">04a · Gear &amp; grip analysis</span>
-          <h2>How much force reaches the glass?</h2>
+          <h2>How does contact position affect grip force?</h2>
+          <GripComparison />
           <dl class="grip-specs">
             <div><dt>Drive to each jaw</dt><dd>1:1 gear ratio</dd></div>
             <div><dt>Opening at 20°</dt><dd>88.3 mm between bare tips</dd></div>
-            <div><dt>Ideal grip force</dt><dd>11.5 N per jaw at rated torque</dd></div>
+
           </dl>
         </div>
         <div class="prose">
           <p>I used the STL files to check how the servo’s rotation translates into jaw travel. The drive gear has 21 teeth. The arms interrupt the teeth on the jaw gears, so I checked the angular spacing of the remaining teeth. It matches the drive gear at 17.14° per tooth. A 20° servo rotation turns each jaw 20° in opposite directions, with no torque multiplication.</p>
-          <p>With the jaws closed, I estimated an 85 mm moment arm from each pivot to the line of contact force. Assuming both jaws share the load equally, the servo’s 20 kgf·cm rating gives an ideal <strong>11.5 N per jaw</strong>. I haven’t measured the force at the pads. The weight the gripper can lift also depends on friction between the silicone and glass.</p>
+          <p>We used the curved pads to hold a beaker and the flat tips to pick up a pencil. The pencil sits farther from each pivot, so the same torque produces less squeezing force. The shape of the contact surface and its friction also affect whether an object slips.</p>
           <details>
             <summary>Grip force and mechanical losses</summary>
             <p>The rated torque converts to 20 × 0.09807 ≈ 1.96 N·m. For symmetric contact through the center of the jaw arcs, I divided that torque between the two jaws.</p>
             <p><strong>Force per jaw = 1.96 N·m ÷ (2 × 0.085 m) ≈ 11.5 N</strong></p>
-            <p>At an assumed 80% overall efficiency, the estimate drops to 9.2 N per jaw. Both estimates assume the servo delivers its full rated torque. I’d use a load cell to check what it can sustain.</p>
+            <p>The flat contact surface extends from about 123 to 138 mm along the jaw. Using the midpoint gives a 130.5 mm moment arm and an ideal 7.5 N per tip. At an assumed 80% transmission efficiency, the estimates drop to 9.2 N at the pad and 6.0 N at the tip.</p>
           </details>
           <details>
             <summary>Jaw opening as a function of rotation</summary>
@@ -190,13 +192,13 @@ const media = [
             <div><dt>Structure</dt><dd>3D-printed PETG</dd></div>
             <div><dt>Contact pads</dt><dd>Cast silicone</dd></div>
             <div><dt>Prototype iterations</dt><dd>3–4</dd></div>
-            <div><dt>Objects lifted across tests</dt><dd>Cup, 500 mL beaker, food items and smartphone</dd></div>
+            <div><dt>Objects lifted across tests</dt><dd>Cup, 500 mL beaker, pencil, pizza and smartphone</dd></div>
           </dl>
           <h3>Lessons learned</h3>
           <p>When the gears slipped, I learned to check the fit of the printed assembly against the CAD model. Measuring the parts together helped me decide where to adjust gear spacing and clearances.</p>
           <p>The broken wrist connection changed how I think about mounting a gripper. I now trace how the load travels from the claws back to the arm and look for places where one attachment carries too much of it.</p>
           <h3>What I’d test next</h3>
-          <p>The lifts showed that the gripper could hold these objects. To establish a rated payload, I’d measure grip force, backlash and repeatability across a range of loads.</p>
+          <p>I’d place a load cell between the jaws at each contact position and repeat the same closing command at a fixed supply voltage. I’d record the peak and sustained force separately, then compare the two positions. The model predicts about 65% as much force at the tips as at the pads.</p>
         </div>
       </section>
 

@@ -29,25 +29,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     <meta name="twitter:image" content={new URL("/og.png", Astro.site ?? Astro.url.origin)} />
     <title>{title}</title>
   </head>
-  <body>
+  <body id="page-start">
+    <noscript><style is:global>
+      @media(max-width:900px){
+        .site-header{position:relative;height:auto;flex-wrap:wrap;padding-block:12px}
+        .nav-toggle{display:none}
+        .site-nav{display:flex;position:static;flex-flow:row wrap;background:none;border:0;padding:0;gap:0}
+      }
+    </style></noscript>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script>
       const navToggle = document.querySelector("[data-nav-toggle]");
       const nav = document.querySelector("[data-nav]");
 
-      navToggle?.addEventListener("click", () => {
-        const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-        navToggle.setAttribute("aria-expanded", String(!isOpen));
-        nav?.toggleAttribute("data-open", !isOpen);
+      function setMenu(open: boolean) {
+        navToggle?.setAttribute('aria-expanded',String(open));
+        navToggle?.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+        nav?.toggleAttribute('data-open',open);
+      }
+      navToggle?.addEventListener('click',()=>setMenu(!nav?.hasAttribute('data-open')));
+      nav?.addEventListener('click',()=>setMenu(false));
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape' && nav?.hasAttribute('data-open')) {
+          setMenu(false);
+          (navToggle as HTMLElement)?.focus();
+        }
       });
-
-      nav?.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navToggle?.setAttribute("aria-expanded", "false");
-          nav?.removeAttribute("data-open");
-        });
-      });
+      const dismiss=(event:Event)=>{
+        if(nav?.hasAttribute('data-open') && event.target instanceof Node && !nav.contains(event.target) && !navToggle?.contains(event.target))setMenu(false);
+      };
+      document.addEventListener('pointerdown',dismiss);
+      document.addEventListener('focusin',dismiss);
+      matchMedia('(max-width: 900px)').addEventListener('change',()=>setMenu(false));
 
       const observer = new IntersectionObserver(
         (entries) => {
