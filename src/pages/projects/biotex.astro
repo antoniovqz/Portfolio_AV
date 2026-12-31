@@ -1,4 +1,8 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
+import Revision from "../../components/Revision.astro";
+import Turret from "../../components/Turret.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -13,6 +17,8 @@ import Footer from "../../components/Footer.astro";
           <span class="eyebrow">Industry · Houston, Texas · May–August 2026</span>
           <h1>Biotex medical device R&amp;D</h1>
         </div>
+        <Highlights items={[["2,000", "Punctures per test"], ["4", "Needles on the turret"], ["90°", "Rotation per step"], ["5", "Fixture iterations"]]} />
+        <a class="button button--primary" style="margin-top:20px" href="#index-demo">Rotate the turret <span aria-hidden="true">↓</span></a>
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -37,6 +43,7 @@ import Footer from "../../components/Footer.astro";
 
       </section>
 
+      <StudyBar name="Biotex" />
       <section id="section-01" class="case-section section-pad">
         <div><span class="eyebrow">01 · Challenge</span><h2>Automating 2,000 manual punctures</h2></div>
         <div class="prose">
@@ -58,7 +65,7 @@ import Footer from "../../components/Footer.astro";
       <section id="section-03" class="case-section section-pad case-section--intro">
         <div>
           <span class="eyebrow">03 · Automated puncture testing</span>
-          <h2>Four needles, a quarter turn apart</h2>
+          <h2>Four needles, a quarter turn apart</h2><Turret />
           <figure class="mechanism-graphic" style="margin-top:28px">
             <a href="/images/biotex-snap-fit.png">
               <img src="/images/biotex-snap-fit.png" width="1536" height="1024" loading="lazy" alt="Illustration of a yellow C-shaped LEGO minifigure hand gripping a gray wrench" />
@@ -71,7 +78,8 @@ import Footer from "../../components/Footer.astro";
           <h3>The “LEGO hand”</h3>
           <p>My mentor called my needle holder the “LEGO hand.” That was exactly where I’d found the inspiration. When I was sketching ways to hold a Huber needle, I thought about how a wrench snaps into a minifigure’s C-shaped hand and stays put until you pull it out.</p>
           <p>I added strain-relief features to help the snap-fit holder flex as operators inserted or removed a Huber needle. Once the needle snapped into place, the holder still had to keep it secure through repeated punctures. I calculated 0.4% strain in the PLA snap fit. Across five fixture iterations, I adjusted the claw geometry and checked needle retention on the bench.</p>
-          <p><strong>Refining the shaft collar adapter</strong> I fitted a custom reducer to the oversized shaft collar to eliminate visible wobble. Early prototypes slipped on the shaft and developed cracks at a sharp transition. I increased the wall thickness and used larger fillet radii to reinforce that area. After further iteration, the final adapter held the fixture securely as the servo indexed the needles.</p>
+          <h3>Refining the shaft collar adapter</h3>
+          <Revision before="The oversized collar wobbled, the shaft slipped and cracks formed at a sharp transition." after="I fitted a custom reducer, thickened the wall and increased the fillet radii. The adapter held securely during indexing." />
         </div>
       </section>
 

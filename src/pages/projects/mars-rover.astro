@@ -1,4 +1,6 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -13,6 +15,7 @@ import Footer from "../../components/Footer.astro";
           <span class="eyebrow">Computational engineering · MEEN 357</span>
           <h1>Mars rover system optimization</h1>
         </div>
+        <Highlights items={[["243", "Designs screened"], ["0.10 m/s", "Simulated landing speed"], ["1 km", "Simulated traverse"], ["$5.31M", "Estimated mission cost"]]} />
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -36,6 +39,7 @@ import Footer from "../../components/Footer.astro";
 
       </section>
 
+      <StudyBar name="Mars rover" />
       <section id="section-01" class="case-section section-pad">
         <div><span class="eyebrow">01 · Challenge</span><h2>Would the fastest rover still finish on steeper terrain?</h2></div>
         <div class="prose">

@@ -1,0 +1,14 @@
+---
+const {before,after}=Astro.props;
+---
+<div class="revision" data-reveal>
+  <div><strong>Original design</strong>{before}</div>
+  <div><strong>Revision</strong>{after}</div>
+</div>
+<style>
+ .revision {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px;margin:16px 0 24px}
+ .revision div {border-top:2px solid #6684b2;padding-top:12px;color:#d0dbee;font-size:16px;line-height:1.55}
+ .revision div+div{border-color:var(--gold)}
+ strong{display:block;color:var(--ink);margin-bottom:8px}
+ .revision div+div strong{color:var(--cream)}
+</style>

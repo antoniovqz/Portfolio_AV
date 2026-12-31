@@ -1,4 +1,7 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
+import Revision from "../../components/Revision.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -27,6 +30,8 @@ const media = [
           <span class="eyebrow">Mechanical design · Robotics</span>
           <h1>LARM robotic gripper</h1>
         </div>
+        <Highlights items={[["1:1", "Gear ratio"], ["20 kgf·cm", "Servo torque rating"], ["500 mL", "Beaker lifted"], ["3–4", "Design iterations"]]} />
+        <a class="button button--primary" style="margin-top:20px" href="#gripper-demo">Drive the gripper <span aria-hidden="true">↓</span></a>
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -49,10 +54,10 @@ const media = [
           <div><dt>Focus</dt><dd>Motion, torque & tolerances</dd></div>
           <div><dt>Methods</dt><dd>CAD, prototyping & testing</dd></div>
         </dl>
-        <a class="demo-link text-link" href="#gripper-demo">Try the gripper demo <span aria-hidden="true">↓</span></a>
         <ProjectGallery project="LARM" items={media} />
       </section>
 
+      <StudyBar name="LARM" />
       <section id="section-01" class="case-section section-pad case-section--intro">
         <div><span class="eyebrow">01 · Challenge</span><h2>How do you grip glass with one servo?</h2></div>
         <div class="prose">
@@ -80,7 +85,8 @@ const media = [
       </section>
 
       <section id="section-04" class="case-section section-pad case-section--dark">
-        <div><span class="eyebrow">04 · Mechanism</span><h2>Why three gears?</h2></div>
+        <div><span class="eyebrow">04 · Mechanism</span><h2>Why three gears?</h2>
+          <p>Drag the slider to see how one servo moves both jaws. Switch views to inspect the cover and motor mount.</p></div>
         <div class="mechanism-panel">
           <LarmMechanism />
           <figure class="mechanism-graphic">
@@ -161,8 +167,7 @@ const media = [
         <div><span class="eyebrow">06 · Structural stability</span><h2>When the wrist connection snapped</h2></div>
         <div class="prose">
           <p>During the robot’s initial tests, the part connecting my gripper to the wrist snapped. I used the setback as a chance to learn from the more experienced engineers on our team.</p>
-          <p>Looking back at the design, I could see that the load passed through a single attachment region. The gripper extended away from the wrist, so its weight created a bending moment at that connection.</p>
-          <p>I added a fillet at the base of the connector to smooth the transition and gave it multiple attachment points on the gripper to spread the load.</p>
+          <Revision before="A single attachment carried the bending moment from the extended gripper." after="I added a fillet at the connector base and spread the load across multiple mounting points." />
         </div>
       </section>
 

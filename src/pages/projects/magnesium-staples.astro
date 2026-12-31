@@ -1,4 +1,6 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -17,6 +19,7 @@ import Footer from "../../components/Footer.astro";
           <span class="eyebrow">Biomedical research &middot; Implant mechanics</span>
           <h1>Bioabsorbable magnesium staples</h1>
         </div>
+        <Highlights items={[["3", "Fixture generations"], ["4", "Bend radii"], ["6", "Wires per trial"], ["2 mm", "Immersion depth"]]} />
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -43,6 +46,7 @@ import Footer from "../../components/Footer.astro";
 
       </section>
 
+      <StudyBar name="Magnesium staples" />
       <section id="section-01" class="case-section section-pad case-section--intro">
         <div><span class="eyebrow">01 · Research question</span><h2>How does degradation change the mechanical limits of an implant?</h2></div>
         <div class="prose">

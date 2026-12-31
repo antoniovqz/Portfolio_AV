@@ -1,4 +1,8 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
+import Revision from "../../components/Revision.astro";
+import CableDemo from "../../components/CableDemo.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -28,6 +32,8 @@ const media = [
           <span class="eyebrow">Research &middot; Soft robotics</span>
           <h1>ANGEL soft robotic gripper</h1>
         </div>
+        <Highlights items={[["56/56", "Tomatoes picked"], ["21–51 mm", "Fruit diameter"], ["0%", "Visible damage at harvest"], ["≈9%", "Bruising after five days"]]} />
+        <a class="button button--primary" style="margin-top:20px" href="#cable-demo">Explore the cable paths <span aria-hidden="true">↓</span></a>
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -52,6 +58,7 @@ const media = [
         <ProjectGallery project="ANGEL" items={media} />
       </section>
 
+      <StudyBar name="ANGEL" />
       <section id="section-01" class="case-section section-pad case-section--intro">
         <div><span class="eyebrow">01 · Challenge</span><h2>How gently can a robot pick a piece of fruit?</h2></div>
         <div class="prose">
@@ -71,25 +78,20 @@ const media = [
       </section>
 
       <section id="section-03" class="case-section section-pad">
-        <div><span class="eyebrow">03 · Design &amp; mechanism</span><h2>How do you size a pocket for fruit?</h2></div>
+        <div><span class="eyebrow">03 · Design &amp; mechanism</span><h2>How do you size a pocket for fruit?</h2><CableDemo /></div>
         <div class="prose">
           <p>I started with the average sizes of our tomato and strawberry samples. Then I looked at the extremes. Could the largest fruit fit through the opening? Would the pockets close far enough to keep the smallest fruit from slipping out?</p>
           <p>We curved the pockets by 35° to increase contact with the fruit. Perforations helped the TPU flex, and hollow tubes along the edges cushioned the fruit while guiding the cables.</p>
           <p>Our team’s design works like a drawstring bag. Steel cables routed through 3D-printed TPU pockets pull the flexible surfaces inward to envelop the fruit. A second cable path opens the pockets when the closing mechanism is released.</p>
           <p>We traced how voltage inputs would translate into position and velocity commands for the DYNAMIXEL servos. The team’s grasp experiments used the motors’ built-in current control, with a 100 mA reference for most grasps.</p>
-          <figure class="mechanism-graphic">
-            <a href="/images/angel/cable-routing.png">
-              <img loading="lazy" src="/images/angel/cable-routing.png" width="880" height="480" alt="Top view of closing cables wrapping around the fruit and side view of opening cables pulling the pockets apart" />
-            </a>
-            <figcaption>Figure 7 from our preprint. The arrows trace the closing and opening cable paths.</figcaption>
-          </figure>
+          
         </div>
       </section>
 
       <section id="section-04" class="case-section section-pad">
         <div><span class="eyebrow">04 · Failure analysis</span><h2>Why the pockets tore</h2></div>
         <div class="prose">
-          <p>The original fishing line cut into the TPU along a narrow contact strip. I selected a larger-diameter steel cable to spread the load over more of the pocket. Its rougher surface also offered a way to increase friction.</p>
+          <Revision before="Fishing line concentrated the load along a narrow strip and cut into the TPU pockets." after="I switched to a larger steel cable to distribute the load over a wider contact area." />
           <p>I based that change on the location of the tears. Our grasp tests evaluated the complete gripper, so the results cannot isolate the effect of cable diameter alone.</p>
         </div>
       </section>

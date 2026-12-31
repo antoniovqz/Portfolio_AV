@@ -1,6 +1,6 @@
 <larm-mechanism id="gripper-demo">
   <header class="intro">
-    <span>Mechanism study</span>
+    <button type="button" class="expand" hidden>Expand ↗</button><span>Mechanism study</span>
     <h3>Drive the gripper</h3>
   </header>
   <div class="views" role="group" aria-label="Gripper view" hidden>
@@ -48,6 +48,19 @@
   output { display:block; font:700 23px/1.4 var(--font-display); font-variant-numeric:tabular-nums; color:var(--cream); }
   input { display:block; width:90%; margin:0 auto 5px; height:44px; cursor:ew-resize; accent-color:var(--gold); }
   .note { padding:16px 5% 20px; color:#aabbd8; font-size:13px; }
+  .expand {float:right;padding-inline:12px}
+  :global(body:has(dialog.viewer[open])) {overflow:hidden}
+  :global(dialog.viewer) {margin:auto;background:var(--navy-950);border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;color:var(--ink)}
+  :global(dialog.viewer) larm-mechanism {border:0;max-width:1360px;margin:auto}
+  :global(dialog.viewer) canvas {width:min(100%,48dvh)}
+  @media(min-width:780px){
+    :global(dialog.viewer) larm-mechanism {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);align-content:center;min-height:100dvh}
+    :global(dialog.viewer) .stage {grid-row:1/6;grid-column:1;align-self:center;margin:0}
+    :global(dialog.viewer) canvas {width:min(100%,78dvh)}
+    :global(dialog.viewer) .caption {margin-inline:5%;padding-inline:0}
+    :global(dialog.viewer) .intro {align-self:end}
+    :global(dialog.viewer) .views {align-self:center}
+  }
 </style>
 <script>
   class LarmMechanism extends HTMLElement {
@@ -57,6 +70,28 @@
       const ctx = canvas.getContext('2d');
       if (!ctx || this.dataset.ready) return;
       this.dataset.ready = 'true';
+      const expand = this.querySelector<HTMLButtonElement>('.expand')!;
+      const viewer = document.createElement('dialog');
+      viewer.className='viewer';
+      viewer.setAttribute('aria-label','Expanded gripper controls');
+      const slot = document.createElement('div');
+      expand.hidden=false;
+      expand.onclick=()=>{
+        if(viewer.open) return viewer.close();
+        slot.style.height=this.offsetHeight+'px';
+        this.replaceWith(slot);
+        document.body.append(viewer);
+        viewer.append(this);
+        expand.textContent='Close ×';
+        viewer.showModal();
+        expand.focus({preventScroll:true});
+      };
+      viewer.onclose=()=>{
+        slot.replaceWith(this);
+        viewer.remove();
+        expand.textContent='Expand ↗';
+        expand.focus({preventScroll:true});
+      };
       const caption = this.querySelector('.caption')!;
       const descriptions: Record<string,string> = {
         drive: caption.textContent!,

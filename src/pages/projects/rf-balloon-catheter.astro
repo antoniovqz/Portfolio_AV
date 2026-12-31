@@ -1,4 +1,6 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -13,6 +15,7 @@ import Footer from "../../components/Footer.astro";
           <span class="eyebrow">Biomedical research · Texas A&amp;M</span>
           <h1>RF balloon catheter test fixture</h1>
         </div>
+        <Highlights items={[["10", "Catheter prototypes"], ["3", "Fixture iterations"], ["15–20", "Revised fixture trials"], ["0", "Visible tears in those trials"]]} />
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -35,6 +38,7 @@ import Footer from "../../components/Footer.astro";
 
       </section>
 
+      <StudyBar name="RF catheter" />
       <section id="section-01" class="case-section section-pad case-section--intro">
         <div>
           <span class="eyebrow">01 · Challenge</span>

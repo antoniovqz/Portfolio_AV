@@ -1,4 +1,6 @@
 ---
+import Highlights from "../../components/Highlights.astro";
+import StudyBar from "../../components/StudyBar.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -13,9 +15,10 @@ const media = [
 ];
 ---
 <BaseLayout title="Bolted I-Beam Finite Element Analysis | Antonio Vazquez" description="Structural simulation and physical testing of bolted beam repair designs.">
-<div class="page-shell"><Header compact /><main id="main">
+<div id="top" class="page-shell"><Header compact /><main id="main">
 <section class="case-hero section-pad"><a class="back-link" href="/#work">← Selected work</a><div class="case-title"><span class="eyebrow">Structural mechanics · MEEN 368</span><h1>Bolted I-beam finite element analysis</h1>
         </div>
+        <Highlights items={[["3", "Beam configurations"], ["40.2%", "Lower predicted peak stress"], ["115%", "Higher predicted stiffness"], ["<3%", "Final mesh stress change"]]} />
         <div class="case-overview">
           <div>
             <h2 class="eyebrow">Project overview</h2>
@@ -33,7 +36,8 @@ const media = [
         <dl class="case-facts"><div><dt>My role</dt><dd>CAD, FEA and team testing</dd></div><div><dt>Tools</dt><dd>SolidWorks Simulation · 3D printing</dd></div><div><dt>Applied load</dt><dd>88.96 N</dd></div></dl>
         <ProjectGallery project="I-beam" items={media} />
       </section>
-<section id="section-01" class="case-section section-pad">
+<StudyBar name="I-beam FEA" />
+      <section id="section-01" class="case-section section-pad">
         <div><span class="eyebrow">01 · Challenge</span><h2>How much stiffness can a splice restore?</h2></div>
         <div class="prose">
           <p>A splice joins the two halves of a beam, but the location of the reinforcement changes how it bends. We wanted to know how much we could gain by reinforcing the flanges as well as the web.</p>

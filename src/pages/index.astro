@@ -1,4 +1,5 @@
 ---
+import Turret from "../components/Turret.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -142,20 +143,14 @@ const projectGroups = [
                 {items.map((project) => (
                   <a id={project.visual === "fixture" ? "biotex" : project.visual === "soft" ? "angel" : undefined} class="project-card" href={project.href} data-project-focus={project.focus} data-reveal>
                     <div class:list={["project-visual", `project-visual--${project.visual}`]} aria-hidden="true">
-                      {project.image ? (
+                      {project.visual === "gripper" || project.visual === "soft" ? (
+                        <video class="card-film" muted playsinline loop preload="none" tabindex="-1" poster={project.visual === "gripper" ? "/previews/larm.webp" : "/previews/angel.webp"} src={project.visual === "gripper" ? "/previews/larm.mp4" : "/previews/angel.mp4"}></video>
+                      ) : project.image ? (
                         <img class="project-photo" src={project.image} alt="" loading="lazy" decoding="async" />
                       ) : project.visual === "staples" ? (
                         <div class="staple-visual"><span></span><span></span><span></span><i></i></div>
                       ) : project.visual === "fixture" ? (
-                        <svg class="technical-thumbnail" viewBox="0 0 360 220" fill="none" stroke-linecap="round">
-                          <rect class="tech-muted" x="95" y="65" width="170" height="105" rx="7"/>
-                          <path class="tech-blue" d="M112 150V85H248V150M112 118H248"/>
-                          <circle class="tech-gold" cx="180" cy="118" r="32"/>
-                          <circle class="tech-muted" cx="180" cy="118" r="11"/>
-                          <path class="tech-red" d="M180 76V38M172 48L180 38L188 48"/>
-                          <circle class="tech-muted" cx="112" cy="150" r="5"/><circle class="tech-muted" cx="248" cy="150" r="5"/>
-                          <path class="tech-gold" d="M140 182H220"/>
-                        </svg>
+                        <Turret preview />
                       ) : project.visual === "catheter" ? (
                         <div class="trial-preview"><strong>15–20 trials</strong><span>No visible tissue tearing after redesign</span></div>
                       ) : (
@@ -397,4 +392,21 @@ const projectGroups = [
     }
     filters.hidden = false;
   }
+</script>
+
+<style>
+ .card-film {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#010c24;pointer-events:none}
+ .project-visual--soft .card-film {object-fit:cover}
+</style>
+<script>
+ document.querySelectorAll<HTMLVideoElement>('.card-film').forEach(video=>{
+   const card=video.closest('a')!;
+   const stop=()=>{video.pause();video.currentTime=0};
+   const play=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})};
+   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')play()});
+   card.addEventListener('focus',play);
+   card.addEventListener('pointerleave',stop);
+   card.addEventListener('blur',stop);
+   new IntersectionObserver(([item])=>{if(!item.isIntersecting)stop()}).observe(card);
+ });
 </script>

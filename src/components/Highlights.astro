@@ -1,0 +1,15 @@
+---
+interface Props {items:string[][]}
+const {items}=Astro.props;
+---
+<dl aria-label="Project highlights" style={`--count:${items.length}`}>
+ {items.map(([value,label])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+</dl>
+<style>
+ dl {display:grid;grid-template-columns:repeat(var(--count),1fr);margin:26px 0 0;border-block:1px solid var(--line-light);padding-block:20px;row-gap:20px}
+ div {display:flex;flex-direction:column-reverse;justify-content:end;padding-inline:clamp(10px,2vw,32px);border-left:1px solid var(--line-light)}
+ div:first-child{border:0;padding-left:0}
+ dt{font-size:14px;color:#c3d3ee;line-height:1.4}
+ dd{font:600 clamp(24px,2.5vw,38px)/1.25 var(--font-display);letter-spacing:-.035em;margin:0 0 5px;color:var(--cream)}
+ @media(max-width:700px){dl{grid-template-columns:1fr 1fr}div:nth-child(odd){padding-left:0;border:0}dt{font-size:13px}dd{font-size:clamp(19px,5vw,25px)}}
+</style>

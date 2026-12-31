@@ -1,0 +1,46 @@
+---
+const {preview=false}=Astro.props;
+---
+<div class:list={['turret',{preview}]} id={preview?undefined:'index-demo'}>
+  <svg viewBox="0 0 330 198" role="img" aria-label="Concept diagram of four needle positions on a rotating fixture">
+    <circle cx="165" cy="100" r="82" fill="none" stroke="#50729f" stroke-dasharray="2 5"/>
+    <path d="M165 6l-6 8h12z" fill="#edbb00"/>
+    <g class="wheel">
+      <circle cx="165" cy="100" r="57" fill="#03245c" stroke="#6488bc" stroke-width="2"/>
+      {[0,90,180,270].map((angle,i)=><g transform={`rotate(${angle} 165 100)`}>
+        <path d="M165 30V78" stroke="#8aadd7" stroke-width="5"/>
+        <rect x="156" y="22" width="18" height="26" rx="5" fill={i===0?'#edbb00':'#bfd2f6'}/>
+        <circle cx="165" cy="31" r="4" fill="#02143f"/>
+      </g>)}
+      <circle cx="165" cy="100" r="23" fill="#010a22" stroke="#7d9dc4"/>
+      <circle cx="165" cy="100" r="10" fill="#91afd9"/>
+    </g>
+    <path d="M177 29 Q231 38 236 87l-6-7m6 7 4-9" stroke="#edbb00" stroke-width="2" fill="none"/>
+    <text x="244" y="54" fill="#f4d46b" font-size="16">90°</text>
+  </svg>
+  {!preview&&<><div><output>Position 1 of 4</output><button type="button">Rotate 90° ↻</button></div><p>Indexing sequence · Concept illustration</p></>}
+</div>
+<style>
+ .turret {background:#010c24;border-radius:12px;padding:16px;margin-top:22px}
+ svg{width:100%;display:block;height:auto}
+ .preview{position:absolute;inset:0;padding:0;margin:0;border-radius:0}
+ .preview svg{height:100%}
+ .wheel{transform-origin:165px 100px;transition:transform .55s ease-in-out}
+ .turret div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink);font-size:14px}
+ button {min-height:44px;padding:0 14px;border-radius:8px;background:var(--gold);border:0;font-weight:600;color:#010716;cursor:pointer}
+ p{font-size:13px;color:#b6c8e4;margin:12px 0 0}
+ @media(prefers-reduced-motion:no-preference){:global(.project-card:is(:hover,:focus-visible)) .preview .wheel{animation:turn 4s infinite}}
+ @keyframes turn{0%,10%{transform:rotate(0)}25%,35%{transform:rotate(90deg)}50%,60%{transform:rotate(180deg)}75%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+ @media(prefers-reduced-motion:reduce){.wheel{transition:none}}
+</style>
+<script>
+ const turret=document.querySelector<HTMLElement>('#index-demo');
+ if(turret){
+   let step=0;
+   turret.querySelector('button')!.onclick=()=>{
+     step++;
+     turret.querySelector<SVGGElement>('.wheel')!.style.transform='rotate('+90*step+'deg)';
+     turret.querySelector('output')!.value='Position '+(step%4+1)+' of 4';
+   };
+ }
+</script>

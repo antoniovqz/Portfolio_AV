@@ -1,0 +1,38 @@
+---
+const {name} = Astro.props;
+---
+<nav class="study-bar" aria-label="Jump to a section" hidden>
+  <a href="/#work">← Projects</a>
+  <strong>{name}</strong>
+  <select aria-label="Case study section"><option value="#top">Overview</option></select>
+</nav>
+<style>
+ :global(.page-shell:has(.study-bar)) { overflow:clip; }
+ :global(.case-section[id]), :global(main #gripper-demo), :global(main #cable-demo), :global(main #index-demo) {scroll-margin-top:72px}
+ .study-bar:not([hidden]) {position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:24px;padding:6px var(--pad);background:#010716f7;border-block:1px solid var(--line-light);font:600 14px var(--font-body);color:var(--ink)}
+ a {color:var(--cream);white-space:nowrap;padding:12px 0}
+ select {margin-left:auto;background:var(--navy-900);color:var(--ink);border:1px solid #466089;border-radius:7px;min-height:44px;padding:0 10px;max-width:60%;font:inherit}
+ @media(max-width:640px){strong{display:none}.study-bar:not([hidden]){gap:6px;font-size:13px}}
+</style>
+<script>
+ const bar=document.querySelector<HTMLElement>('.study-bar')!;
+ const menu=bar.querySelector('select')!;
+ const sections:HTMLElement[]=[];
+ document.querySelectorAll<HTMLAnchorElement>('.case-overview nav a').forEach(link=>{
+   const section=document.getElementById(link.hash.slice(1));
+   if(!section)return;
+   sections.push(section);
+   menu.add(new Option(link.textContent!.trim(),link.hash));
+ });
+ if(sections.length){
+   bar.hidden=false;
+   menu.onchange=()=>{location.hash=menu.value;menu.blur()};
+   const update=()=>{
+     if(document.activeElement===menu)return;
+     let current=0;
+     sections.forEach((section,i)=>{if(section.getBoundingClientRect().top<112)current=i+1});
+     menu.selectedIndex=current;
+   };
+   window.addEventListener('scroll',update,{passive:true});update();
+ }
+</script>
