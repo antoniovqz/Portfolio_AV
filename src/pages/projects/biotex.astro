@@ -38,9 +38,9 @@ import Footer from "../../components/Footer.astro";
       </section>
 
       <section id="section-01" class="case-section section-pad">
-        <div><span class="eyebrow">01 · Challenge</span><h2>What if you had to do it 2,000 times?</h2></div>
+        <div><span class="eyebrow">01 · Challenge</span><h2>Automating 2,000 manual punctures</h2></div>
         <div class="prose">
-          <p>Imagine you’re at a lab bench with a needle and a medical device. You puncture the device once. Now you have 1,999 more punctures to go.</p>
+          
           <p>At Biotex, operators performed every puncture by hand. The test protocol, informed by ISO standards, called for 2,000 punctures to simulate how the device is used. That tied up an operator for a long stretch of time.</p>
           <p>My challenge was to automate that repetitive motion while keeping the needles securely in place throughout the test.</p>
         </div>
@@ -70,8 +70,8 @@ import Footer from "../../components/Footer.astro";
           <p>I chose a rotating fixture because it gave me a simple way to switch needles. With four needles spaced evenly around the fixture, the servo could bring the next one into position with a 90° turn in the XY plane. The CNC engraver then provided the motion for the puncture.</p>
           <h3>The “LEGO hand”</h3>
           <p>My mentor called my needle holder the “LEGO hand.” That was exactly where I’d found the inspiration. When I was sketching ways to hold a Huber needle, I thought about how a wrench snaps into a minifigure’s C-shaped hand and stays put until you pull it out.</p>
-          <p>I added strain-relief features to help the snap-fit holder flex as operators inserted or removed a Huber needle. Once the needle snapped into place, the holder still had to keep it secure through repeated punctures. Across five fixture iterations, I calculated snap-fit strain and bench-tested needle retention.</p>
-          <p><strong>Refining the shaft collar adapter.</strong> I designed the adapter to connect the fixture directly to the servo’s output shaft. Early prototypes slipped on the shaft and developed cracks at a sharp transition. I increased the wall thickness and used larger fillet radii to reinforce that area. After further iteration, the final adapter held the fixture securely as the servo indexed the needles.</p>
+          <p>I added strain-relief features to help the snap-fit holder flex as operators inserted or removed a Huber needle. Once the needle snapped into place, the holder still had to keep it secure through repeated punctures. I calculated 0.4% strain in the PLA snap fit. Across five fixture iterations, I adjusted the claw geometry and checked needle retention on the bench.</p>
+          <p><strong>Refining the shaft collar adapter</strong> I fitted a custom reducer to the oversized shaft collar to eliminate visible wobble. Early prototypes slipped on the shaft and developed cracks at a sharp transition. I increased the wall thickness and used larger fillet radii to reinforce that area. After further iteration, the final adapter held the fixture securely as the servo indexed the needles.</p>
         </div>
       </section>
 
@@ -106,8 +106,8 @@ import Footer from "../../components/Footer.astro";
           <p>I wanted operators to know which jig to reach for as soon as they knew the catheter size. I grouped the seven odd sizes on one jig and the six even sizes on the other. For a 3 Fr catheter, an operator can go straight to the odd-numbered jig without checking both.</p>
           <p>Operators can choose a guillotine cut by pressing the blade straight down or a slicing cut by rotating the catheter as they lower the blade.</p>
           <p>I positioned the blade away from the operator so the cutting edge stayed clear of their hands during either motion. We chose aluminum to keep the fixture cost down.</p>
-          <h3>Why I opened the top of the jigs</h3>
-          <p>The smallest catheter was just 1 mm across. For the 3–5 Fr sizes, the supplier would have needed to drill a long, narrow passage. They flagged the risk of breaking such a thin drill bit over that distance. I opened the top of each jig so the machinist could reach the channel from above, then updated the fabrication drawings.</p>
+          <h3>Shortening the drill path</h3>
+          <p>Our supplier flagged a risk of drill breakage on the 3–5 Fr channels. I opened the top of each jig so the machinist could reach the channel from above. That shortened the distance the smallest bits had to travel and lowered the depth-to-diameter ratio. I updated the drawings to show the new access.</p>
           <p>By the end of my internship, purchasing and shipping arrangements were underway with our supplier. Biotex now uses the jigs for prototype work.</p>
           <p>I also reverse-engineered a skiving tool to guide controlled material removal during catheter fabrication.</p>
         </div>
