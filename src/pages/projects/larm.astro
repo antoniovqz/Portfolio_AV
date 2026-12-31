@@ -47,6 +47,7 @@ const media = [
             <a href="#gear-analysis"><span>04a</span> Gear &amp; grip analysis</a>
             <a href="#section-05"><span>05</span> Validation</a>
             <a href="#section-06"><span>06</span> Structural stability</a>
+            <a href="#jaw-analysis"><span>06a</span> Jaw simulation</a>
             <a href="#section-07"><span>07</span> Results & next iteration</a>
           </nav>
         </div>
@@ -170,6 +171,16 @@ const media = [
         <div class="prose">
           <p>During the robot’s initial tests, the part connecting my gripper to the wrist snapped. I used the setback as a chance to learn from the more experienced engineers on our team.</p>
           <Revision before="A single attachment carried the bending moment from the extended gripper." after="I added a fillet at the connector base and spread the load across multiple mounting points." />
+        </div>
+      </section>
+
+      <section id="jaw-analysis" class="case-section section-pad">
+        <div><span class="eyebrow">06a · Jaw simulation</span><h2>Where does the claw flex?</h2></div>
+        <div class="prose">
+          <p>After the build, I modeled one PLA claw in SOLIDWORKS. The free tip moved the most, while the peak stress occurred where the arm meets the gear. I added a 1 mm fillet at that junction in CAD.</p>
+          <p>The revised simulation predicted <strong>1.62 mm of maximum resultant displacement</strong> and <strong>9.75 MPa of peak von Mises stress</strong>. The original sharp corner stayed sensitive to mesh refinement, so I left the percentage improvement open.</p>
+          <p>I also checked the proposed 25 N per jaw load against the hardware. With an 85 mm moment arm, both jaws would require 4.25 N·m even before losses. The servo is rated at 1.96 N·m, so I treated 25 N as a hypothetical design case. The revised claw was never physically tested.</p>
+          <a class="button button--primary" href="/LARM-Analysis.html">Explore the plots and torque calculator <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
