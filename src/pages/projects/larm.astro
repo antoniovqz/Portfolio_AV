@@ -175,12 +175,47 @@ const media = [
       </section>
 
       <section id="jaw-analysis" class="case-section section-pad">
-        <div><span class="eyebrow">06a · Jaw simulation</span><h2>Where does the claw flex?</h2></div>
-        <div class="prose">
-          <p>After the build, I modeled one PLA claw in SOLIDWORKS. The free tip moved the most, while the peak stress occurred where the arm meets the gear. I added a 1 mm fillet at that junction in CAD.</p>
-          <p>The revised simulation predicted <strong>1.62 mm of maximum resultant displacement</strong> and <strong>9.75 MPa of peak von Mises stress</strong>. The original sharp corner stayed sensitive to mesh refinement, so I left the percentage improvement open.</p>
-          <p>I also checked the proposed 25 N per jaw load against the hardware. With an 85 mm moment arm, both jaws would require 4.25 N·m even before losses. The servo is rated at 1.96 N·m, so I treated 25 N as a hypothetical design case. The revised claw was never physically tested.</p>
-          <a class="button button--primary" href="/LARM-Analysis.html">Explore the plots and torque calculator <span aria-hidden="true">→</span></a>
+        <div>
+          <span class="eyebrow">06a · Jaw simulation</span>
+          <h2>Where does the claw flex?</h2>
+          <div class="prose">
+            <p>The free tip moved the most. The highest stress appeared at the other end, where the arm meets the gear. I added a 1 mm fillet at that junction in CAD and ran a second static study.</p>
+            <p>I simulated the revised claw after the original build. I haven’t tested the new shape on the robot.</p>
+          </div>
+          <dl class="grip-specs">
+            <div><dt>Transition radius</dt><dd>1 mm</dd></div>
+            <div><dt>Peak stress</dt><dd>9.75 MPa at the gear</dd></div>
+            <div><dt>Tip displacement</dt><dd>1.62 mm total</dd></div>
+          </dl>
+        </div>
+        <div class="jaw-study">
+          <div class="jaw-switch" aria-label="Simulation result" role="group">
+            <button aria-pressed="true" aria-controls="jaw-stress">Stress</button>
+            <button aria-pressed="false" aria-controls="jaw-motion">Displacement</button>
+          </div>
+          <figure class="mechanism-graphic" id="jaw-stress">
+            <a href="/images/larm/jaw-stress.webp"><img src="/images/larm/jaw-stress.webp" width="976" height="978" loading="lazy" alt="Von Mises stress peaks at the fillet joining the gear and arm." /></a>
+            <figcaption>The marker shows the peak von Mises stress at the fillet. The peak of 9,749,000 Pa equals 9.75 MPa.</figcaption>
+          </figure>
+          <figure class="mechanism-graphic" id="jaw-motion" hidden>
+            <a href="/images/larm/jaw-motion.webp"><img src="/images/larm/jaw-motion.webp" width="1171" height="939" loading="lazy" alt="Resultant displacement increases along the curved jaw to the red tip." /></a>
+            <figcaption>The free tip moved 1.62 mm across all three axes combined. Measuring the change in grip width would require tracking both jaw contact points.</figcaption>
+          </figure>
+          <div class="prose">
+            <details><summary>How I modeled the load</summary>
+              <p>I modeled one PLA claw in SOLIDWORKS with a hinged bore and a restrained gear tooth. I applied outward and downward loads across the gripping surface. The real contact area depends on the object and silicone pads.</p>
+              <p>My sizing example assumed a 0.75 kg load, a friction coefficient of 0.30 and a slip safety factor of two. That gives 3.68 N downward and roughly 25 N of normal force per jaw. At 85 mm, the pair would require 4.25 N·m before losses. The <a href="#gear-analysis">servo estimate</a> gives only 1.96 N·m, so 25 N was a hypothetical target. I haven’t verified the net applied force from the simulation reactions.</p>
+            </details>
+            <details><summary>How the mesh affected the results</summary>
+              <p>On the original jaw, reducing the global element size from 2 to 1 mm changed tip displacement by less than 0.8%. Peak stress kept rising as I refined the sharp corner.</p>
+              <table><caption>Original jaw · global refinement</caption><thead><tr><th>Mesh</th><th>Tip motion</th><th>Peak stress</th></tr></thead>
+              <tbody>{[['2 mm','1.635 mm','7.374 MPa'],['1.5 mm','1.643 mm','7.474 MPa'],['1 mm','1.648 mm','8.805 MPa']].map(row => <tr>{row.map(value => <td>{value}</td>)}</tr>)}</tbody></table>
+              <p>The last two fillet runs gave 9.788 and 9.749 MPa, a 0.4% difference. The local mesh settings still need confirmation. The original corner had no stable peak, so I can’t quantify a stress reduction.</p>
+            </details>
+            <details><summary>What I would check before printing</summary>
+              <p>A top-view sweep of the original STL profiles from 0° to 25° left about 16 mm between the selected junction and the opposite jaw at their closest approach. I would check the revised solid against the gear train and housing through full travel, then measure grip force and tip motion on a printed claw.</p>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -226,11 +261,11 @@ const media = [
   #gear-analysis { background: var(--navy-950); }
   #gear-analysis .grip-specs { margin-top: 28px; }
   #gear-analysis strong { color: var(--ink); font-weight: 600; }
-  #gear-analysis details { border-top: 1px solid var(--line-light); }
-  #gear-analysis details:last-child { border-bottom: 1px solid var(--line-light); }
-  #gear-analysis summary { padding: 16px 0; cursor: pointer; font-weight: 600; color: var(--cream); }
-  #gear-analysis summary:hover, #gear-analysis summary:focus-visible { color: white; }
-  #gear-analysis details p { font-size: 16px; margin-bottom: 18px; }
+  :is(#gear-analysis,#jaw-analysis) details { border-top: 1px solid var(--line-light); }
+  :is(#gear-analysis,#jaw-analysis) details:last-child { border-bottom: 1px solid var(--line-light); }
+  :is(#gear-analysis,#jaw-analysis) summary { padding: 16px 0; cursor: pointer; font-weight: 600; color: var(--cream); }
+  :is(#gear-analysis,#jaw-analysis) summary:hover, :is(#gear-analysis,#jaw-analysis) summary:focus-visible { color: white; }
+  :is(#gear-analysis,#jaw-analysis) details p { font-size: 16px; margin-bottom: 18px; }
   #section-07 h3 { color: var(--ink); margin: 24px 0 12px; }
   #section-07 h3:first-child { margin-top: 0; }
   .grip-specs { margin: 0; font-size: 16px; }
@@ -241,3 +276,29 @@ const media = [
 <style>
   .demo-link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; margin: -8px 0 10px; }
 </style>
+
+<style>
+  #jaw-analysis {background: var(--navy-950)}
+  #jaw-analysis h2 {margin-bottom:24px}
+  .jaw-study {min-width:0}
+  .jaw-switch {display:flex;gap:8px;margin-bottom:14px}
+  .jaw-switch button {border:1px solid var(--line-light);border-radius:7px;padding:10px 16px;min-height:44px;font:600 15px var(--font-body);background:var(--navy-900);color:var(--ink);cursor:pointer}
+  .jaw-switch button[aria-pressed=true] {background:var(--cream);color:var(--navy-950)}
+  .jaw-study figure {margin-bottom:22px}
+  .jaw-study img {display:block;width:100%;height:auto;aspect-ratio:1.19;object-fit:contain;background:#eee;cursor:zoom-in}
+  .jaw-study figcaption {padding:14px 18px;color:var(--muted);font-size:15px}
+  .jaw-study details a {color:var(--cream);text-decoration:underline}
+  .jaw-study table {width:100%;font-size:clamp(13px,1.1vw,16px);border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:16px}
+  .jaw-study caption {color:var(--cream);text-align:left}
+  .jaw-study td,.jaw-study th {border-bottom:1px solid var(--line-light);text-align:right;padding:8px 0}
+  .jaw-study :is(th,td):first-child {text-align:left}
+</style>
+<script>
+  const plots = document.querySelectorAll<HTMLButtonElement>('.jaw-switch button');
+  plots.forEach(button => button.addEventListener('click', () => {
+    plots.forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.getAttribute('aria-controls')!)!.hidden = item !== button;
+    });
+  }));
+</script>
