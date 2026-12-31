@@ -37,6 +37,7 @@ const media = [
             <a href="#section-02"><span>02</span> My contribution</a>
             <a href="#section-03"><span>03</span> Requirements</a>
             <a href="#section-04"><span>04</span> Mechanism</a>
+            <a href="#gear-analysis"><span>04a</span> Gear &amp; grip analysis</a>
             <a href="#section-05"><span>05</span> Validation</a>
             <a href="#section-06"><span>06</span> Structural stability</a>
             <a href="#section-07"><span>07</span> Results & next iteration</a>
@@ -71,7 +72,7 @@ const media = [
         <div><span class="eyebrow">03 · Requirements</span><h2>Two claws, one available servo</h2></div>
         <div class="requirement-grid">
           <article><span>R.01</span><h3>Synchronized motion</h3><p>Both claws had to close together to keep the beaker centered.</p></article>
-          <article><span>R.02</span><h3>Available hardware</h3><p>I had to use a single servo. Our lab already had a 20 kg·cm model, so I designed around it.</p></article>
+          <article><span>R.02</span><h3>Available hardware</h3><p>I had to use a single servo. Our lab already had a 20 kgf·cm model, so I designed around it.</p></article>
           <article><span>R.03</span><h3>Compact integration</h3><p>The gripper had to fit the wrist while leaving the fasteners accessible.</p></article>
           <article><span>R.04</span><h3>Reliable contact</h3><p>The pads needed to hold smooth glass without letting the beaker slide.</p></article>
         </div>
@@ -111,6 +112,40 @@ const media = [
         </div>
       </section>
 
+      <section id="gear-analysis" class="case-section section-pad">
+        <div>
+          <span class="eyebrow">04a · Gear &amp; grip analysis</span>
+          <h2>How much force reaches the glass?</h2>
+          <dl class="grip-specs">
+            <div><dt>Drive to each jaw</dt><dd>1:1 gear ratio</dd></div>
+            <div><dt>Opening at 20°</dt><dd>88.3 mm between bare tips</dd></div>
+            <div><dt>Ideal grip force</dt><dd>11.5 N per jaw at rated torque</dd></div>
+          </dl>
+        </div>
+        <div class="prose">
+          <p>I used the STL files to check how the servo’s rotation translates into jaw travel. The drive gear has 21 teeth. The arms interrupt the teeth on the jaw gears, so I checked the angular spacing of the remaining teeth. It matches the drive gear at 17.14° per tooth. A 20° servo rotation turns each jaw 20° in opposite directions, with no torque multiplication.</p>
+          <p>With the jaws closed, I estimated an 85 mm moment arm from each pivot to the line of contact force. Assuming both jaws share the load equally, the servo’s 20 kgf·cm rating gives an ideal <strong>11.5 N per jaw</strong>. I haven’t measured the force at the pads. The weight the gripper can lift also depends on friction between the silicone and glass.</p>
+          <details>
+            <summary>Grip force and mechanical losses</summary>
+            <p>The rated torque converts to 20 × 0.09807 ≈ 1.96 N·m. For symmetric contact through the center of the jaw arcs, I divided that torque between the two jaws.</p>
+            <p><strong>Force per jaw = 1.96 N·m ÷ (2 × 0.085 m) ≈ 11.5 N</strong></p>
+            <p>At an assumed 80% overall efficiency, the estimate drops to 9.2 N per jaw. Both estimates assume the servo delivers its full rated torque. I’d use a load cell to check what it can sustain.</p>
+          </details>
+          <details>
+            <summary>Jaw opening as a function of rotation</summary>
+            <p>I measured the inner tip of each claw relative to its pivot. With the jaw stems parallel, each tip sits 17.318 mm inward and 122.985 mm forward. For a rotation θ from that position, the gap in millimeters is</p>
+            <p><strong>W(θ) = 36.70 − 2 × (17.318 cos θ − 122.985 sin θ)</strong></p>
+            <p>The bare tips are 2.1 mm apart at 0°, 45.3 mm at 10° and 88.3 mm at 20°. These distances describe the entrance between the tips. The curved jaws have a 38 mm inner radius before adding silicone.</p>
+          </details>
+          <details>
+            <summary>Gear spacing and prototype slippage</summary>
+            <p>Assuming standard spur gears, the 40.25 mm outside diameter gives a module of 40.25 ÷ (21 + 2) = 1.75 mm. That puts the pitch diameter and nominal center distance for each equal gear pair at 36.75 mm.</p>
+            <p>The base model places the jaw pivots 36.70 mm apart, 0.05 mm below nominal. Using the drive bore as the shaft center, I calculated 36.88 mm to the right pivot, 0.13 mm above nominal.</p>
+            <p>The wider spacing could increase backlash at the drive gear. To isolate what caused the early slipping, I’d measure the assembled shaft positions and check how much they move under load.</p>
+          </details>
+        </div>
+      </section>
+
       <section id="section-05" class="case-section section-pad">
         <div><span class="eyebrow">05 · Validation</span><h2>What would keep the glass from slipping?</h2></div>
         <div class="process-line">
@@ -144,7 +179,7 @@ const media = [
           <h3>Gripper specifications</h3>
           <dl class="grip-specs">
             <div><dt>Actuation</dt><dd>Single servo</dd></div>
-            <div><dt>Servo torque rating</dt><dd>20 kg·cm</dd></div>
+            <div><dt>Servo torque rating</dt><dd>20 kgf·cm</dd></div>
             <div><dt>Transmission</dt><dd>Three gears</dd></div>
             <div><dt>Structure</dt><dd>3D-printed PETG</dd></div>
             <div><dt>Contact pads</dt><dd>Cast silicone</dd></div>
@@ -169,6 +204,14 @@ const media = [
 </BaseLayout>
 
 <style>
+  #gear-analysis { background: var(--navy-950); }
+  #gear-analysis .grip-specs { margin-top: 28px; }
+  #gear-analysis strong { color: var(--ink); font-weight: 600; }
+  #gear-analysis details { border-top: 1px solid var(--line-light); }
+  #gear-analysis details:last-child { border-bottom: 1px solid var(--line-light); }
+  #gear-analysis summary { padding: 16px 0; cursor: pointer; font-weight: 600; color: var(--cream); }
+  #gear-analysis summary:hover, #gear-analysis summary:focus-visible { color: white; }
+  #gear-analysis details p { font-size: 16px; margin-bottom: 18px; }
   #section-07 h3 { color: var(--ink); margin: 24px 0 12px; }
   #section-07 h3:first-child { margin-top: 0; }
   .grip-specs { margin: 0; font-size: 16px; }
