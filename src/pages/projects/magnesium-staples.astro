@@ -39,10 +39,16 @@ import Footer from "../../components/Footer.astro";
           <div><dt>Methods</dt><dd>Tensile testing &amp; failure analysis</dd></div>
         </dl>
 
-        <div class="case-cover research-cover" data-reveal aria-label="Abstract test graphic showing magnesium staples across multiple bend geometries and degradation states">
-          <div class="staple-visual" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
-          <p>Ethicon-sponsored research &middot; Ongoing testing</p>
-        </div>
+        <figure class="mechanism-graphic" style="max-width: 960px; margin-inline: auto">
+          <video controls playsinline preload="metadata" poster="/videos/magnesium-fixture.jpg"
+            width="1280" height="848" style="display:block;width:100%;height:auto"
+            aria-label="Magnesium wire immersion fixture animation" aria-describedby="immersion-caption">
+            <source src="/videos/magnesium-fixture.mp4" type="video/mp4" />
+            <a href="/videos/magnesium-fixture.mp4">Watch the fixture animation</a>
+          </video>
+          <figcaption id="immersion-caption">Six wire samples descend into the corrosion cells. The cutaway shows the bottom 2 mm of each bend below the fill line. Blender reconstruction · 10 seconds · Silent</figcaption>
+        </figure>
+        <p style="text-align:center;color:var(--muted);font-size:14px">Ethicon-sponsored research &middot; Ongoing testing</p>
 
       </section>
 
